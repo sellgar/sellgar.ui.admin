@@ -14,11 +14,11 @@ function createCodeSplittingGroups(mapping: Record<string, string[]>) {
 }
 
 export default defineConfig({
-  cacheDir: '/tmp/.vite',
+  cacheDir: process.env.ADMIN_VITE_CACHE_DIR || '/tmp/.vite',
   server: {
     proxy: {
       '/api/admin': {
-        target: 'http://127.0.0.1:4020',
+        target: process.env.ADMIN_GATEWAY_URL || 'http://127.0.0.1:4020',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/admin/, ''),
       },

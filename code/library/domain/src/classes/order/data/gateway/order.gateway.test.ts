@@ -1,0 +1,112 @@
+import axios, { type AxiosAdapter, type InternalAxiosRequestConfig } from 'axios';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import type { RequestExecutorInterface, RequestOperation } from '@sellgar/app';
+
+import type { ConfigInterface } from '../../../../infrastructure/config/config.interface.ts';
+import type { DeviceServiceInterface } from '../../../../infrastructure/device/service/device-service.interface.ts';
+import { OrderGateway } from './order.gateway.ts';
+import { OrderService } from '../../application/order.service.ts';
+
+const UUID = '6e12f78a-ab0d-4bbe-bc6e-af67c15da75d';
+const DETAIL = {
+  uuid: UUID,
+  version: '9007199254740993',
+  status: 'paid',
+  snapshotVersion: 1,
+  snapshot: { shop: { uuid: UUID, name: 'Центр' }, currencyCode: 'RUB', items: [], itemsTotal: '9007199254740993.50' },
+  email: null,
+  phone: null,
+  paymentUuid: UUID,
+  paymentProvider: 'test',
+  paymentDueAt: null,
+  failureCode: null,
+  management: {
+    items: [],
+    currentTotal: '9007199254740993.50',
+    paidAmount: '9007199254740993.50',
+    refundedAmount: '0.00',
+    refundPendingAmount: '0.00',
+    refundDueAmount: '0.00',
+    inProcess: false,
+  },
+  operations: [],
+  createdAt: '2026-11-28T00:00:00.000Z',
+  updatedAt: '2026-11-28T00:00:00.000Z',
+};
+
+describe('Order domain HTTP boundary', () => {
+  const previousAdapter = axios.defaults.adapter;
+  let requests: InternalAxiosRequestConfig[];
+  let response: unknown;
+  let service: OrderService;
+  beforeEach(() => {
+    requests = [];
+    response = DETAIL;
+    axios.defaults.adapter = (async (config) => {
+      requests.push(config);
+      return { config, data: response, headers: {}, status: 200, statusText: 'OK' };
+    }) satisfies AxiosAdapter;
+    const executor = {
+      run: vi.fn(async (_options, operation: RequestOperation<unknown>) =>
+        operation({ signal: new AbortController().signal }),
+      ),
+    } as unknown as RequestExecutorInterface;
+    service = new OrderService(
+      new OrderGateway(
+        { get: () => '/api/admin' } as unknown as ConfigInterface,
+        { getUniqueId: () => 'test-device' } as DeviceServiceInterface,
+        executor,
+      ),
+    );
+  });
+  afterEach(() => {
+    axios.defaults.adapter = previousAdapter;
+    vi.restoreAllMocks();
+  });
+  it('preserves string versions, exact totals and nullable old contacts', async () => {
+    const detail = await service.findByUuid(UUID);
+    expect(detail.version).toBe('9007199254740993');
+    expect(detail.management.currentTotal).toBe('9007199254740993.50');
+    expect(detail.phone).toBeNull();
+  });
+  it('forwards search and nextToken without total/offset', async () => {
+    response = { items: [DETAIL], meta: { nextToken: null } };
+    const page = await service.getAll({ search: 'Тарелка', limit: 50, nextToken: 'next' });
+    expect(requests[0].params).toEqual(expect.objectContaining({ search: 'Тарелка', limit: 50, nextToken: 'next' }));
+    expect(page.meta.nextToken).toBeNull();
+    expect(page.meta).not.toHaveProperty('total');
+  });
+  it('sends a validated correction; command ID and version survive transport unchanged', async () => {
+    await service.manage(UUID, {
+      kind: 'reduce',
+      commandId: UUID,
+      expectedVersion: DETAIL.version,
+      reason: ' Просьба покупателя ',
+      items: [{ recordUuid: UUID, quantity: 0 }],
+    });
+    expect(requests[0].url).toBe(`/api/admin/v1/orders/${UUID}/reduce`);
+    expect(JSON.parse(requests[0].data)).toEqual({
+      commandId: UUID,
+      expectedVersion: DETAIL.version,
+      reason: 'Просьба покупателя',
+      items: [{ recordUuid: UUID, quantity: 0 }],
+    });
+  });
+  it('rejects negative quantities before transport', async () => {
+    await expect(
+      service.manage(UUID, {
+        kind: 'return',
+        commandId: UUID,
+        expectedVersion: '1',
+        reason: 'Возврат',
+        items: [{ recordUuid: UUID, quantity: -1 }],
+      }),
+    ).rejects.toBeDefined();
+    expect(requests).toHaveLength(0);
+  });
+  it('rejects malformed financial results instead of rendering guessed amounts', async () => {
+    response = { ...DETAIL, management: { ...DETAIL.management, currentTotal: 15 } };
+    await expect(service.findByUuid(UUID)).rejects.toBeDefined();
+  });
+});

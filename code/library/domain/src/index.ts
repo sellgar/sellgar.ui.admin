@@ -126,3 +126,14 @@ export type {
 
 export { ConfigInterface } from './infrastructure/config/config.interface.ts';
 export { EnvConfigInterface } from './infrastructure/env-config';
+
+export {
+  OrderEntity,
+  OrderDetailEntity,
+  OrderPageEntity,
+  OrderItemEntity,
+  OrderManagedItemEntity,
+  OrderOperationEntity,
+  OrderServiceInterface,
+} from './classes';
+export type { OrderQueryInput, ManageOrderInput } from './classes';

@@ -6,6 +6,7 @@ import { DeviceBinding } from '../infrastructure/device/device.binding.ts';
 import { StorageBinding } from '../infrastructure/storage/storage.binding.ts';
 import { AuthBinding } from './auth/auth.binding.ts';
 import { BrandBinding } from './brand/brand.binding.ts';
+import { OrderBinding } from './order/order.binding.ts';
 import { CartBinding } from './cart/cart.binding.ts';
 import { CategoryBinding } from './category/category.binding.ts';
 import { CurrencyBinding } from './currency/currency.binding.ts';
@@ -30,6 +31,7 @@ export class DomainBinding extends BindingModuleInterface {
     new StorageBinding().register(registry);
     new AuthBinding().register(registry);
     new BrandBinding().register(registry);
+    new OrderBinding().register(registry);
     new CartBinding().register(registry);
     new CategoryBinding().register(registry);
     new CurrencyBinding().register(registry);

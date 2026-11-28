@@ -1,0 +1,15 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--numbers-16);
+  min-width: 0;
+}
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: var(--numbers-4);
+  overflow-wrap: anywhere;
+}
+.secondary {
+  color: var(--text-base-secondary);
+}

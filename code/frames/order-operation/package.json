@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "@frame/order-operation",
+  "version": "0.0.1",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@library/design": "0.0.1",
+    "@library/domain": "0.0.1",
+    "@library/route-tokens": "0.0.1",
+    "@sellgar/app": "0.0.1",
+    "@sellgar/kit": "0.0.1",
+    "@utils/format": "0.0.1",
+    "class-validator": "0.15.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
+  }
+}

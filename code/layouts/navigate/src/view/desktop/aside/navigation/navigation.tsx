@@ -17,6 +17,7 @@ import {
   BrandsRoute,
   CategoriesRoute,
   CartsRoute,
+  OrdersRoute,
   ProductsRoute,
   PropertiesRoute,
   ShopsRoute,
@@ -71,6 +72,11 @@ export const Navigation: React.FC = () => {
             navigation={(navigate) => navigate.to(StoreRoute)}
             icon={<ArchiveLineIcon />}
             caption={'Склад'}
+          />
+          <NavigationItem
+            navigation={(navigate) => navigate.to(OrdersRoute)}
+            icon={<FileList3LineIcon />}
+            caption={'Заказы'}
           />
           <NavigationItem
             navigation={(navigate) => navigate.to(CartsRoute)}

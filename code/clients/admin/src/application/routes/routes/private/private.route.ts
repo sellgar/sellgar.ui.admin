@@ -9,6 +9,7 @@ import { shopsRoute } from './routes/shops';
 import { templatesRoute } from './routes/templates';
 import { productsRoute } from './routes/products';
 import { storeRoute } from './routes/store';
+import { ordersRoute } from './routes/orders';
 import { cartsRoute } from './routes/carts';
 import { brandsRoute } from './routes/brands';
 import { categoriesRoute } from './routes/categories';
@@ -32,6 +33,7 @@ export const privateRoute = new Route({
     productsRoute,
     storeRoute,
     cartsRoute,
+    ordersRoute,
     brandsRoute,
     categoriesRoute,
     unitsRoute,

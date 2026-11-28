@@ -1,0 +1,7 @@
+.wrapper {
+  color: var(--text-base-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--numbers-32);
+  min-width: 0;
+}

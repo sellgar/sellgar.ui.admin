@@ -1,0 +1,14 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--numbers-12);
+  margin-bottom: var(--numbers-24);
+}
+.search {
+  flex: 1;
+  min-width: var(--numbers-256);
+}
+.status {
+  min-width: var(--numbers-192);
+}

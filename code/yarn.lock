@@ -1549,6 +1549,7 @@ __metadata:
     "@frame/brand-review": "npm:0.0.1"
     "@frame/cart-review": "npm:0.0.1"
     "@frame/category-modify": "npm:0.0.1"
+    "@frame/order-operation": "npm:0.0.1"
     "@frame/product-variant-modify": "npm:0.0.1"
     "@frame/product-variant-review": "npm:0.0.1"
     "@frame/property-modify": "npm:0.0.1"
@@ -1569,6 +1570,8 @@ __metadata:
     "@module/carts": "npm:0.0.1"
     "@module/categories": "npm:0.0.1"
     "@module/dashboard": "npm:0.0.1"
+    "@module/order-review": "npm:0.0.1"
+    "@module/orders": "npm:0.0.1"
     "@module/product-modify": "npm:0.0.1"
     "@module/product-review": "npm:0.0.1"
     "@module/products": "npm:0.0.1"
@@ -2311,6 +2314,24 @@ __metadata:
     react-dom: "npm:19.3.1"
     react-hook-form: "npm:7.90.0"
     yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
+"@frame/order-operation@npm:0.0.1, @frame/order-operation@workspace:frames/order-operation":
+  version: 0.0.0-use.local
+  resolution: "@frame/order-operation@workspace:frames/order-operation"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.0"
+    "@types/react-dom": "npm:19.3.0"
+    "@utils/format": "npm:0.0.1"
+    class-validator: "npm:0.15.1"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 
@@ -3506,6 +3527,42 @@ __metadata:
     "@sellgar/app": "npm:0.0.1"
     "@types/react": "npm:19.3.0"
     "@types/react-dom": "npm:19.3.0"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/order-review@npm:0.0.1, @module/order-review@workspace:modules/order-review":
+  version: 0.0.0-use.local
+  resolution: "@module/order-review@workspace:modules/order-review"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.0"
+    "@types/react-dom": "npm:19.3.0"
+    "@utils/format": "npm:0.0.1"
+    class-validator: "npm:0.15.1"
+    react: "npm:19.3.1"
+    react-dom: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/orders@npm:0.0.1, @module/orders@workspace:modules/orders":
+  version: 0.0.0-use.local
+  resolution: "@module/orders@workspace:modules/orders"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.0"
+    "@types/react-dom": "npm:19.3.0"
+    "@utils/format": "npm:0.0.1"
+    class-validator: "npm:0.15.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
   languageName: unknown

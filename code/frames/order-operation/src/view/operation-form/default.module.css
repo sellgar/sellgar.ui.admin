@@ -1,0 +1,15 @@
+.wrapper {
+  color: var(--text-base-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--numbers-24);
+  padding-bottom: var(--numbers-24);
+}
+.secondary {
+  color: var(--text-base-secondary);
+}
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--numbers-12);
+}

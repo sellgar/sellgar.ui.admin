@@ -95,3 +95,14 @@ export { ProductVariantResultEntity, VariantEntity, VariantServiceInterface } fr
 export type { AddVariantImageInput, CreateVariantInput, UpdateVariantInput } from './variant';
 
 export { DomainBinding } from './domain.binding.ts';
+
+export {
+  OrderEntity,
+  OrderDetailEntity,
+  OrderPageEntity,
+  OrderItemEntity,
+  OrderManagedItemEntity,
+  OrderOperationEntity,
+  OrderServiceInterface,
+} from './order';
+export type { OrderQueryInput, ManageOrderInput } from './order';

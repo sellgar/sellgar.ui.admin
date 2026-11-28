@@ -1,0 +1,72 @@
+import React from 'react';
+
+import { useLoaderData } from '@sellgar/app/react';
+import { Badge, Divider, Typography } from '@sellgar/kit';
+import { orderOperationFormat, orderOperationStateFormat } from '@utils/format';
+
+import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
+
+import s from './default.module.css';
+
+const DATES = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
+
+export const History: React.FC = () => {
+  const order = useLoaderData(OrderReviewControllerInterface);
+  return (
+    <section className={s.wrapper} aria-labelledby={'order-history-title'}>
+      <Typography size={'body-m'} weight={'medium'}>
+        <h2 id={'order-history-title'}>История действий</h2>
+      </Typography>
+      {order.operations.length === 0 ? (
+        <Typography size={'body-s'}>
+          <p className={s.secondary}>Действий сотрудников пока нет</p>
+        </Typography>
+      ) : (
+        <ol className={s.history}>
+          {order.operations.map((operation) => (
+            <li key={operation.uuid}>
+              <div className={s.operation}>
+                <div className={s.heading}>
+                  <Typography size={'body-s'} weight={'medium'}>
+                    <p>{orderOperationFormat(operation.kind)}</p>
+                  </Typography>
+                  <Badge
+                    label={orderOperationStateFormat(operation.status, operation.kind, operation.failureCode)}
+                    size={'sm'}
+                  />
+                </div>
+                <Typography size={'body-s'}>
+                  <p>{operation.reason}</p>
+                </Typography>
+                {operation.items.length ? (
+                  <Typography size={'caption-l'}>
+                    <p>
+                      {operation.items
+                        .map(
+                          (item) =>
+                            `${order.snapshot.items.find((line) => line.recordUuid === item.recordUuid)?.productName ?? item.recordUuid}: ${item.quantity}`,
+                        )
+                        .join('; ')}
+                    </p>
+                  </Typography>
+                ) : null}
+                <Typography size={'caption-m'}>
+                  <p className={s.secondary}>
+                    {DATES.format(new Date(operation.createdAt))} · {operation.amount} {order.snapshot.currencyCode} ·
+                    Сотрудник {operation.actorUuid}
+                  </p>
+                </Typography>
+                {operation.failureCode ? (
+                  <Typography size={'caption-l'}>
+                    <p role={'alert'}>Причина: {operation.failureCode}</p>
+                  </Typography>
+                ) : null}
+              </div>
+              <Divider />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+};

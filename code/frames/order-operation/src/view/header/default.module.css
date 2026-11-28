@@ -1,0 +1,9 @@
+.wrapper {
+  color: var(--text-base-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: var(--numbers-16);
+  padding: var(--numbers-24);
+}

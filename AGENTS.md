@@ -42,7 +42,7 @@
 
 - Route graph создаётся в `code/clients/admin/src/application/routes` и подключается в `AdminApplication`.
 - Публичный route: `/sign-in`.
-- Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/brands`, `/categories`, `/units`, `/properties`.
+- Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/orders`, `/brands`, `/categories`, `/units`, `/properties`.
 - Drawer workflows подключаются как nested `Router` через `Route.routing` и открываются только по route tokens.
 - Для feature frames используется единый application-level `Drawer` shell. Отдельный Modal shell не создавать.
 
@@ -113,3 +113,13 @@
 - Отдельный Docker target `tests` и job `unit` обязательны; сборка и деплой зависят от успешных юнит-тестов.
 - Миграционного образа и job нет.
 - CI/CD и конфигурация описаны в разделе «CI и доставка» README. Python/smoke wrappers удалены; команды Helm/kubectl видны в общих workflows.
+
+## Управление заказами
+
+- `/orders` — список с `items/meta.nextToken`, Collector, Revalidate и загрузкой по последней строке. `/orders/:uuid` — отдельная страница заказа. Вложенный `@frame/order-operation` открывается по route token, используя общий Drawer shell.
+- Все допущенные в Admin сотрудники могут выполнять операции по прямому решению пользователя. Frontend не передаёт автора; gateway получает actorUuid из проверенной сессии.
+- Исходный snapshot и цены не редактируются. Текущие количества/суммы и история приходят от Order. Денежные суммы/версии остаются строками; UI не вычисляет сумму возврата.
+- Для reduce/cancel/fulfill/return/restock/refund обязательны commandId, expectedVersion и причина. Controller сохраняет commandId и исходное намерение на повтор после потерянного ответа; изменять уже отправленное действие незаметно нельзя.
+- Reduce/fulfill передают итоговые количества, return/restock — положительные изменения. Физическая приёмка возврата на склад отделена от возврата денег.
+- Страница перечитывает только обрабатываемые операции через Revalidate, timer принадлежит controller и очищается dispose. Начальная загрузка/ошибки принадлежат framework.
+- Для отдельного локального контура Vite поддерживает `ADMIN_GATEWAY_URL` и отдельный `ADMIN_VITE_CACHE_DIR` для параллельного watcher; по умолчанию `/api/admin` проксируется на `http://127.0.0.1:4020`. Test harness можно запустить на другом порту без остановки пользовательского окружения.
