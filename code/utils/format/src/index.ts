@@ -31,3 +31,5 @@ export { phoneHiddenFormat } from './phone.ts';
 export { orderStatusFormat } from './order-status.ts';
 export { orderOperationFormat } from './order-operation.ts';
 export { orderOperationStateFormat } from './order-operation-state.ts';
+
+export { phoneFormat } from './phone-number.ts';

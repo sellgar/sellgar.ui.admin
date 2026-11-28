@@ -3,6 +3,7 @@ import type { ManageOrderInput } from '@library/domain';
 import { Controller, Inject, NavigateServiceInterface, UserRequestServiceInterface } from '@sellgar/app';
 import { OrderReviewRoute } from '@library/route-tokens';
 import { orderOperationFormat } from '@utils/format';
+import { uuid } from '@utils/generate';
 
 import type { OrderOperationDataEntity } from './domain/order-operation-data.entity.ts';
 import { OrderOperationControllerInterface } from './order-operation-controller.interface.ts';
@@ -100,7 +101,7 @@ export class OrderOperationController implements OrderOperationControllerInterfa
       cancelText: 'Назад',
     });
     if (!confirmed) return;
-    this.command ??= { ...intent, commandId: crypto.randomUUID() };
+    this.command ??= { ...intent, commandId: uuid() };
     await this.orders.manage(data.order.uuid, this.command);
     await this.navigate.to(OrderReviewRoute, { params: { uuid: data.order.uuid }, replace: true, revalidate: true });
   }

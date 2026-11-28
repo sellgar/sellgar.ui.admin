@@ -3,13 +3,11 @@ import React from 'react';
 import { useController, useLoaderData, useRevalidate } from '@sellgar/app/react';
 import { Table as KitTable } from '@sellgar/kit/table';
 import { Badge, Typography } from '@sellgar/kit';
-import { orderStatusFormat } from '@utils/format';
+import { amountFormat, dateFormat, orderStatusFormat, phoneFormat, timeFormat } from '@utils/format';
 
 import { OrderControllerInterface } from '../../classes/controller/order/order-controller.interface.ts';
 
 import s from './default.module.css';
-
-const DATES = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 
 export const Table: React.FC = () => {
   const data = useLoaderData(OrderControllerInterface);
@@ -36,8 +34,10 @@ export const Table: React.FC = () => {
                   <Head label={'Создан'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'body-s'}>
-                        <span>{DATES.format(new Date(row.createdAt))}</span>
+                      <Typography size={'caption-l'}>
+                        <span>
+                          {dateFormat(row.createdAt)} {timeFormat(row.createdAt)}
+                        </span>
                       </Typography>
                     )}
                   />
@@ -50,7 +50,7 @@ export const Table: React.FC = () => {
                   <Head label={'Заказ'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'body-s'}>
+                      <Typography size={'caption-l'}>
                         <span className={s.identifier} title={row.uuid}>
                           {row.uuid}
                         </span>
@@ -66,7 +66,7 @@ export const Table: React.FC = () => {
                   <Head label={'Магазин'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'body-s'}>
+                      <Typography size={'caption-l'}>
                         <span>{row.snapshot.shop.name}</span>
                       </Typography>
                     )}
@@ -80,8 +80,8 @@ export const Table: React.FC = () => {
                   <Head label={'Контакт'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'body-s'}>
-                        <span>{row.phone ?? row.email ?? 'Не указан'}</span>
+                      <Typography size={'caption-l'}>
+                        <span>{row.phone ? phoneFormat(row.phone) : (row.email ?? 'Не указан')}</span>
                       </Typography>
                     )}
                   />
@@ -102,9 +102,10 @@ export const Table: React.FC = () => {
                   <Head label={'Сумма'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'body-s'}>
+                      <Typography size={'caption-l'}>
                         <span>
-                          {row.management.currentTotal} {row.snapshot.currencyCode}
+                          {amountFormat(row.management.currentTotal, { hundredthsAfterDecimal: true })}{' '}
+                          {row.snapshot.currencyCode}
                         </span>
                       </Typography>
                     )}
@@ -116,7 +117,7 @@ export const Table: React.FC = () => {
         )}
       </KitTable>
       {data.items.length === 0 ? (
-        <Typography size={'body-s'}>
+        <Typography size={'caption-l'}>
           <p role={'status'}>Заказы не найдены</p>
         </Typography>
       ) : null}

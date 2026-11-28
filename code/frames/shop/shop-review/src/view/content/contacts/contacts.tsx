@@ -1,8 +1,11 @@
+import React from 'react';
+
 import { useLoaderData } from '@sellgar/app/react';
 import { Typography, Divider, Notification } from '@sellgar/kit';
-import { InfoLine } from '@library/design';
+import { phoneFormat } from '@utils/format';
 
-import React from 'react';
+import { InfoLine } from '@library/design';
+import { ShopContactType } from '@library/domain';
 
 import { ShopModifyControllerInterface } from '../../../classes/controller/shop-modify/shop-modify-controller.interface.ts';
 
@@ -33,7 +36,9 @@ export const Contacts: React.FC = () => {
               }
               value={
                 <Typography size={'caption-m'} weight={'regular'}>
-                  <p className={s.value}>{contact.value}</p>
+                  <p className={s.value}>
+                    {contact.type === ShopContactType.PHONE ? phoneFormat(contact.value) : contact.value}
+                  </p>
                 </Typography>
               }
             />

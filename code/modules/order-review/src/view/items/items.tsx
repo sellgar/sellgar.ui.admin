@@ -3,6 +3,7 @@ import React from 'react';
 import { useLoaderData } from '@sellgar/app/react';
 import { Typography } from '@sellgar/kit';
 import { Table } from '@sellgar/kit/table';
+import { amountFormat } from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
 
@@ -98,7 +99,8 @@ export const Items: React.FC = () => {
                     render={({ row }) => (
                       <Typography size={'caption-l'}>
                         <span>
-                          {row.unitPrice.value} {row.unitPrice.currencyCode}
+                          {amountFormat(row.unitPrice.value, { hundredthsAfterDecimal: true })}{' '}
+                          {row.unitPrice.currencyCode}
                         </span>
                       </Typography>
                     )}
@@ -114,7 +116,8 @@ export const Items: React.FC = () => {
                     render={({ row }) => (
                       <Typography size={'caption-l'}>
                         <span>
-                          {row.current?.subtotal ?? '—'} {order.snapshot.currencyCode}
+                          {row.current ? amountFormat(row.current.subtotal, { hundredthsAfterDecimal: true }) : '—'}{' '}
+                          {order.snapshot.currencyCode}
                         </span>
                       </Typography>
                     )}

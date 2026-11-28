@@ -1,12 +1,11 @@
 import React from 'react';
 
 import { useLoaderData } from '@sellgar/app/react';
+import { dateFormat, timeFormat } from '@utils/format';
 
 import { CartReviewControllerInterface } from '../../classes/controller/cart-review/cart-review-controller.interface.ts';
 
 import s from './default.module.css';
-
-const DATE_FORMATTER = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 
 export const Details: React.FC = () => {
   const cart = useLoaderData(CartReviewControllerInterface);
@@ -24,13 +23,19 @@ export const Details: React.FC = () => {
       <dt className={s.label}>Состояние</dt>
       <dd className={s.value}>{cart.closedAt === null ? 'Активна' : 'Закрыта'}</dd>
       <dt className={s.label}>Создана</dt>
-      <dd className={s.value}>{DATE_FORMATTER.format(new Date(cart.createdAt))}</dd>
+      <dd className={s.value}>
+        {dateFormat(cart.createdAt)} {timeFormat(cart.createdAt)}
+      </dd>
       <dt className={s.label}>Обновлена</dt>
-      <dd className={s.value}>{DATE_FORMATTER.format(new Date(cart.updatedAt))}</dd>
+      <dd className={s.value}>
+        {dateFormat(cart.updatedAt)} {timeFormat(cart.updatedAt)}
+      </dd>
       {cart.closedAt !== null ? (
         <>
           <dt className={s.label}>Закрыта</dt>
-          <dd className={s.value}>{DATE_FORMATTER.format(new Date(cart.closedAt))}</dd>
+          <dd className={s.value}>
+            {dateFormat(cart.closedAt)} {timeFormat(cart.closedAt)}
+          </dd>
         </>
       ) : null}
     </dl>

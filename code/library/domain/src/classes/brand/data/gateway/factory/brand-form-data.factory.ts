@@ -1,4 +1,5 @@
 import { Injectable } from '@sellgar/app';
+import { uuid } from '@utils/generate';
 
 import { CreateBrandDto } from '../dto/create-brand.dto.ts';
 import { UpdateBrandDto } from '../dto/update-brand.dto.ts';
@@ -15,7 +16,7 @@ export class BrandFormDataFactory implements BrandFormDataFactoryInterface {
         return { imageUuid: image.imageUuid, sortOrder };
       }
 
-      const localId = globalThis.crypto.randomUUID();
+      const localId = uuid();
       formData.append(`image:${localId}`, image.file, image.file.name);
       return { localId, sortOrder };
     });

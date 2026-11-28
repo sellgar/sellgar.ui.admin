@@ -1,4 +1,5 @@
 import { Injectable } from '@sellgar/app';
+import { uuid } from '@utils/generate';
 
 import { CreateProductDto } from '../dto/create-product.dto.ts';
 import { CreateVariantDto } from '../dto/create-variant.dto.ts';
@@ -40,7 +41,7 @@ export class ProductFormDataFactory implements ProductFormDataFactoryInterface {
     const sortOrder = image.sortOrder ?? index;
 
     if (image.file) {
-      const localId = globalThis.crypto.randomUUID();
+      const localId = uuid();
       formData.append(`image:${localId}`, image.file, image.file.name);
       return { localId, sortOrder };
     }

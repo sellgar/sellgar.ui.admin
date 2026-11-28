@@ -2,13 +2,11 @@ import React from 'react';
 
 import { useLoaderData } from '@sellgar/app/react';
 import { Badge, Divider, Typography } from '@sellgar/kit';
-import { orderOperationFormat, orderOperationStateFormat } from '@utils/format';
+import { amountFormat, dateFormat, orderOperationFormat, orderOperationStateFormat, timeFormat } from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
 
 import s from './default.module.css';
-
-const DATES = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 
 export const History: React.FC = () => {
   const order = useLoaderData(OrderReviewControllerInterface);
@@ -52,7 +50,8 @@ export const History: React.FC = () => {
                 ) : null}
                 <Typography size={'caption-m'}>
                   <p className={s.secondary}>
-                    {DATES.format(new Date(operation.createdAt))} · {operation.amount} {order.snapshot.currencyCode} ·
+                    {dateFormat(operation.createdAt)} {timeFormat(operation.createdAt)} ·{' '}
+                    {amountFormat(operation.amount, { hundredthsAfterDecimal: true })} {order.snapshot.currencyCode} ·
                     Сотрудник {operation.actorUuid}
                   </p>
                 </Typography>

@@ -10,6 +10,7 @@
   "main": "src/index.ts",
   "dependencies": {
     "@sellgar/app": "0.0.1",
+    "@utils/generate": "0.0.1",
     "reflect-metadata": "0.2.2"
   },
   "devDependencies": {

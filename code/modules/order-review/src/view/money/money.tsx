@@ -2,6 +2,7 @@ import React from 'react';
 
 import { useLoaderData } from '@sellgar/app/react';
 import { Divider, Typography } from '@sellgar/kit';
+import { amountFormat } from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
 
@@ -27,7 +28,7 @@ export const Money: React.FC = () => {
             </Typography>
             <Typography size={'body-m'} weight={'medium'}>
               <p>
-                {amount} {order.snapshot.currencyCode}
+                {amountFormat(amount, { hundredthsAfterDecimal: true })} {order.snapshot.currencyCode}
               </p>
             </Typography>
           </div>

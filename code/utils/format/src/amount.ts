@@ -5,21 +5,13 @@ interface INumberFormatOptions {
 
 export const amountFormat = (amount: number | string, options?: INumberFormatOptions) => {
   const locale = options?.locale || 'ru-RU';
-  const numericAmount = typeof amount === 'string' ? Number(amount) : amount;
+  const fraction = typeof amount === 'string' ? /^[+-]?\d+\.(\d+)$/.exec(amount.trim())?.[1] : undefined;
+  const hasFraction = fraction === undefined ? Number(amount) % 1 !== 0 : /[1-9]/.test(fraction);
 
-  if (options?.hundredthsAfterDecimal) {
-    return new Intl.NumberFormat(locale, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-      useGrouping: true,
-    }).format(numericAmount);
-  }
-
-  const hasFraction = numericAmount % 1 !== 0;
-
+  // Intl принимает десятичную строку без потери точности; TypeScript требует StringNumericLiteral.
   return new Intl.NumberFormat(locale, {
-    minimumFractionDigits: hasFraction ? 2 : 0,
+    minimumFractionDigits: options?.hundredthsAfterDecimal || hasFraction ? 2 : 0,
     maximumFractionDigits: 2,
     useGrouping: true,
-  }).format(numericAmount);
+  }).format(amount as number | Intl.StringNumericLiteral);
 };

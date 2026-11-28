@@ -66,6 +66,12 @@
 - `code/library/route-tokens` - стабильные route token contracts без зависимости от React/runtime host.
 - `code/utils/*` - чистые утилиты.
 
+- Форматирование дат, времени, сумм и телефонов выполняется через `@utils/format`
+  (`dateFormat`, `timeFormat`, `amountFormat`, `phoneFormat`), без локальных Intl/moment
+  форматтеров в компонентах. Отсутствие значения обрабатывается компонентом до форматирования.
+- UUID в browser-коде генерируются через `uuid` из `@utils/generate`, без копий алгоритма
+  или отдельных вызовов `crypto.randomUUID()`. Build plugins используют API своей Node-среды.
+
 ## Структура feature-пакета
 
 - `src/index.ts` - public export.

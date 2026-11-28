@@ -2,14 +2,13 @@ import React from 'react';
 
 import { useController, useLoaderData, useNavigate, useRevalidate } from '@sellgar/app/react';
 import { Table as TableComponent } from '@sellgar/kit/table';
+import { dateFormat, timeFormat } from '@utils/format';
 
 import { CartReviewRoute } from '@library/route-tokens';
 
 import { CartControllerInterface } from '../../classes/controller/cart/cart-controller.interface.ts';
 
 import s from './default.module.css';
-
-const DATE_FORMATTER = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
 
 export const Table: React.FC = () => {
   const controller = useController(CartControllerInterface);
@@ -72,7 +71,9 @@ export const Table: React.FC = () => {
                   <Head label={'Обновлена'} />
                   <Cell
                     render={({ row }) => (
-                      <span className={s.value}>{DATE_FORMATTER.format(new Date(row.updatedAt))}</span>
+                      <span className={s.value}>
+                        {dateFormat(row.updatedAt)} {timeFormat(row.updatedAt)}
+                      </span>
                     )}
                   />
                 </>
@@ -112,7 +113,9 @@ export const Table: React.FC = () => {
                   <Head label={'Создана'} />
                   <Cell
                     render={({ row }) => (
-                      <span className={s.value}>{DATE_FORMATTER.format(new Date(row.createdAt))}</span>
+                      <span className={s.value}>
+                        {dateFormat(row.createdAt)} {timeFormat(row.createdAt)}
+                      </span>
                     )}
                   />
                 </>

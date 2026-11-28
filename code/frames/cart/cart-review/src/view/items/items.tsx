@@ -3,9 +3,9 @@ import React from 'react';
 import { useLoaderData, useRevalidate } from '@sellgar/app/react';
 import { Typography } from '@sellgar/kit';
 import { Table } from '@sellgar/kit/table';
+import { amountFormat } from '@utils/format';
 
 import { CartReviewControllerInterface } from '../../classes/controller/cart-review/cart-review-controller.interface.ts';
-import { formatMoney } from '../formatter/cart.formatter.ts';
 import { Entry } from './entry';
 
 import s from './default.module.css';
@@ -53,7 +53,9 @@ export const Items: React.FC = () => {
                   <Cell
                     render={({ row }) => (
                       <span className={s.value}>
-                        {row.price ? formatMoney(row.price.value, row.price.currencyCode) : 'Нет цены'}
+                        {row.price
+                          ? `${amountFormat(row.price.value, { hundredthsAfterDecimal: true })} ${row.price.currencyCode}`
+                          : 'Нет цены'}
                       </span>
                     )}
                   />
@@ -67,7 +69,9 @@ export const Items: React.FC = () => {
                   <Cell
                     render={({ row }) => (
                       <span className={s.value}>
-                        {formatMoney(row.subtotal, row.price?.currencyCode ?? cart.currencyCode)}
+                        {row.subtotal === null
+                          ? 'Не рассчитана'
+                          : `${amountFormat(row.subtotal, { hundredthsAfterDecimal: true })} ${row.price?.currencyCode ?? cart.currencyCode}`}
                       </span>
                     )}
                   />

@@ -1,15 +1,22 @@
-import type { StoreAccountingRecordEntity, StoreOfferEntity } from '@library/domain';
+import React from 'react';
+
 import * as App from '@sellgar/app/react';
 import { Typography } from '@sellgar/kit';
 import { Table } from '@sellgar/kit/table';
+import { amountFormat } from '@utils/format';
+
+import type { StoreAccountingRecordEntity, StoreOfferEntity } from '@library/domain';
+
 import { Entry } from './entry';
 import { Quantity } from './quantity';
-import React from 'react';
 import { StoreReviewControllerInterface } from '../../../../../classes/controller/store-review/store-review-controller.interface.ts';
+
 import s from './default.module.css';
+
 interface IProps {
   offer: StoreOfferEntity;
 }
+
 const RecordsComponent: React.FC<IProps> = (props) => {
   const controller = App.useController(StoreReviewControllerInterface);
   const revalidate = App.useRevalidate();
@@ -54,7 +61,7 @@ const RecordsComponent: React.FC<IProps> = (props) => {
                       <Typography size={'caption-m'} weight={'medium'}>
                         <span>
                           {row.currentPrice
-                            ? `${row.currentPrice.value} ${row.currentPrice.currency.value}`
+                            ? `${amountFormat(row.currentPrice.value, { hundredthsAfterDecimal: true })} ${row.currentPrice.currency.value}`
                             : 'Не указана'}
                         </span>
                       </Typography>
@@ -117,4 +124,5 @@ const RecordsComponent: React.FC<IProps> = (props) => {
     </div>
   );
 };
+
 export const Records = App.reactive(RecordsComponent);

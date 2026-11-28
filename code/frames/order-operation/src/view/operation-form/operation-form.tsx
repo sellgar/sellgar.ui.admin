@@ -2,6 +2,7 @@ import React from 'react';
 
 import { useController, useLoaderData, useSubmit } from '@sellgar/app/react';
 import { Form } from '@library/design';
+import { amountFormat } from '@utils/format';
 import { Button, Field, InputNumeral, Label, Textarea, Typography } from '@sellgar/kit';
 
 import { OrderOperationControllerInterface } from '../../classes/controller/order-operation/order-operation-controller.interface.ts';
@@ -52,8 +53,10 @@ export const OperationForm: React.FC = () => {
         </Typography>
         <Typography size={'caption-l'}>
           <p>
-            Сумма заказа: {data.order.management.currentTotal} {data.order.snapshot.currencyCode}. Оплачено:{' '}
-            {data.order.management.paidAmount} {data.order.snapshot.currencyCode}.
+            Сумма заказа: {amountFormat(data.order.management.currentTotal, { hundredthsAfterDecimal: true })}{' '}
+            {data.order.snapshot.currencyCode}. Оплачено:{' '}
+            {amountFormat(data.order.management.paidAmount, { hundredthsAfterDecimal: true })}{' '}
+            {data.order.snapshot.currencyCode}.
           </p>
         </Typography>
         {withItems ? (

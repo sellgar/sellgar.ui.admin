@@ -2,12 +2,11 @@ import React from 'react';
 
 import { useLoaderData } from '@sellgar/app/react';
 import { LinkTypography, Typography } from '@sellgar/kit';
+import { dateFormat, phoneFormat, timeFormat } from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
 
 import s from './default.module.css';
-
-const DATES = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeStyle: 'short' });
 
 export const Contacts: React.FC = () => {
   const order = useLoaderData(OrderReviewControllerInterface);
@@ -23,7 +22,7 @@ export const Contacts: React.FC = () => {
           Телефон:{' '}
           {order.phone ? (
             <LinkTypography>
-              <a href={`tel:${order.phone}`}>{order.phone}</a>
+              <a href={`tel:${order.phone}`}>{phoneFormat(order.phone)}</a>
             </LinkTypography>
           ) : (
             'Не указан'
@@ -43,7 +42,9 @@ export const Contacts: React.FC = () => {
         </p>
       </Typography>
       <Typography size={'caption-l'}>
-        <p>Создан {DATES.format(new Date(order.createdAt))}</p>
+        <p>
+          Создан {dateFormat(order.createdAt)} {timeFormat(order.createdAt)}
+        </p>
       </Typography>
     </section>
   );

@@ -1,8 +1,10 @@
+import React from 'react';
+
 import { useLoaderData } from '@sellgar/app/react';
 import { Typography, Divider } from '@sellgar/kit';
-import { InfoLine } from '@library/design';
+import { phoneFormat } from '@utils/format';
 
-import React from 'react';
+import { InfoLine } from '@library/design';
 
 import { ShopModifyControllerInterface } from '../../../../classes/controller/shop-modify/shop-modify-controller.interface.ts';
 
@@ -93,7 +95,7 @@ export const Legal: React.FC = () => {
         }
         value={
           <Typography size={'caption-m'} weight={'regular'}>
-            <p className={s.value}>{data.legalDetails?.phone}</p>
+            <p className={s.value}>{data.legalDetails?.phone ? phoneFormat(data.legalDetails.phone) : null}</p>
           </Typography>
         }
       />
