@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ThemeController } from '../theme.controller.ts';
 
 describe('ThemeController', () => {
-  it('возвращает принадлежащее widget состояние темы', () => {
+  it('возвращает общее состояние темы приложения', () => {
     const themeStore = createThemeStore();
     const controller = new ThemeController(themeStore);
 

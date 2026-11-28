@@ -1593,6 +1593,7 @@ __metadata:
     "@vite-pwa/assets-generator": "npm:2.0.0"
     "@vitejs/plugin-react-refresh": "npm:1.3.6"
     "@vitejs/plugin-react-swc": "npm:4.3.3"
+    "@widget/theme": "npm:0.0.1"
     eslint: "npm:10.13.0"
     mobx: "npm:6.16.1"
     mobx-react: "npm:9.2.2"

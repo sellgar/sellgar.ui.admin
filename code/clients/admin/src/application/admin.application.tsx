@@ -9,6 +9,8 @@ import {
 } from '@sellgar/app/react';
 import type { ApplicationConfiguratorInterface } from '@sellgar/app/react';
 
+import { ThemeInitializer } from '@widget/theme';
+
 import { MainLayout } from '@layout/main';
 import { ServiceWorkerFeature, ServiceWorkerPresentation } from '@feature/service-worker';
 
@@ -62,7 +64,7 @@ export class AdminApplication extends Application {
       shell: DrawerShell,
     });
 
-    app.initializers([ResolveAuthStateInitializer]);
+    app.initializers([ThemeInitializer, ResolveAuthStateInitializer]);
 
     app.router(createAdminRouter());
   }
