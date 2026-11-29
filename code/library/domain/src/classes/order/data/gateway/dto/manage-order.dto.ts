@@ -18,7 +18,7 @@ import { OrderCommandItemDto } from './order-command-item.dto.ts';
 export class ManageOrderDto implements ManageOrderInput {
   @Expose()
   @IsString()
-  @IsIn(['reduce', 'cancel', 'fulfill', 'return', 'restock', 'refund'])
+  @IsIn(['adjust', 'reduce', 'cancel', 'fulfill', 'return', 'restock', 'refund'])
   kind: ManageOrderInput['kind'];
   @Expose() @IsString() @IsUUID() commandId: string;
   @Expose() @IsString() @Matches(/^[1-9]\d*$/) expectedVersion: string;
@@ -28,7 +28,7 @@ export class ManageOrderDto implements ManageOrderInput {
   @Length(1, 512)
   reason: string;
   @Expose()
-  @ValidateIf((input) => ['reduce', 'fulfill', 'return', 'restock'].includes(input.kind))
+  @ValidateIf((input) => ['adjust', 'reduce', 'fulfill', 'return', 'restock'].includes(input.kind))
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(1000)

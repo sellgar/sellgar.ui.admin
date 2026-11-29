@@ -29,6 +29,15 @@ export const createSchema = (data: OrderOperationDataEntity): yup.ObjectSchema<O
           }),
       )
       .defined()
+      .test(
+        'changed',
+        'Измените количество хотя бы одной позиции',
+        (items) =>
+          data.kind !== 'adjust' ||
+          items.some(
+            (item) => item.quantity !== data.lines.find((line) => line.recordUuid === item.recordUuid)?.quantity,
+          ),
+      )
       .test('selected', 'Укажите количество хотя бы для одной позиции', (items) =>
         data.kind === 'return' || data.kind === 'restock' ? items.some((item) => item.quantity > 0) : true,
       ),

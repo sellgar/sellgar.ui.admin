@@ -1,5 +1,6 @@
 const ORDER_OPERATION_LABELS: Readonly<Record<string, string>> = {
-  reduce: 'Скорректировать состав',
+  adjust: 'Изменение состава',
+  reduce: 'Исключение товаров',
   cancel: 'Отменить заказ',
   fulfill: 'Завершить исполнение',
   return: 'Оформить возврат',

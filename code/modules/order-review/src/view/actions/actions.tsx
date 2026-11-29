@@ -21,9 +21,9 @@ export const Actions: React.FC = () => {
               size={'sm'}
               style={'secondary'}
               disabled={disabled}
-              onClick={() => void controller.openOperation(order.uuid, 'reduce')}
+              onClick={() => void controller.openOperation(order.uuid, order.status === 'ready' ? 'adjust' : 'reduce')}
             >
-              Скорректировать состав
+              {order.status === 'ready' ? 'Скорректировать состав' : 'Оформить отказ'}
             </Button>
             <Button
               size={'sm'}

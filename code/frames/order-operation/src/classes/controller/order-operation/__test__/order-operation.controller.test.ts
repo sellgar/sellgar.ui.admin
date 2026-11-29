@@ -1,19 +1,23 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { OrderServiceInterface } from '@library/domain';
-import type { NavigateServiceInterface, UserRequestServiceInterface } from '@sellgar/app';
+import type { ManageOrderInput, OrderServiceInterface } from '@library/domain';
+import { ConflictException } from '@sellgar/app';
+import type { NavigateServiceInterface, RevalidateServiceInterface, UserRequestServiceInterface } from '@sellgar/app';
 
 import { OrderReviewRoute } from '@library/route-tokens';
 
 import { OrderOperationController } from '../order-operation.controller.ts';
 
 const recordUuid = '6e12f78a-ab0d-4bbe-bc6e-af67c15da75d';
-const setup = (kind: 'reduce' | 'return' | 'fulfill' | 'restock' = 'reduce') => {
+const setup = (kind: ManageOrderInput['kind'] = 'reduce') => {
   const order = {
     uuid: 'order',
     version: '9007199254740993',
+    status: kind === 'adjust' ? 'ready' : kind === 'return' || kind === 'restock' ? 'completed' : 'paid',
     snapshot: { items: [{ recordUuid, productName: 'Тарелка', variantName: 'Белая', clarifications: [] }] },
     management: {
+      inProcess: false,
+      refundDueAmount: '0.00',
       items: [{ recordUuid, quantity: 2, fulfilledQuantity: 2, returnedQuantity: 1, restockedQuantity: 0 }],
     },
   };
@@ -22,10 +26,12 @@ const setup = (kind: 'reduce' | 'return' | 'fulfill' | 'restock' = 'reduce') => 
   const to = vi.fn().mockResolvedValue(undefined);
   const close = vi.fn().mockResolvedValue(undefined);
   const confirm = vi.fn().mockResolvedValue(true);
+  const revalidate = vi.fn().mockResolvedValue(undefined);
   const controller = new OrderOperationController(
     { findByUuid, manage } as unknown as OrderServiceInterface,
     { close, to } as unknown as NavigateServiceInterface,
     { confirm } as unknown as UserRequestServiceInterface,
+    { revalidate } as unknown as RevalidateServiceInterface,
   );
   const params = { uuid: 'order', kind };
   const load = () => controller.loader({ params } as Parameters<OrderOperationController['loader']>[0]);
@@ -33,7 +39,7 @@ const setup = (kind: 'reduce' | 'return' | 'fulfill' | 'restock' = 'reduce') => 
     controller.action({ params, payload: { reason, items: [{ recordUuid, quantity }] } } as Parameters<
       OrderOperationController['action']
     >[0]);
-  return { order, controller, load, action, findByUuid, manage, close, to, confirm };
+  return { order, controller, load, action, findByUuid, manage, close, to, confirm, revalidate };
 };
 
 describe('Manager Order operation', () => {
@@ -94,5 +100,105 @@ describe('Manager Order operation', () => {
     await expect(f.action(1, '  ')).rejects.toThrow('Укажите причину');
     expect(f.confirm).not.toHaveBeenCalled();
     expect(f.manage).not.toHaveBeenCalled();
+  });
+});
+
+describe('Order composition adjustment', () => {
+  it('restores an excluded line and accepts an increase without guessing stock availability', async () => {
+    const f = setup('adjust');
+    f.order.management.items[0].quantity = 0;
+    const data = await f.load();
+    expect(data.unavailableReason).toBeNull();
+    expect(data.lines).toEqual([expect.objectContaining({ recordUuid, quantity: 0, max: 2147483647 })]);
+    await f.action(3);
+    expect(f.manage).toHaveBeenCalledWith(
+      'order',
+      expect.objectContaining({
+        kind: 'adjust',
+        expectedVersion: f.order.version,
+        items: [{ recordUuid, quantity: 3 }],
+      }),
+    );
+  });
+
+  it('requires every current line including zero targets in one adjustment', async () => {
+    const f = setup('adjust');
+    const otherRecordUuid = 'fe12f78a-ab0d-4bbe-bc6e-af67c15da75d';
+    f.order.snapshot.items.push({ ...f.order.snapshot.items[0], recordUuid: otherRecordUuid });
+    f.order.management.items.push({ ...f.order.management.items[0], recordUuid: otherRecordUuid, quantity: 0 });
+    const data = await f.load();
+    expect(data.lines).toHaveLength(2);
+    await expect(f.action(3)).rejects.toThrow('Проверьте состав операции');
+    expect(f.manage).not.toHaveBeenCalled();
+    await f.controller.action({
+      params: { uuid: 'order', kind: 'adjust' },
+      payload: {
+        reason: 'Согласовано',
+        items: [
+          { recordUuid, quantity: 3 },
+          { recordUuid: otherRecordUuid, quantity: 0 },
+        ],
+      },
+    } as Parameters<OrderOperationController['action']>[0]);
+    expect(f.manage.mock.calls[0][1].items).toEqual([
+      { recordUuid, quantity: 3 },
+      { recordUuid: otherRecordUuid, quantity: 0 },
+    ]);
+  });
+
+  it('sends zero targets and refuses a quantity above the server integer contract', async () => {
+    const f = setup('adjust');
+    await f.load();
+    await expect(f.action(2147483648)).rejects.toThrow('Проверьте количество');
+    await f.action(0);
+    expect(f.manage.mock.calls[0][1].items).toEqual([{ recordUuid, quantity: 0 }]);
+  });
+
+  it('does not expose a prepayment editor for a paid order', async () => {
+    const f = setup('adjust');
+    f.order.status = 'paid';
+    expect((await f.load()).unavailableReason).toContain('Действие недоступно');
+    await expect(f.action(3)).rejects.toThrow('Действие недоступно');
+    expect(f.manage).not.toHaveBeenCalled();
+    expect(f.confirm).not.toHaveBeenCalled();
+  });
+
+  it('keeps refusal after payment limited to the current quantity', async () => {
+    const f = setup('reduce');
+    expect((await f.load()).lines[0].max).toBe(2);
+    await expect(f.action(3)).rejects.toThrow('Проверьте количество');
+    f.order.status = 'ready';
+    expect((await f.load()).unavailableReason).toContain('Действие недоступно');
+    await expect(f.action(1)).rejects.toThrow('Действие недоступно');
+    expect(f.manage).not.toHaveBeenCalled();
+  });
+
+  it.each(['processing', 'management'] as const)('blocks a direct drawer during %s', async (processing) => {
+    const f = setup('adjust');
+    if (processing === 'processing') f.order.status = 'processing';
+    else f.order.management.inProcess = true;
+    expect((await f.load()).unavailableReason).toContain('обрабатывается');
+    await expect(f.action()).rejects.toThrow('обрабатывается');
+    expect(f.confirm).not.toHaveBeenCalled();
+    expect(f.manage).not.toHaveBeenCalled();
+  });
+
+  it('refreshes the authoritative order on conflict and requires reopening instead of resubmitting intent', async () => {
+    const f = setup('adjust');
+    await f.load();
+    f.manage.mockImplementationOnce(async () => {
+      f.order.version = '9007199254740994';
+      throw new ConflictException('Order version conflict');
+    });
+    f.revalidate.mockImplementation(async () => {
+      await f.load();
+    });
+    await f.action(3);
+    expect(f.revalidate).toHaveBeenCalledOnce();
+    expect(f.findByUuid).toHaveBeenCalledTimes(2);
+    expect((await f.load()).unavailableReason).toContain('Команда отклонена');
+    await expect(f.action(3)).rejects.toThrow('Команда отклонена');
+    expect(f.manage).toHaveBeenCalledOnce();
+    expect(f.to).not.toHaveBeenCalled();
   });
 });

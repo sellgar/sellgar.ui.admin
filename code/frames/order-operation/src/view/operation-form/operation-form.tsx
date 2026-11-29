@@ -17,13 +17,17 @@ import { ReasonField } from './reason-field';
 import s from './default.module.css';
 
 const LABELS: Readonly<Record<string, string>> = {
+  adjust: 'В заказе после сохранения',
   reduce: 'Оставить в заказе',
   fulfill: 'Принято покупателем',
   return: 'Вернуть',
   restock: 'Принять на склад',
 };
 const HELP: Readonly<Record<string, string>> = {
-  reduce: 'Можно уменьшить количество или исключить позицию, указав 0. Цена за единицу остаётся согласованной.',
+  adjust:
+    'Измените количество или исключите позицию, указав 0. Доступность проверяется при сохранении. Цена за единицу остаётся согласованной. После успешного сохранения на оплату будет 24 часа.',
+  reduce:
+    'Укажите количество, которое останется в заказе. Исключённые товары снимутся с резерва, оплаченная разница будет возвращена. Для увеличения количества оформляется новый заказ.',
   cancel: 'Будут отменены все неисполненные позиции. Резерв освободится, оплаченная сумма будет возвращена.',
   fulfill: 'Отметьте фактически принятое количество. Остальное будет отменено с возвратом оплаченной разницы.',
   return: 'Отметьте возвращаемое количество. Возврат денег и физическая приёмка товара — отдельные операции.',
@@ -35,7 +39,7 @@ export const OperationForm: React.FC = () => {
   const data = useLoaderData(OrderOperationControllerInterface);
   const submit = useSubmit(OrderOperationControllerInterface);
   const controller = useController(OrderOperationControllerInterface);
-  const withItems = ['reduce', 'fulfill', 'return', 'restock'].includes(data.kind);
+  const withItems = ['adjust', 'reduce', 'fulfill', 'return', 'restock'].includes(data.kind);
   const form = ReactHookForm.useForm<OrderOperationInput>({
     defaultValues: {
       reason: '',
@@ -67,7 +71,7 @@ export const OperationForm: React.FC = () => {
                 <p>{LABELS[data.kind]}</p>
               </Typography>
               {data.lines.map((line, index) => (
-                <QuantityLine key={line.recordUuid} line={line} index={index} />
+                <QuantityLine key={line.recordUuid} line={line} index={index} showMaximum={data.kind !== 'adjust'} />
               ))}
               {selectionError ? (
                 <div role={'alert'}>

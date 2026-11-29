@@ -64,11 +64,11 @@ export const Items: React.FC = () => {
             <Column width={120}>
               {({ Head, Cell }) => (
                 <>
-                  <Head label={'Заказано'} />
+                  <Head label={'В заказе'} />
                   <Cell
                     render={({ row }) => (
                       <Typography size={'caption-l'}>
-                        <span>{row.quantity}</span>
+                        <span>{row.current?.quantity ?? '—'}</span>
                       </Typography>
                     )}
                   />
@@ -130,7 +130,8 @@ export const Items: React.FC = () => {
       </Table>
       <Typography size={'caption-m'}>
         <p className={s.secondary}>
-          «Итого» учитывает отмены и оформленные возвраты. «Принято обратно» — товары, фактически полученные на склад.
+          «В заказе» — количество после исключений, до вычета оформленных возвратов. «Итого» учитывает исключения и
+          оформленные возвраты. «Принято обратно» — товары, фактически полученные на склад.
         </p>
       </Typography>
     </section>

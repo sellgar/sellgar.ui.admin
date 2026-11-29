@@ -1,4 +1,4 @@
 export class OrderOperationRoute {
   declare readonly uuid: string;
-  declare readonly kind: 'reduce' | 'cancel' | 'fulfill' | 'return' | 'restock' | 'refund';
+  declare readonly kind: 'adjust' | 'reduce' | 'cancel' | 'fulfill' | 'return' | 'restock' | 'refund';
 }

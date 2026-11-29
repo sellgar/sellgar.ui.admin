@@ -94,6 +94,52 @@ describe('Order domain HTTP boundary', () => {
       items: [{ recordUuid: UUID, quantity: 0 }],
     });
   });
+  it('sends the complete adjustment including excluded and increased lines without sending money', async () => {
+    const otherRecordUuid = 'fe12f78a-ab0d-4bbe-bc6e-af67c15da75d';
+    await service.manage(UUID, {
+      kind: 'adjust',
+      commandId: UUID,
+      expectedVersion: DETAIL.version,
+      reason: 'Согласовано',
+      items: [
+        { recordUuid: UUID, quantity: 0 },
+        { recordUuid: otherRecordUuid, quantity: 2147483647 },
+      ],
+    });
+    expect(requests[0].url).toBe(`/api/admin/v1/orders/${UUID}/adjust`);
+    expect(JSON.parse(requests[0].data)).toEqual({
+      commandId: UUID,
+      expectedVersion: DETAIL.version,
+      reason: 'Согласовано',
+      items: [
+        { recordUuid: UUID, quantity: 0 },
+        { recordUuid: otherRecordUuid, quantity: 2147483647 },
+      ],
+    });
+  });
+  it('accepts adjustment history and keeps its server amount unchanged', async () => {
+    response = {
+      ...DETAIL,
+      operations: [
+        {
+          uuid: UUID,
+          kind: 'adjust',
+          status: 'completed',
+          actorUuid: UUID,
+          actorType: 'staff',
+          reason: 'Согласовано',
+          amount: '0.00',
+          items: [{ recordUuid: UUID, quantity: 3 }],
+          createdAt: DETAIL.createdAt,
+          updatedAt: DETAIL.updatedAt,
+          failureCode: null,
+        },
+      ],
+    };
+    const detail = await service.findByUuid(UUID);
+    expect(detail.operations[0].kind).toBe('adjust');
+    expect(detail.operations[0].amount).toBe('0.00');
+  });
   it('rejects negative quantities before transport', async () => {
     await expect(
       service.manage(UUID, {

@@ -5,8 +5,8 @@ import { OrderOperationItemEntity } from './order-operation-item.entity.ts';
 
 export class OrderOperationEntity {
   @Expose() @IsString() @IsUUID() uuid: string;
-  @Expose() @IsString() @IsIn(['reduce', 'cancel', 'fulfill', 'return', 'restock', 'refund']) kind:
-    'reduce' | 'cancel' | 'fulfill' | 'return' | 'restock' | 'refund';
+  @Expose() @IsString() @IsIn(['adjust', 'reduce', 'cancel', 'fulfill', 'return', 'restock', 'refund']) kind:
+    'adjust' | 'reduce' | 'cancel' | 'fulfill' | 'return' | 'restock' | 'refund';
   @Expose() @IsString() @IsIn(['processing', 'completed', 'failed']) status: 'processing' | 'completed' | 'failed';
   @Expose() @IsString() @IsUUID() actorUuid: string;
   @Expose() @IsIn(['staff', 'customer']) actorType: 'staff' | 'customer';

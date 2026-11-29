@@ -11,6 +11,7 @@ import s from './default.module.css';
 interface IProps {
   line: OrderOperationLineEntity;
   index: number;
+  showMaximum: boolean;
 }
 
 export const QuantityLine: React.FC<IProps> = (props) => {
@@ -32,7 +33,7 @@ export const QuantityLine: React.FC<IProps> = (props) => {
       <div className={s.details}>
         <Label label={props.line.name} caption={props.line.details || undefined} />
         <Typography size={'caption-m'}>
-          <p className={s.secondary}>Не более {props.line.max}</p>
+          <p className={s.secondary}>{props.showMaximum ? `Не более ${props.line.max}` : '0 — исключить из заказа'}</p>
         </Typography>
         {error ? (
           <div id={errorId} role={'alert'}>

@@ -6,4 +6,5 @@ export interface OrderOperationDataEntity {
   order: OrderDetailEntity;
   kind: ManageOrderInput['kind'];
   lines: OrderOperationLineEntity[];
+  unavailableReason: string | null;
 }
