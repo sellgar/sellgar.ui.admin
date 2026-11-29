@@ -24,7 +24,7 @@ export const History: React.FC = () => {
       </Typography>
       {order.operations.length === 0 ? (
         <Typography size={'body-s'}>
-          <p className={s.secondary}>Действий сотрудников пока нет</p>
+          <p className={s.secondary}>Действий пока нет</p>
         </Typography>
       ) : (
         <ol className={s.history}>
@@ -60,7 +60,7 @@ export const History: React.FC = () => {
                   <p className={s.secondary}>
                     {dateFormat(operation.createdAt)} {timeFormat(operation.createdAt)} ·{' '}
                     {amountFormat(operation.amount, { hundredthsAfterDecimal: true })} {order.snapshot.currencyCode} ·
-                    Сотрудник {operation.actorUuid}
+                    {operation.actorType === 'customer' ? 'Покупатель' : `Сотрудник ${operation.actorUuid}`}
                   </p>
                 </Typography>
                 {operation.failureCode ? (
