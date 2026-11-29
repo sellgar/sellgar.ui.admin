@@ -51,8 +51,8 @@ export const Table: React.FC = () => {
                   <Cell
                     render={({ row }) => (
                       <Typography size={'caption-l'}>
-                        <span className={s.identifier} title={row.uuid}>
-                          {row.uuid}
+                        <span className={s.identifier} title={row.externalUuid}>
+                          {row.externalUuid}
                         </span>
                       </Typography>
                     )}

@@ -11,6 +11,7 @@ import { OrderService } from '../../application/order.service.ts';
 const UUID = '6e12f78a-ab0d-4bbe-bc6e-af67c15da75d';
 const DETAIL = {
   uuid: UUID,
+  externalUuid: '7K3M-9R2D',
   version: '9007199254740993',
   status: 'paid',
   snapshotVersion: 1,

@@ -18,7 +18,7 @@ export const Header: React.FC = () => {
       <div>
         <Page.Header.Title>Заказ</Page.Header.Title>
         <Typography size={'caption-m'}>
-          <p className={s.identifier}>{order.uuid}</p>
+          <p className={s.identifier}>{order.externalUuid}</p>
         </Typography>
       </div>
       <div className={s.controls}>
