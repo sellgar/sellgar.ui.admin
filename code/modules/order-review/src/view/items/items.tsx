@@ -10,10 +10,10 @@ import { OrderReviewControllerInterface } from '../../classes/controller/order-r
 import s from './default.module.css';
 
 const QUANTITIES = [
-  ['quantity', 'Не отменено'],
-  ['fulfilledQuantity', 'Выдано'],
-  ['returnedQuantity', 'Возвращено'],
-  ['restockedQuantity', 'Принято на склад'],
+  ['cancelledQuantity', 'Отменено', 120],
+  ['fulfilledQuantity', 'Выдано покупателю', 180],
+  ['returnedQuantity', 'Возврат оформлен', 160],
+  ['restockedQuantity', 'Принято обратно', 160],
 ] as const;
 
 export const Items: React.FC = () => {
@@ -75,8 +75,8 @@ export const Items: React.FC = () => {
                 </>
               )}
             </Column>
-            {QUANTITIES.map(([field, label]) => (
-              <Column width={150} key={field}>
+            {QUANTITIES.map(([field, label, width]) => (
+              <Column width={width} key={field}>
                 {({ Head, Cell }) => (
                   <>
                     <Head label={label} />
@@ -94,7 +94,7 @@ export const Items: React.FC = () => {
             <Column width={160}>
               {({ Head, Cell }) => (
                 <>
-                  <Head label={'Цена'} />
+                  <Head label={'Цена за единицу'} />
                   <Cell
                     render={({ row }) => (
                       <Typography size={'caption-l'}>
@@ -111,7 +111,7 @@ export const Items: React.FC = () => {
             <Column width={160}>
               {({ Head, Cell }) => (
                 <>
-                  <Head label={'Сумма'} />
+                  <Head label={'Итого'} />
                   <Cell
                     render={({ row }) => (
                       <Typography size={'caption-l'}>
@@ -130,7 +130,7 @@ export const Items: React.FC = () => {
       </Table>
       <Typography size={'caption-m'}>
         <p className={s.secondary}>
-          Исходные цены и заказанное количество сохранены. Корректировки и возвраты отражаются отдельно.
+          «Итого» учитывает отмены и оформленные возвраты. «Принято обратно» — товары, фактически полученные на склад.
         </p>
       </Typography>
     </section>
