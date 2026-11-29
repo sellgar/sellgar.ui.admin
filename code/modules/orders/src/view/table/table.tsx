@@ -3,7 +3,7 @@ import React from 'react';
 import { useController, useLoaderData, useRevalidate } from '@sellgar/app/react';
 import { Table as KitTable } from '@sellgar/kit/table';
 import { Badge, Typography } from '@sellgar/kit';
-import { amountFormat, dateFormat, orderStatusFormat, phoneFormat, timeFormat } from '@utils/format';
+import { amountFormat, dateFormat, orderStatusFormat, phoneFormat, statusColorFormat, timeFormat } from '@utils/format';
 
 import { OrderControllerInterface } from '../../classes/controller/order/order-controller.interface.ts';
 
@@ -92,7 +92,11 @@ export const Table: React.FC = () => {
               {({ Head, Cell }) => (
                 <>
                   <Head label={'Состояние'} />
-                  <Cell render={({ row }) => <Badge label={orderStatusFormat(row.status)} size={'sm'} />} />
+                  <Cell
+                    render={({ row }) => (
+                      <Badge label={orderStatusFormat(row.status)} color={statusColorFormat(row.status)} size={'sm'} />
+                    )}
+                  />
                 </>
               )}
             </Column>

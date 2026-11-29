@@ -35,7 +35,7 @@ export const UnitModify: React.FC = () => {
 
   return (
     <FormProvider {...methods}>
-      <form id={UNIT_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={UNIT_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
         <Fields inProcess={submit.inProcess} immutable={Boolean(unit)} />
       </form>
     </FormProvider>

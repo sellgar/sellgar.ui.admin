@@ -23,7 +23,7 @@ export const Filter: React.FC = () => {
   const handleSubmit = form.handleSubmit(submit);
 
   return (
-    <form className={s.wrapper} onSubmit={handleSubmit}>
+    <form noValidate={true} className={s.wrapper} onSubmit={handleSubmit}>
       <div className={s.field}>
         <Field>
           <Field.Content>

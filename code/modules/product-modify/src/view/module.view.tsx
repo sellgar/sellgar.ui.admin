@@ -40,7 +40,7 @@ const ModuleViewComponent: React.FC = () => {
 
   return (
     <RHF.FormProvider {...form}>
-      <form className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} className={s.wrapper} onSubmit={handleSubmit}>
         <Page>
           <Page.Header>
             <Page.Header.Title>{isEdit ? 'Редактирование товара' : 'Новый товар'}</Page.Header.Title>

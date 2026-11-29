@@ -30,7 +30,7 @@ export const Search: React.FC = () => {
 
   return (
     <ReactHF.FormProvider {...methods}>
-      <form className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} className={s.wrapper} onSubmit={handleSubmit}>
         <Form />
       </form>
     </ReactHF.FormProvider>

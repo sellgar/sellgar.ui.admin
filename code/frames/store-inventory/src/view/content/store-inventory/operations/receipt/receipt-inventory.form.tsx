@@ -33,7 +33,7 @@ export const ReceiptInventoryForm: React.FC = () => {
 
   return (
     <FormProvider {...methods}>
-      <form id={STORE_INVENTORY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={STORE_INVENTORY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
         <InventoryOperationFields inProcess={submit.inProcess} quantityLabel={'Количество поступления'} />
       </form>
     </FormProvider>

@@ -31,7 +31,7 @@ export const CategoryModify: React.FC = () => {
 
   return (
     <ReactHookForm.FormProvider {...methods}>
-      <form id={CATEGORY_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={CATEGORY_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
         <Error />
         <Fields />
       </form>

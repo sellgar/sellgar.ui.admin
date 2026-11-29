@@ -2,6 +2,7 @@ import React from 'react';
 import * as App from '@sellgar/app/react';
 import { Table } from '@sellgar/kit/table';
 import { Badge, Typography } from '@sellgar/kit';
+import { statusColorFormat, variantStatusFormat } from '@utils/format';
 import { ProductReviewControllerInterface } from '../../classes/controller/product-review/product-review-controller.interface.ts';
 
 const VariantsComponent: React.FC = () => {
@@ -27,7 +28,11 @@ const VariantsComponent: React.FC = () => {
             {({ Head, Cell }) => (
               <>
                 <Head label={'Статус'} />
-                <Cell render={({ row }) => <Badge label={row.status === 'archived' ? 'В архиве' : 'Активен'} />} />
+                <Cell
+                  render={({ row }) => (
+                    <Badge label={variantStatusFormat(row.status)} color={statusColorFormat(row.status)} />
+                  )}
+                />
               </>
             )}
           </Column>

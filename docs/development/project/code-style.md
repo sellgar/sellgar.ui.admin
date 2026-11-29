@@ -11,7 +11,12 @@
 
 - View components должны быть небольшими и package-local.
 - Для navigation, controllers и loader data использовать runtime hooks из `@sellgar/app/react` и route tokens из `@library/route-tokens`.
-- Для kit form inputs, которым нужна controlled integration, использовать `react-hook-form` controllers.
+- Все формы, в том числе поиск и фильтры, оформлять через `react-hook-form`
+  (`useForm`, `FormProvider`, `handleSubmit`). Для kit form inputs, которым нужна
+  controlled integration, использовать `Controller`/`useController`.
+- Схему валидации хранить рядом с формой и подключать через `yupResolver`.
+  У формы задавать `noValidate`, ошибки показывать под полями через kit Caption.
+  Не использовать ручной `FormData` или отдельный `useState` как модель формы.
 - По возможности инициализировать form values напрямую из loader data.
 
 ## Именование

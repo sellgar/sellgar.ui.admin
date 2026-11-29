@@ -34,7 +34,7 @@ const ModuleViewComponent: React.FC = () => {
 
   return (
     <FormProvider {...form}>
-      <form className={s.form} onSubmit={handleSubmit}>
+      <form noValidate={true} className={s.form} onSubmit={handleSubmit}>
         <Page>
           <Page.Header>
             <Page.Header.Title>{template ? 'Редактирование шаблона' : 'Новый шаблон'}</Page.Header.Title>

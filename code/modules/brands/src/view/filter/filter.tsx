@@ -16,7 +16,7 @@ export const Filter: React.FC = () => {
   const handleSearch = form.handleSubmit(submit);
 
   return (
-    <form className={s.wrapper} onSubmit={handleSearch}>
+    <form noValidate={true} className={s.wrapper} onSubmit={handleSearch}>
       <div className={s.field}>
         <Field>
           <Field.Content>

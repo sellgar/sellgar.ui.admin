@@ -87,7 +87,7 @@ export const StoreModify: React.FC = () => {
 
   return (
     <FormProvider {...methods}>
-      <form id={STORE_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={STORE_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
         <Fields currencies={currencies} />
       </form>
     </FormProvider>

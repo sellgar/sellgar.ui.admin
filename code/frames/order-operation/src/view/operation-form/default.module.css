@@ -5,8 +5,10 @@
   gap: var(--numbers-24);
   padding-bottom: var(--numbers-24);
 }
-.secondary {
-  color: var(--text-base-secondary);
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--numbers-16);
 }
 .controls {
   display: flex;

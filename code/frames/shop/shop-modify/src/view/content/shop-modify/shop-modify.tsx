@@ -33,7 +33,7 @@ export const ShopModify: React.FC = () => {
   });
 
   return (
-    <form id={SHOP_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+    <form noValidate={true} id={SHOP_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
       <FormProvider {...methods}>
         <Base />
         <Contacts />

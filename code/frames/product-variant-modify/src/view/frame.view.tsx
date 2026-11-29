@@ -28,7 +28,7 @@ export const FrameView: React.FC = () => {
   });
   return (
     <RHF.FormProvider {...methods}>
-      <form id={'variant-form'} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={'variant-form'} className={s.wrapper} onSubmit={handleSubmit}>
         <fieldset disabled={submit.inProcess} className={s.fieldset}>
           <Fields />
         </fieldset>

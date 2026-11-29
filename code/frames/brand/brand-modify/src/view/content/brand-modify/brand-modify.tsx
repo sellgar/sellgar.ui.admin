@@ -40,7 +40,7 @@ export const BrandModify: React.FC = () => {
 
   return (
     <RHF.FormProvider {...methods}>
-      <form id={BRAND_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={BRAND_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
         <Fields inProcess={submit.inProcess} immutable={Boolean(data)} />
       </form>
     </RHF.FormProvider>

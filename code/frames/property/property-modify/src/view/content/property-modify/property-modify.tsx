@@ -32,7 +32,7 @@ export const PropertyModify: React.FC = () => {
 
   return (
     <FormProvider {...methods}>
-      <form id={PROPERTY_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
+      <form noValidate={true} id={PROPERTY_MODIFY_FORM_ID} className={s.wrapper} onSubmit={handleSubmit}>
         <Fields inProcess={submit.inProcess} />
       </form>
     </FormProvider>

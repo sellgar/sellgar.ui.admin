@@ -5,6 +5,7 @@
   "version": "0.0.1",
   "main": "src/index.ts",
   "dependencies": {
+    "@hookform/resolvers": "6.0.0",
     "@library/design": "0.0.1",
     "@library/domain": "0.0.1",
     "@library/route-tokens": "0.0.1",
@@ -13,7 +14,9 @@
     "@utils/format": "0.0.1",
     "class-validator": "0.15.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.90.0",
+    "yup": "1.7.1"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

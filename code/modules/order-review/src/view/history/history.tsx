@@ -2,7 +2,14 @@ import React from 'react';
 
 import { useLoaderData } from '@sellgar/app/react';
 import { Badge, Divider, Typography } from '@sellgar/kit';
-import { amountFormat, dateFormat, orderOperationFormat, orderOperationStateFormat, timeFormat } from '@utils/format';
+import {
+  amountFormat,
+  dateFormat,
+  orderOperationFormat,
+  orderOperationStateFormat,
+  statusColorFormat,
+  timeFormat,
+} from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
 
@@ -30,6 +37,7 @@ export const History: React.FC = () => {
                   </Typography>
                   <Badge
                     label={orderOperationStateFormat(operation.status, operation.kind, operation.failureCode)}
+                    color={statusColorFormat(operation.status)}
                     size={'sm'}
                   />
                 </div>

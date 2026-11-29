@@ -33,3 +33,6 @@ export { orderOperationFormat } from './order-operation.ts';
 export { orderOperationStateFormat } from './order-operation-state.ts';
 
 export { phoneFormat } from './phone-number.ts';
+
+export { statusColorFormat } from './status-color.ts';
+export { variantStatusFormat } from './variant-status.ts';

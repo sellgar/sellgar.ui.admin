@@ -3,7 +3,7 @@ import React from 'react';
 import { useController, useLoaderData, useRevalidate } from '@sellgar/app/react';
 import { Page } from '@library/design';
 import { Badge, Button, Typography } from '@sellgar/kit';
-import { orderStatusFormat } from '@utils/format';
+import { orderStatusFormat, statusColorFormat } from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
 
@@ -22,7 +22,7 @@ export const Header: React.FC = () => {
         </Typography>
       </div>
       <div className={s.controls}>
-        <Badge label={orderStatusFormat(order.status)} size={'sm'} />
+        <Badge label={orderStatusFormat(order.status)} color={statusColorFormat(order.status)} size={'sm'} />
         <Button
           size={'sm'}
           style={'secondary'}
