@@ -1,13 +1,20 @@
 import { Expose, Type } from 'class-transformer';
-import { IsArray, IsDefined, IsString, Matches, ValidateIf, ValidateNested } from 'class-validator';
+import { IsArray, IsDefined, IsOptional, IsString, Matches, ValidateIf, ValidateNested } from 'class-validator';
 import { Entity } from '@sellgar/app';
 
 import { CartMetadataEntity } from './cart-metadata.entity.ts';
 import { CartShopEntity } from './cart-shop.entity.ts';
 import { CartItemEntity } from './cart-item.entity.ts';
+import { CartOwnerEntity } from './cart-owner.entity';
 
 @Entity({ identity: 'uuid' })
 export class CartEntity extends CartMetadataEntity {
+  @Expose()
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => CartOwnerEntity)
+  owner?: CartOwnerEntity | null;
+
   @Expose()
   @IsDefined()
   @ValidateNested()

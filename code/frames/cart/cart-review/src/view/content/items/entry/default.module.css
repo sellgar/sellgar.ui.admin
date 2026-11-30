@@ -3,19 +3,23 @@
   flex-direction: column;
   gap: var(--numbers-4);
   min-width: 0;
-  padding: var(--numbers-8);
-  font-size: var(--typography-size-caption-m);
+  padding: var(--numbers-8) 0;
   overflow-wrap: anywhere;
 }
 
-.name {
+.name,
+.specification,
+.article,
+.warning {
   margin: 0;
-  color: var(--text-base-primary);
-  font-weight: var(--typography-weight-semi-bold);
 }
-
-.detail,
-.message {
-  margin: 0;
+.name,
+.specification {
+  color: var(--text-base-primary);
+}
+.article {
   color: var(--text-base-secondary);
+}
+.warning {
+  color: var(--text-status-warning);
 }

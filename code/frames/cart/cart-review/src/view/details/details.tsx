@@ -1,43 +1,84 @@
 import React from 'react';
 
-import { useLoaderData } from '@sellgar/app/react';
-import { dateFormat, timeFormat } from '@utils/format';
-
-import { CartReviewControllerInterface } from '../../classes/controller/cart-review/cart-review-controller.interface.ts';
+import { Badge, Typography } from '@sellgar/kit';
+import { dateFormat, timeFormat, statusColorFormat } from '@utils/format';
+import type { CartEntity } from '@library/domain';
 
 import s from './default.module.css';
 
-export const Details: React.FC = () => {
-  const cart = useLoaderData(CartReviewControllerInterface);
+interface IProps {
+  cart: CartEntity;
+}
 
-  if (cart === null) return null;
+export const Details: React.FC<IProps> = (props) => {
+  const cart = props.cart;
+  const active = cart.closedAt === null;
 
   return (
-    <dl className={s.wrapper}>
-      <dt className={s.label}>Магазин</dt>
-      <dd className={s.value}>{cart.shop.name ?? cart.shop.uuid}</dd>
-      <dt className={s.label}>Корзина</dt>
-      <dd className={s.value}>{cart.uuid}</dd>
-      <dt className={s.label}>Владелец</dt>
-      <dd className={s.value}>{cart.ownerUuid}</dd>
-      <dt className={s.label}>Состояние</dt>
-      <dd className={s.value}>{cart.closedAt === null ? 'Активна' : 'Закрыта'}</dd>
-      <dt className={s.label}>Создана</dt>
-      <dd className={s.value}>
-        {dateFormat(cart.createdAt)} {timeFormat(cart.createdAt)}
-      </dd>
-      <dt className={s.label}>Обновлена</dt>
-      <dd className={s.value}>
-        {dateFormat(cart.updatedAt)} {timeFormat(cart.updatedAt)}
-      </dd>
-      {cart.closedAt !== null ? (
-        <>
-          <dt className={s.label}>Закрыта</dt>
+    <section className={s.wrapper} aria-label="Сведения о корзине">
+      <Typography size="caption-l" weight="medium">
+        <h3 className={s.title}>Сведения о корзине</h3>
+      </Typography>
+      <dl className={s.fields}>
+        <div className={s.field}>
+          <Typography size="caption-m" weight="regular">
+            <dt className={s.label}>Магазин</dt>
+          </Typography>
+          <Typography size="caption-l" weight="regular">
+            <dd className={s.value}>{cart.shop.name ?? 'Не указан'}</dd>
+          </Typography>
+        </div>
+        <div className={s.field}>
+          <Typography size="caption-m" weight="regular">
+            <dt className={s.label}>Состояние</dt>
+          </Typography>
           <dd className={s.value}>
-            {dateFormat(cart.closedAt)} {timeFormat(cart.closedAt)}
+            <Badge
+              size="sm"
+              color={statusColorFormat(active ? 'active' : 'closed')}
+              label={active ? 'Активна' : 'Закрыта'}
+            />
           </dd>
-        </>
-      ) : null}
-    </dl>
+        </div>
+        <div className={s.field}>
+          <Typography size="caption-m" weight="regular">
+            <dt className={s.label}>Создана</dt>
+          </Typography>
+          <Typography size="caption-l" weight="regular">
+            <dd className={s.value}>
+              <time dateTime={cart.createdAt}>
+                {dateFormat(cart.createdAt)} {timeFormat(cart.createdAt)}
+              </time>
+            </dd>
+          </Typography>
+        </div>
+        <div className={s.field}>
+          <Typography size="caption-m" weight="regular">
+            <dt className={s.label}>Обновлена</dt>
+          </Typography>
+          <Typography size="caption-l" weight="regular">
+            <dd className={s.value}>
+              <time dateTime={cart.updatedAt}>
+                {dateFormat(cart.updatedAt)} {timeFormat(cart.updatedAt)}
+              </time>
+            </dd>
+          </Typography>
+        </div>
+        {cart.closedAt !== null ? (
+          <div className={s.field}>
+            <Typography size="caption-m" weight="regular">
+              <dt className={s.label}>Закрыта</dt>
+            </Typography>
+            <Typography size="caption-l" weight="regular">
+              <dd className={s.value}>
+                <time dateTime={cart.closedAt}>
+                  {dateFormat(cart.closedAt)} {timeFormat(cart.closedAt)}
+                </time>
+              </dd>
+            </Typography>
+          </div>
+        ) : null}
+      </dl>
+    </section>
   );
 };

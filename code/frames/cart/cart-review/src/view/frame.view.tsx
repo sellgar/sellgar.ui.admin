@@ -2,11 +2,11 @@ import React from 'react';
 
 import { useLoaderData } from '@sellgar/app/react';
 
-import { CartReviewControllerInterface } from '../classes/controller/cart-review/cart-review-controller.interface.ts';
+import { CartReviewControllerInterface } from '../classes/controller/cart-review/cart-review-controller.interface';
 import { Details } from './details';
-import { Items } from './items';
+import { Content } from './content';
 import { Missing } from './missing';
-import { Total } from './total';
+import { Owner } from './owner';
 
 import s from './default.module.css';
 
@@ -17,9 +17,9 @@ export const FrameView: React.FC = () => {
 
   return (
     <div className={s.wrapper}>
-      <Details />
-      <Items />
-      <Total />
+      <Details cart={cart} />
+      <Owner owner={cart.owner} />
+      <Content cart={cart} />
     </div>
   );
 };

@@ -8,3 +8,5 @@ export type { CartQueryInput } from './data/gateway/input/cart-query.input.ts';
 export type { AddCartItemInput } from './data/gateway/input/add-cart-item.input.ts';
 export type { SetCartItemQuantityInput } from './data/gateway/input/set-cart-item-quantity.input.ts';
 export type { RemoveCartItemInput } from './data/gateway/input/remove-cart-item.input.ts';
+
+export { CartOwnerEntity } from './domain/cart-owner.entity';

@@ -22,6 +22,11 @@
   `CartServiceInterface`: `getAll`, `findByUuid`, `addItem`, `setItemQuantity`, `removeItem`.
 - Источник контракта — административная ветка `/v1/carts` gateway. Список содержит
   `CartSummaryEntity`, карточка — `CartEntity`; результат команды — `CartItemMutationEntity`.
+- Карточка содержит CartOwnerEntity: kind=user/guest/unknown и nullable user
+  с логином/ФИО. Источник — Identity через Admin Gateway, не отдельный UI-запрос.
+  Отсутствующий owner допустим при независимом обновлении gateway и клиента;
+  интерфейс сообщает об отсутствии сведений и не считает владельца гостем.
+  Полученный owner проходит вложенную валидацию; лишние поля не сохраняются.
 - `addItem` увеличивает количество, `setItemQuantity` задаёт абсолютное значение.
   Технических ключей внутренних команд Cart в frontend Input/DTO нет;
   backend gateway добавляет их при обращении к сервису.

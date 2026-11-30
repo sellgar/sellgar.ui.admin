@@ -1,0 +1,5 @@
+.wrapper {
+  color: var(--text-base-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

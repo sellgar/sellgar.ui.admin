@@ -3,6 +3,7 @@ export { BrandEntity, BrandResultEntity, BrandServiceInterface } from './brand';
 export type { CreateBrandInput, UpdateBrandInput } from './brand';
 export {
   CartEntity,
+  CartOwnerEntity,
   CartItemEntity,
   CartSummaryEntity,
   CartResultEntity,

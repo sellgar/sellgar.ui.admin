@@ -10,7 +10,9 @@ export const Missing: React.FC = () => {
       <Typography size="body-m" weight="semi-bold">
         <p className={s.title}>Корзина не найдена</p>
       </Typography>
-      <p className={s.message}>Возможно, корзина уже удалена. Закройте просмотр и обновите список.</p>
+      <Typography size="caption-l" weight="regular">
+        <p className={s.message}>Возможно, корзина уже удалена. Закройте просмотр и обновите список.</p>
+      </Typography>
     </div>
   );
 };

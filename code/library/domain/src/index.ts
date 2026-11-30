@@ -6,6 +6,7 @@ export {
   BrandResultEntity,
   BrandServiceInterface,
   CartEntity,
+  CartOwnerEntity,
   CartItemEntity,
   CartSummaryEntity,
   CartResultEntity,

@@ -23,6 +23,7 @@ const metadata = {
   closedAt: null,
 };
 const createCart = () => ({
+  owner: { kind: 'guest', user: null },
   ...metadata,
   shop: { uuid: ownerUuid, name: 'Центр' },
   items: [
@@ -218,6 +219,33 @@ describe('Cart domain through HTTP transport', () => {
     expect(JSON.parse(requests[0].data)).toEqual({ version: rowVersion });
     expect(requests[0].headers.get('Content-Type')).toContain('application/json');
     expect(result.quantity).toBeUndefined();
+  });
+
+  it('hydrates the user profile without exposing undeclared fields', async () => {
+    response = {
+      ...createCart(),
+      owner: {
+        kind: 'user',
+        user: { login: 'buyer', name: 'Анна', surname: null, patronymic: null, password: 'drop' },
+      },
+    };
+    const cart = await service.findByUuid(uuid);
+    expect(cart.owner?.user).toEqual({ login: 'buyer', name: 'Анна', surname: null, patronymic: null });
+  });
+
+  it('keeps the cart readable during an additive owner-contract rollout', async () => {
+    const { owner: _owner, ...cart } = createCart();
+    response = cart;
+    expect((await service.findByUuid(uuid)).owner).toBeUndefined();
+  });
+
+  it.each([
+    { kind: 'invalid', user: null },
+    { kind: 'user', user: null },
+    { kind: 'user', user: { login: 42, name: null, surname: null, patronymic: null } },
+  ])('rejects malformed owner details %j', async (owner) => {
+    response = { ...createCart(), owner };
+    await expect(service.findByUuid(uuid)).rejects.toBeDefined();
   });
 
   it('reuses the validated body on executor retry', async () => {

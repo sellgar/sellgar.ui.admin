@@ -13,7 +13,9 @@ export const Exception: React.FC = () => {
       <Typography size="body-m" weight="semi-bold">
         <p className={s.title}>Не удалось загрузить корзину</p>
       </Typography>
-      <p className={s.message}>Попробуйте загрузить данные ещё раз.</p>
+      <Typography size="caption-l" weight="regular">
+        <p className={s.message}>Попробуйте загрузить данные ещё раз.</p>
+      </Typography>
       {recovery.retry ? (
         <Button
           type="button"

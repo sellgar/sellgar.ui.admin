@@ -1,0 +1,10 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.quantity {
+  color: var(--text-base-primary);
+  font-variant-numeric: tabular-nums;
+}

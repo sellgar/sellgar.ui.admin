@@ -10,5 +10,10 @@ import { MainLayout } from './layout/main';
 import { FrameView } from './view/frame.view.tsx';
 
 @UseBindings(CartReviewBindings)
-@Module({ layouts: [MainLayout], view: FrameView, fallback: <Fallback />, exception: <Exception /> })
+@Module({
+  layouts: [MainLayout],
+  view: FrameView,
+  fallback: <Fallback />,
+  exception: <Exception />,
+})
 export class CartReviewFrame {}
