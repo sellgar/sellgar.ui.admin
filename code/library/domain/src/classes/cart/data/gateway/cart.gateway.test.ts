@@ -241,6 +241,7 @@ describe('Cart domain through HTTP transport', () => {
 
   it.each([
     { kind: 'invalid', user: null },
+    { kind: 'guest', user: null, expiresAt: 'invalid' },
     { kind: 'user', user: null },
     { kind: 'user', user: { login: 42, name: null, surname: null, patronymic: null } },
   ])('rejects malformed owner details %j', async (owner) => {
@@ -316,5 +317,20 @@ describe('Cart domain through HTTP transport', () => {
     await expect(service.setItemQuantity(uuid, recordUuid, { version: '1', quantity: 2 })).rejects.toBeInstanceOf(
       ConflictException,
     );
+  });
+  it('hydrates list owners through the list response', async () => {
+    response = {
+      items: [
+        {
+          ...metadata,
+          itemsCount: 1,
+          shop: { uuid: ownerUuid, name: 'Shop' },
+          owner: { kind: 'guest', user: null, expiresAt: '2026-12-30T12:00:00.000Z' },
+        },
+      ],
+      meta: { limit: 50, nextToken: null },
+    };
+    const result = await service.getAll();
+    expect(result.items[0].owner).toEqual({ kind: 'guest', user: null, expiresAt: '2026-12-30T12:00:00.000Z' });
   });
 });

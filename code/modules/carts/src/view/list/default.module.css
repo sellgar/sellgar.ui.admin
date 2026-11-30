@@ -9,12 +9,10 @@
 
 .value {
   display: block;
-  padding: var(--numbers-8) var(--numbers-12);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--text-base-primary);
-  font-size: var(--typography-size-caption-l);
 }
 
 .empty {

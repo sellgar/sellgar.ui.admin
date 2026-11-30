@@ -3,7 +3,7 @@ import React from 'react';
 import { Page, PageTitle } from '@library/design';
 import { ShoppingCartLineIcon } from '@sellgar/kit/icons';
 
-import { Table } from './table';
+import { List } from './list';
 
 export const ModuleView: React.FC = () => {
   return (
@@ -14,7 +14,7 @@ export const ModuleView: React.FC = () => {
         </PageTitle>
       </Page.Header>
       <Page.Content>
-        <Table />
+        <List />
       </Page.Content>
     </Page>
   );

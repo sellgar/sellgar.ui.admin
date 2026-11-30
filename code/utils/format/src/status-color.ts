@@ -10,6 +10,7 @@ export const statusColorFormat = (status: string): 'green' | 'blue' | 'orange' |
     case 'processing':
       return 'blue';
 
+    case 'closed':
     case 'ready':
     case 'expiring':
       return 'orange';

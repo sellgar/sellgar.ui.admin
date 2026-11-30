@@ -1,5 +1,5 @@
 import { Expose, Type } from 'class-transformer';
-import { IsDefined, IsIn, ValidateIf, ValidateNested } from 'class-validator';
+import { IsDateString, IsDefined, IsIn, IsOptional, ValidateIf, ValidateNested } from 'class-validator';
 
 import { CartOwnerUserEntity } from './cart-owner-user.entity';
 
@@ -14,4 +14,8 @@ export class CartOwnerEntity {
   @ValidateNested()
   @Type(() => CartOwnerUserEntity)
   user: CartOwnerUserEntity | null;
+  @Expose()
+  @IsOptional()
+  @IsDateString()
+  expiresAt?: string | null;
 }
