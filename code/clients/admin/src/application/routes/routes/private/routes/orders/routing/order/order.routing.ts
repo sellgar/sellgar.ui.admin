@@ -1,13 +1,8 @@
-import * as Tokens from '@library/route-tokens';
-import { param, segments } from '@sellgar/app';
-import { Route, Router } from '@sellgar/app/react';
+import { Router } from '@sellgar/app/react';
+
+import { orderOperationRoute } from './routes/operation';
+import { orderReviewRoute } from './routes/review';
 
 export const orderRouting = new Router({
-  routes: [
-    new Route({
-      token: Tokens.OrderOperationRoute,
-      address: segments('order', param('uuid'), param('kind')),
-      load: () => import('@frame/order-operation'),
-    }),
-  ],
+  routes: [orderOperationRoute, orderReviewRoute],
 });

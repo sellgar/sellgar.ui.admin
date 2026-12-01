@@ -1,7 +1,7 @@
 {
   "private": true,
   "type": "module",
-  "name": "@module/order-review",
+  "name": "@frame/order-review",
   "version": "0.0.1",
   "main": "src/index.ts",
   "dependencies": {

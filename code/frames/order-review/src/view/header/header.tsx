@@ -1,8 +1,7 @@
 import React from 'react';
 
 import { useController, useLoaderData, useRevalidate } from '@sellgar/app/react';
-import { Page } from '@library/design';
-import { Badge, Button, Typography } from '@sellgar/kit';
+import { Badge, Button, Drawer, Typography } from '@sellgar/kit';
 import { orderStatusFormat, statusColorFormat } from '@utils/format';
 
 import { OrderReviewControllerInterface } from '../../classes/controller/order-review/order-review-controller.interface.ts';
@@ -16,7 +15,9 @@ export const Header: React.FC = () => {
   return (
     <div className={s.wrapper}>
       <div>
-        <Page.Header.Title>Заказ</Page.Header.Title>
+        <Typography size={'body-m'} weight={'medium'}>
+          <h2 className={s.title}>Заказ</h2>
+        </Typography>
         <Typography size={'caption-m'}>
           <p className={s.identifier}>{order.externalUuid}</p>
         </Typography>
@@ -31,6 +32,7 @@ export const Header: React.FC = () => {
         >
           Обновить
         </Button>
+        <Drawer.Close aria-label={'Закрыть просмотр заказа'} />
       </div>
     </div>
   );

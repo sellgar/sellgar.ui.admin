@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Page } from '@library/design';
+import { FrameLayout } from '@library/design';
 
 import { Header } from './header';
 import { Contacts } from './contacts';
@@ -11,12 +11,12 @@ import { History } from './history';
 
 import s from './default.module.css';
 
-export const ModuleView: React.FC = () => (
-  <Page>
-    <Page.Header>
+export const FrameView: React.FC = () => (
+  <FrameLayout>
+    <FrameLayout.Header>
       <Header />
-    </Page.Header>
-    <Page.Content>
+    </FrameLayout.Header>
+    <FrameLayout.Content>
       <div className={s.wrapper}>
         <Contacts />
         <Money />
@@ -24,6 +24,6 @@ export const ModuleView: React.FC = () => (
         <Items />
         <History />
       </div>
-    </Page.Content>
-  </Page>
+    </FrameLayout.Content>
+  </FrameLayout>
 );

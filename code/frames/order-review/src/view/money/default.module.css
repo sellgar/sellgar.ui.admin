@@ -1,0 +1,14 @@
+.wrapper {
+  min-width: 0;
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--numbers-12) var(--numbers-32);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--numbers-16) 0;
+  font-variant-numeric: tabular-nums;
+}

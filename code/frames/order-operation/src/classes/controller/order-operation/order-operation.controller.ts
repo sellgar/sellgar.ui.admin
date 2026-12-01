@@ -157,6 +157,12 @@ export class OrderOperationController implements OrderOperationControllerInterfa
   }
 
   close(): Promise<void> {
-    return this.navigate.close();
+    if (!this.data) return this.navigate.close();
+
+    return this.navigate.to(OrderReviewRoute, {
+      params: { uuid: this.data.order.uuid },
+      replace: true,
+      revalidate: false,
+    });
   }
 }

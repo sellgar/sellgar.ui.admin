@@ -2,16 +2,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--numbers-24);
+  gap: var(--numbers-16);
   width: 100%;
-  flex-wrap: wrap;
+  padding: var(--numbers-16) var(--numbers-24);
 }
+
+.title {
+  margin: 0;
+  color: var(--text-base-primary);
+}
+
 .controls {
   display: flex;
   align-items: center;
-  gap: var(--numbers-16);
+  gap: var(--numbers-8);
 }
 .identifier {
+  margin: 0;
   color: var(--text-base-secondary);
   overflow-wrap: anywhere;
 }

@@ -134,7 +134,7 @@
 
 ## Управление заказами
 
-- `/orders` — список с `items/meta.nextToken`, Collector, Revalidate и загрузкой по последней строке. `/orders/:uuid` — отдельная страница заказа. Вложенный `@frame/order-operation` открывается по route token, используя общий Drawer shell.
+- `/orders` — список с `items/meta.nextToken`, Collector, Revalidate и загрузкой по последней строке. Карточка `@frame/order-review` открывается поверх списка по `/orders#order/:uuid`; отдельной страницы `/orders/:uuid` нет. `@frame/order-operation` находится в том же nested router по `#order/:uuid/:kind`, используя общий Drawer shell. Кнопка «Назад» и успешная команда возвращают в карточку по OrderReviewRoute.
 - Все допущенные в Admin сотрудники могут выполнять операции по прямому решению пользователя. Frontend не передаёт автора; gateway получает actorUuid из проверенной сессии.
 - Исходный snapshot и цены не редактируются. Текущие количества/суммы и история приходят от Order. Денежные суммы/версии остаются строками; UI не вычисляет сумму возврата.
 - Для adjust/reduce/cancel/fulfill/return/restock/refund обязательны commandId, expectedVersion и причина. Controller сохраняет commandId и исходное намерение на повтор после потерянного ответа; изменять уже отправленное действие незаметно нельзя.

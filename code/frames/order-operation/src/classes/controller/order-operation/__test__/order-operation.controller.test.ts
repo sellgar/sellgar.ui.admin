@@ -43,6 +43,19 @@ const setup = (kind: ManageOrderInput['kind'] = 'reduce') => {
 };
 
 describe('Manager Order operation', () => {
+  it('returns from an operation to the order frame without submitting a command', async () => {
+    const f = setup();
+    await f.load();
+    await f.controller.close();
+    expect(f.to).toHaveBeenCalledWith(OrderReviewRoute, {
+      params: { uuid: 'order' },
+      replace: true,
+      revalidate: false,
+    });
+    expect(f.manage).not.toHaveBeenCalled();
+    expect(f.close).not.toHaveBeenCalled();
+  });
+
   it('permits a further return after a partial return but rejects a fully returned order', async () => {
     const f = setup('return');
     f.order.status = 'partially_returned';
