@@ -42,6 +42,28 @@ describe('StoreController cursor collection', () => {
     expect(f.controller.hasMore).toBe(false);
   });
 
+  it.each(['name', 'price'])(
+    'передаёт сортировку %s и начинает первую страницу при смене направления',
+    async (sortBy) => {
+      const f = setup();
+      f.read
+        .mockResolvedValueOnce(page(['ascending'], 'name-cursor'))
+        .mockResolvedValueOnce(page(['descending'], null));
+      f.get.mockReturnValue({ search: 'майка', sortBy, sortDirection: 'asc' });
+      expect(ids(await f.controller.loader())).toEqual(['ascending']);
+      f.get.mockReturnValue({ search: 'майка', sortBy, sortDirection: 'desc' });
+      expect(ids(await f.controller.loader())).toEqual(['descending']);
+      expect(f.read.mock.calls.map((args) => args[0].nextToken)).toEqual([undefined, undefined]);
+      expect(f.read).toHaveBeenLastCalledWith({
+        search: 'майка',
+        sortBy,
+        sortDirection: 'desc',
+        limit: 50,
+        nextToken: undefined,
+      });
+    },
+  );
+
   it('не запрашивает страницу после nextToken=null', async () => {
     const f = setup();
     f.read.mockResolvedValue(page(['only'], null));
@@ -110,5 +132,35 @@ describe('StoreController cursor collection', () => {
     f.get.mockReturnValue({ search: 'old' });
     expect(ids(await f.controller.loader())).toEqual(['restored']);
     expect(f.read.mock.calls.map((args) => args[0].nextToken)).toEqual([undefined, undefined, undefined]);
+  });
+
+  it('сбрасывает курсор при смене столбца или направления и сохраняет поиск', async () => {
+    const f = setup();
+    f.read
+      .mockResolvedValueOnce(page(['created'], 'created-cursor'))
+      .mockResolvedValueOnce(page(['updated'], 'updated-cursor'))
+      .mockResolvedValueOnce(page(['reversed'], 'reversed-cursor'))
+      .mockResolvedValueOnce(page(['next'], null));
+
+    f.get.mockReturnValue({ search: 'майка', sortBy: 'createdAt', sortDirection: 'desc' });
+    await f.controller.loader();
+    f.get.mockReturnValue({ search: 'майка', sortBy: 'updatedAt', sortDirection: 'desc' });
+    expect(ids(await f.controller.loader())).toEqual(['updated']);
+    f.get.mockReturnValue({ search: 'майка', sortBy: 'updatedAt', sortDirection: 'asc' });
+    expect(ids(await f.controller.loader())).toEqual(['reversed']);
+    expect(ids(await f.controller.loader())).toEqual(['reversed', 'next']);
+    expect(f.read.mock.calls.map((args) => args[0].nextToken)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      'reversed-cursor',
+    ]);
+    expect(f.read).toHaveBeenLastCalledWith({
+      search: 'майка',
+      sortBy: 'updatedAt',
+      sortDirection: 'asc',
+      limit: 50,
+      nextToken: 'reversed-cursor',
+    });
   });
 });
