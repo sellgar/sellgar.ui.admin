@@ -103,13 +103,6 @@ export const List: React.FC = () => {
           </>
         )}
       </Table>
-      {carts.items.length === 0 ? (
-        <Typography size="caption-m" weight="regular">
-          <p className={s.empty} role="status">
-            Корзины не найдены
-          </p>
-        </Typography>
-      ) : null}
     </div>
   );
 };

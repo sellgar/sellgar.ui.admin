@@ -24,8 +24,3 @@
   flex: 0 0 var(--numbers-24);
   margin-right: var(--numbers-8);
 }
-
-.empty {
-  color: var(--text-base-secondary);
-  padding: var(--numbers-16);
-}

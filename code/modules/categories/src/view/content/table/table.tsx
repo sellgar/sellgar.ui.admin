@@ -1,5 +1,6 @@
 import { CategoryModifyRoute } from '@library/route-tokens';
 import * as App from '@sellgar/app/react';
+import { Typography } from '@sellgar/kit';
 import { Table as TableComponent } from '@sellgar/kit/table';
 
 import React from 'react';
@@ -16,21 +17,26 @@ const TableView: React.FC = () => {
   const revalidate = App.useRevalidate();
   const navigate = App.useNavigate();
 
-  if (!tree) return <p className={s.empty}>Добавьте магазин, чтобы организовать его категории.</p>;
-
   return (
     <div className={s.wrapper}>
       <TableComponent
         loading={revalidate.inProcess}
         size={'md'}
-        data={{ nodes: tree.nodes }}
+        data={{ nodes: tree?.nodes ?? [] }}
         row={{
           handlers: { click: ({ row }) => void navigate.to(CategoryModifyRoute, { params: { uuid: row.uuid } }) },
         }}
         tree={{ isUse: true, accessor: (row) => row.children, defaultExpanded: true }}
       >
-        {({ Column }) => (
+        {({ Column, Empty }) => (
           <>
+            {!tree ? (
+              <Empty>
+                <Typography size={'caption-l'}>
+                  <p role={'status'}>Добавьте магазин, чтобы организовать его категории.</p>
+                </Typography>
+              </Empty>
+            ) : null}
             <Column width={320} minWidth={280} resizable={true}>
               {({ Head, Cell }) => (
                 <>

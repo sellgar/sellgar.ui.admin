@@ -14,8 +14,3 @@
   white-space: nowrap;
   color: var(--text-base-primary);
 }
-
-.empty {
-  margin: 0;
-  color: var(--text-base-secondary);
-}

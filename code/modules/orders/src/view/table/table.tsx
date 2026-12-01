@@ -3,9 +3,11 @@ import React from 'react';
 import { useController, useLoaderData, useRevalidate } from '@sellgar/app/react';
 import { Table as KitTable } from '@sellgar/kit/table';
 import { Badge, Typography } from '@sellgar/kit';
-import { amountFormat, dateFormat, orderStatusFormat, phoneFormat, statusColorFormat, timeFormat } from '@utils/format';
+import { amountFormat, dateFormat, orderStatusFormat, statusColorFormat, timeFormat } from '@utils/format';
 
 import { OrderControllerInterface } from '../../classes/controller/order/order-controller.interface.ts';
+
+import { Contact } from './contact';
 
 import s from './default.module.css';
 
@@ -78,13 +80,7 @@ export const Table: React.FC = () => {
               {({ Head, Cell }) => (
                 <>
                   <Head label={'Контакт'} />
-                  <Cell
-                    render={({ row }) => (
-                      <Typography size={'caption-l'}>
-                        <span>{row.phone ? phoneFormat(row.phone) : (row.email ?? 'Не указан')}</span>
-                      </Typography>
-                    )}
-                  />
+                  <Cell render={({ row }) => <Contact order={row} />} />
                 </>
               )}
             </Column>
@@ -120,11 +116,6 @@ export const Table: React.FC = () => {
           </>
         )}
       </KitTable>
-      {data.items.length === 0 ? (
-        <Typography size={'caption-l'}>
-          <p role={'status'}>Заказы не найдены</p>
-        </Typography>
-      ) : null}
     </div>
   );
 };
