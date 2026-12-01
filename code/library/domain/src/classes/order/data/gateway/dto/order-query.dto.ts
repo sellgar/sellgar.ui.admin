@@ -20,6 +20,8 @@ export class OrderQueryDto implements OrderQueryInput {
     'expired',
     'cancelled',
     'completed',
+    'partially_returned',
+    'returned',
   ])
   status?: string;
   @Expose() @IsOptional() @IsString() @IsUUID() shopUuid?: string;

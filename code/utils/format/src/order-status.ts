@@ -10,6 +10,8 @@ const ORDER_STATUS_LABELS: Readonly<Record<string, string>> = {
   expired: 'Срок оплаты истёк',
   cancelled: 'Отменён',
   completed: 'Исполнен',
+  partially_returned: 'Частично возвращён',
+  returned: 'Возвращён',
 };
 
 export const orderStatusFormat = (status: string): string => ORDER_STATUS_LABELS[status] ?? status;

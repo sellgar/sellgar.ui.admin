@@ -10,6 +10,8 @@ export const statusColorFormat = (status: string): 'green' | 'blue' | 'orange' |
     case 'processing':
       return 'blue';
 
+    case 'partially_returned':
+    case 'returned':
     case 'closed':
     case 'ready':
     case 'expiring':

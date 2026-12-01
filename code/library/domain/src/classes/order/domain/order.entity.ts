@@ -45,6 +45,8 @@ export class OrderEntity {
     'expired',
     'cancelled',
     'completed',
+    'partially_returned',
+    'returned',
   ])
   status:
     | 'draft'
@@ -57,7 +59,9 @@ export class OrderEntity {
     | 'expiring'
     | 'expired'
     | 'cancelled'
-    | 'completed';
+    | 'completed'
+    | 'partially_returned'
+    | 'returned';
   @Expose()
   @Equals(1)
   snapshotVersion: number;

@@ -71,6 +71,14 @@ describe('Order domain HTTP boundary', () => {
     expect(detail.management.currentTotal).toBe('9007199254740993.50');
     expect(detail.phone).toBeNull();
   });
+  it.each(['partially_returned', 'returned'])('accepts %s in list, detail and filters', async (status) => {
+    response = { ...DETAIL, status };
+    expect((await service.findByUuid(UUID)).status).toBe(status);
+    response = { items: [{ ...DETAIL, status }], meta: { nextToken: null } };
+    expect((await service.getAll({ status, limit: 50 })).items[0].status).toBe(status);
+    expect(requests[1].params.status).toBe(status);
+  });
+
   it('forwards search and nextToken without total/offset', async () => {
     response = { items: [DETAIL], meta: { nextToken: null } };
     const page = await service.getAll({ search: 'Тарелка', limit: 50, nextToken: 'next' });

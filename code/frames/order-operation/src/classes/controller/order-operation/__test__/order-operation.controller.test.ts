@@ -43,6 +43,28 @@ const setup = (kind: ManageOrderInput['kind'] = 'reduce') => {
 };
 
 describe('Manager Order operation', () => {
+  it('permits a further return after a partial return but rejects a fully returned order', async () => {
+    const f = setup('return');
+    f.order.status = 'partially_returned';
+    expect((await f.load()).unavailableReason).toBeNull();
+    await f.action(1);
+    expect(f.manage).toHaveBeenCalledOnce();
+    const full = setup('return');
+    full.order.status = 'returned';
+    full.order.management.items[0].returnedQuantity = 2;
+    expect((await full.load()).unavailableReason).toContain('Действие недоступно');
+    await expect(full.action(1)).rejects.toThrow('Действие недоступно');
+    expect(full.manage).not.toHaveBeenCalled();
+  });
+
+  it.each(['partially_returned', 'returned'])('permits physical receipt for %s', async (status) => {
+    const f = setup('restock');
+    f.order.status = status;
+    expect((await f.load()).unavailableReason).toBeNull();
+    await f.action(1);
+    expect(f.manage).toHaveBeenCalledOnce();
+  });
+
   it('requires confirmation and refreshes the parent order after an accepted command', async () => {
     const f = setup();
     await f.load();

@@ -41,7 +41,7 @@ export const Actions: React.FC = () => {
             Завершить исполнение
           </Button>
         ) : null}
-        {order.status === 'completed' &&
+        {(order.status === 'completed' || order.status === 'partially_returned') &&
         order.management.items.some((item) => item.fulfilledQuantity > item.returnedQuantity) ? (
           <Button
             size={'sm'}

@@ -145,9 +145,11 @@ export class OrderOperationController implements OrderOperationControllerInterfa
           ? order.status === 'paid'
           : kind === 'cancel'
             ? beforeFulfillment
-            : kind === 'return' || kind === 'restock'
-              ? order.status === 'completed'
-              : order.management.refundDueAmount !== '0.00';
+            : kind === 'return'
+              ? order.status === 'completed' || order.status === 'partially_returned'
+              : kind === 'restock'
+                ? order.status === 'completed' || order.status === 'partially_returned' || order.status === 'returned'
+                : order.management.refundDueAmount !== '0.00';
 
     return visible
       ? null

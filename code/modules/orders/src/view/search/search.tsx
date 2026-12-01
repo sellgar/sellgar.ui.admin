@@ -14,7 +14,18 @@ import type { SearchFormData } from './form.types';
 
 import s from './default.module.css';
 
-const STATUSES = ['', 'draft', 'ready', 'processing', 'paid', 'cancelled', 'completed', 'expired'].map((status) => ({
+const STATUSES = [
+  '',
+  'draft',
+  'ready',
+  'processing',
+  'paid',
+  'cancelled',
+  'completed',
+  'partially_returned',
+  'returned',
+  'expired',
+].map((status) => ({
   value: status,
   label: status ? orderStatusFormat(status) : 'Все',
 }));
