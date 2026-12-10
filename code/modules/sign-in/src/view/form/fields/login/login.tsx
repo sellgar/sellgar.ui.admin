@@ -21,6 +21,10 @@ export const Login: React.FC = () => {
       <Field.Content>
         <Input
           {...register('login')}
+          aria-label={'Email'}
+          aria-invalid={Boolean(errorMessage)}
+          aria-describedby={errorMessage ? 'sign-in-login-error' : undefined}
+          target={errorMessage ? 'destructive' : undefined}
           leadIcon={<AtLineIcon />}
           size={'md'}
           autoFocus={true}
@@ -32,7 +36,9 @@ export const Login: React.FC = () => {
       </Field.Content>
       {errorMessage && (
         <Field.Caption>
-          <Caption state={'destructive'} caption={errorMessage} />
+          <div id={'sign-in-login-error'} role={'alert'}>
+            <Caption size={'m'} state={'destructive'} caption={errorMessage} />
+          </div>
         </Field.Caption>
       )}
     </Field>

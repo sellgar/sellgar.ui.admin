@@ -1,0 +1,6 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--numbers-8);
+  min-width: 0;
+}

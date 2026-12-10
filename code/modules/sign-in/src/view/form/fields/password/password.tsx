@@ -11,7 +11,8 @@ export const Password: React.FC = () => {
     register,
     formState: { errors, isSubmitting },
   } = ReactHookForm.useFormContext<SignInInput>();
-  const errorMessage = errors.password?.message;
+  const passwordError = errors.password?.message;
+  const errorMessage = passwordError ?? errors.root?.server?.message;
 
   return (
     <Field>
@@ -21,6 +22,10 @@ export const Password: React.FC = () => {
       <Field.Content>
         <Input
           {...register('password')}
+          aria-label={'Пароль'}
+          aria-invalid={Boolean(passwordError)}
+          aria-describedby={errorMessage ? 'sign-in-password-error' : undefined}
+          target={passwordError ? 'destructive' : undefined}
           leadIcon={<Lock2LineIcon />}
           size={'md'}
           type={'password'}
@@ -31,7 +36,9 @@ export const Password: React.FC = () => {
       </Field.Content>
       {errorMessage && (
         <Field.Caption>
-          <Caption state={'destructive'} caption={errorMessage} />
+          <div id={'sign-in-password-error'} role={'alert'}>
+            <Caption size={'m'} state={'destructive'} caption={errorMessage} />
+          </div>
         </Field.Caption>
       )}
     </Field>

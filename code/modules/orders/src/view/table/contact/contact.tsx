@@ -13,19 +13,19 @@ interface IProps {
 export const Contact: React.FC<IProps> = (props) => (
   <div className={s.wrapper}>
     {props.order.phone ? (
-      <Typography size={'caption-l'}>
+      <Typography size={'caption-m'}>
         <span>{phoneFormat(props.order.phone)}</span>
       </Typography>
     ) : null}
     {props.order.email ? (
-      <Typography size={'caption-m'}>
+      <Typography size={'caption-s'}>
         <span className={s.email} title={props.order.email}>
           {props.order.email}
         </span>
       </Typography>
     ) : null}
     {!props.order.phone && !props.order.email ? (
-      <Typography size={'caption-l'}>
+      <Typography size={'caption-m'}>
         <span className={s.secondary}>—</span>
       </Typography>
     ) : null}

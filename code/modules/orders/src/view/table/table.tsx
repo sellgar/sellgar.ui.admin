@@ -3,7 +3,9 @@ import React from 'react';
 import { useController, useLoaderData, useRevalidate } from '@sellgar/app/react';
 import { Table as KitTable } from '@sellgar/kit/table';
 import { Badge, Typography } from '@sellgar/kit';
-import { amountFormat, dateFormat, orderStatusFormat, statusColorFormat, timeFormat } from '@utils/format';
+import { amountFormat, orderStatusFormat, statusColorFormat } from '@utils/format';
+
+import { DateTime } from '@library/design';
 
 import { OrderControllerInterface } from '../../classes/controller/order/order-controller.interface.ts';
 
@@ -19,7 +21,7 @@ export const Table: React.FC = () => {
     <div className={s.wrapper}>
       <KitTable
         data={{ nodes: data.items }}
-        size={'lg'}
+        size={'md'}
         loading={revalidate.inProcess}
         lastRowTrigger={
           controller.hasMore && !revalidate.inProcess && !revalidate.error
@@ -34,15 +36,7 @@ export const Table: React.FC = () => {
               {({ Head, Cell }) => (
                 <>
                   <Head label={'Создан'} />
-                  <Cell
-                    render={({ row }) => (
-                      <Typography size={'caption-l'}>
-                        <span>
-                          {dateFormat(row.createdAt)} {timeFormat(row.createdAt)}
-                        </span>
-                      </Typography>
-                    )}
-                  />
+                  <Cell render={({ row }) => <DateTime value={row.createdAt} />} />
                 </>
               )}
             </Column>
@@ -52,7 +46,7 @@ export const Table: React.FC = () => {
                   <Head label={'Заказ'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'caption-l'}>
+                      <Typography size={'caption-m'}>
                         <span className={s.identifier} title={row.externalUuid}>
                           {row.externalUuid}
                         </span>
@@ -62,14 +56,17 @@ export const Table: React.FC = () => {
                 </>
               )}
             </Column>
-            <Column minWidth={180}>
+            <Column width={160}>
               {({ Head, Cell }) => (
                 <>
-                  <Head label={'Магазин'} />
+                  <Head label={'Сумма'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'caption-l'}>
-                        <span>{row.snapshot.shop.name}</span>
+                      <Typography size={'caption-m'} weight={'bold'}>
+                        <span>
+                          {amountFormat(row.management.currentTotal, { hundredthsAfterDecimal: true })}{' '}
+                          {row.snapshot.currencyCode}
+                        </span>
                       </Typography>
                     )}
                   />
@@ -96,17 +93,14 @@ export const Table: React.FC = () => {
                 </>
               )}
             </Column>
-            <Column width={160}>
+            <Column minWidth={180}>
               {({ Head, Cell }) => (
                 <>
-                  <Head label={'Сумма'} />
+                  <Head label={'Магазин'} />
                   <Cell
                     render={({ row }) => (
-                      <Typography size={'caption-l'}>
-                        <span>
-                          {amountFormat(row.management.currentTotal, { hundredthsAfterDecimal: true })}{' '}
-                          {row.snapshot.currencyCode}
-                        </span>
+                      <Typography size={'caption-m'}>
+                        <span>{row.snapshot.shop.name}</span>
                       </Typography>
                     )}
                   />

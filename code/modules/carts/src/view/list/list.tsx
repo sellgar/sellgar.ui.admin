@@ -5,10 +5,10 @@ import { Badge, Typography } from '@sellgar/kit';
 import { Table } from '@sellgar/kit/table';
 
 import { CartReviewRoute } from '@library/route-tokens';
+import { DateTime } from '@library/design';
 
 import { CartControllerInterface } from '../../classes/controller/cart/cart-controller.interface.ts';
 
-import { DateTime } from './date-time';
 import { Owner } from './owner';
 import { Status } from './status';
 

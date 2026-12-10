@@ -1,5 +1,5 @@
 import { ProductServiceInterface, ProductResultEntity } from '@library/domain';
-import { ProductCreateRoute, ProductReviewRoute } from '@library/route-tokens';
+import { ProductCreateRoute, ProductReviewRoute, ProductVariantReviewRoute } from '@library/route-tokens';
 
 import { Collector, Controller, Inject, NavigateServiceInterface, RouteQueryServiceInterface } from '@sellgar/app';
 
@@ -55,5 +55,12 @@ export class ProductController implements ProductControllerInterface {
 
   open(uuid: string): Promise<void> {
     return this.navigateService.to(ProductReviewRoute, { params: { uuid } });
+  }
+
+  openVariant(productUuid: string, variantUuid: string): Promise<void> {
+    return this.navigateService.to(ProductVariantReviewRoute, {
+      params: { productUuid, variantUuid },
+      revalidate: false,
+    });
   }
 }

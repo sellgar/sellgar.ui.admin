@@ -6,4 +6,5 @@ export abstract class ProductControllerInterface {
   abstract loader(): Promise<ProductResultEntity>;
   abstract create(): Promise<void>;
   abstract open(uuid: string): Promise<void>;
+  abstract openVariant(productUuid: string, variantUuid: string): Promise<void>;
 }

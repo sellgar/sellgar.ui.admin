@@ -4,7 +4,7 @@ import type { SignInInput } from '../../classes/controller/sign-in/input/sign-in
 
 export const schema: yup.ObjectSchema<SignInInput> = yup
   .object({
-    login: yup.string().email('Неверный формат').required('Необходимо заполнить'),
-    password: yup.string().required('Неверный формат'),
+    login: yup.string().trim().email('Введите email в формате name@example.ru').required('Введите email'),
+    password: yup.string().required('Введите пароль'),
   })
   .required();

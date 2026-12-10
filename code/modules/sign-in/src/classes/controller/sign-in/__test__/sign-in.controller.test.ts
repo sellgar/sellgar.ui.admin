@@ -1,5 +1,11 @@
 import { ProfileEntity, type AuthServiceInterface, type ProfileServiceInterface } from '@library/domain';
-import { type ApplicationStoreInterface, type SessionRuntimeStateInterface } from '@sellgar/app';
+import {
+  HttpException,
+  NetworkError,
+  TransportTimeoutError,
+  type ApplicationStoreInterface,
+  type SessionRuntimeStateInterface,
+} from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
 
 import { SignInController } from '../sign-in.controller.ts';
@@ -28,13 +34,12 @@ const createController = () => {
   };
 };
 
-const createActionArgs = () => ({
-  params: {},
+const createActionArgs = (): Parameters<SignInController['action']>[0] => ({
   payload: {
     login: 'admin@sellgar.ru',
     password: 'password',
   },
-  request: new Request('http://localhost/sign-in', { method: 'POST' }),
+  signal: new AbortController().signal,
 });
 
 describe('SignInController', () => {
@@ -62,7 +67,7 @@ describe('SignInController', () => {
     );
   });
 
-  it('переводит session в anonymous и передаёт ошибку авторизации вызывающему коду', async () => {
+  it('не превращает неожиданную ошибку в обычный отказ входа', async () => {
     const fixture = createController();
     const error = new Error('Unauthorized');
 
@@ -74,5 +79,66 @@ describe('SignInController', () => {
     expect(fixture.store.set).not.toHaveBeenCalled();
     expect(fixture.session.setAuthenticated).not.toHaveBeenCalled();
     expect(fixture.session.setAnonymous).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [401, 'Неверный email или пароль'],
+    [403, 'Нет доступа к админке'],
+    [429, 'Слишком много попыток'],
+    [408, 'Сервер не ответил вовремя'],
+    [504, 'Сервер не ответил вовремя'],
+    [500, 'Сервис входа временно недоступен'],
+    [503, 'Сервис входа временно недоступен'],
+    [400, 'Не удалось войти'],
+  ])('возвращает HTTP %i как результат для ошибки формы', async (status, message) => {
+    const fixture = createController();
+    const technicalMessage = 'internal-secret-response';
+    const error = new HttpException({ message: technicalMessage, stack: technicalMessage }, status);
+
+    vi.mocked(fixture.authService.signIn).mockRejectedValue(error);
+
+    const result = await fixture.controller.action(createActionArgs());
+
+    expect(result?.error.type).toBe(String(status));
+    expect(result?.error.message).toContain(message);
+    expect(JSON.stringify(result)).not.toContain(technicalMessage);
+    expect(fixture.profileService.get).not.toHaveBeenCalled();
+    expect(fixture.store.set).not.toHaveBeenCalled();
+    expect(fixture.session.setAuthenticated).not.toHaveBeenCalled();
+    expect(fixture.session.setAnonymous).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [new NetworkError('internal-network-details'), 'network', 'Не удалось связаться с сервером'],
+    [new TransportTimeoutError('internal-timeout-details'), 'timeout', 'Сервер не ответил вовремя'],
+  ])('возвращает транспортный отказ для формы', async (error, type, message) => {
+    const fixture = createController();
+
+    vi.mocked(fixture.authService.signIn).mockRejectedValue(error);
+
+    const result = await fixture.controller.action(createActionArgs());
+
+    expect(result?.error.type).toBe(type);
+    expect(result?.error.message).toContain(message);
+    expect(JSON.stringify(result)).not.toContain('internal-');
+    expect(fixture.session.setAuthenticated).not.toHaveBeenCalled();
+  });
+
+  it('разрешает повторный вход после отказа', async () => {
+    const fixture = createController();
+    const profile = {} as ProfileEntity;
+
+    vi.mocked(fixture.authService.signIn)
+      .mockRejectedValueOnce(new HttpException('Unauthorized', 401))
+      .mockResolvedValueOnce(undefined);
+    vi.mocked(fixture.profileService.get).mockResolvedValue(profile);
+
+    expect(await fixture.controller.action(createActionArgs())).toHaveProperty('error');
+    await expect(fixture.controller.action(createActionArgs())).resolves.toBeUndefined();
+
+    expect(fixture.authService.signIn).toHaveBeenCalledTimes(2);
+    expect(fixture.session.setAnonymous).toHaveBeenCalledOnce();
+    expect(fixture.session.setAuthenticated).toHaveBeenCalledOnce();
+    expect(fixture.store.set).toHaveBeenCalledWith(ProfileEntity, profile);
   });
 });

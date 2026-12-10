@@ -15,6 +15,8 @@
   store gateway.
 - Не переносить legacy product store DTO в новую store model без проверки
   backend-контракта.
+- ProductSummaryEntity содержит createdAt/updatedAt с IsDateString: эти даты уже
+  возвращает /v2/products, список использует их без загрузки карточек товаров.
 
 ## Корзины
 

@@ -18,14 +18,18 @@ export const Form: React.FC = () => {
   const form = ReactHookForm.useForm<SignInInput>({
     resolver: yupResolver(schema, { abortEarly: false }),
   });
-  const handleSubmit = form.handleSubmit(submit);
+  const handleSubmit = form.handleSubmit(async (values) => {
+    const result = await submit(values);
+
+    if (result) {
+      form.setError('root.server', result.error);
+    }
+  });
 
   return (
     <ReactHookForm.FormProvider {...form}>
       <form className={s.wrapper} noValidate={true} onSubmit={handleSubmit}>
-        <div className={s.fields}>
-          <Fields />
-        </div>
+        <Fields />
         <div className={s.actions}>
           <Actions />
         </div>

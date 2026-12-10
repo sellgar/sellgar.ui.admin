@@ -4,7 +4,7 @@ import { Typography } from '@sellgar/kit';
 
 import React from 'react';
 
-import s from './default.module.css';
+import s from './default.module.scss';
 
 interface IProps {
   product: ProductSummaryEntity;
