@@ -1,9 +1,4 @@
-import {
-  Inject,
-  Initializer,
-  type ApplicationInitializerContextInterface,
-  type ApplicationInitializerInterface,
-} from '@sellgar/app';
+import { Inject, Initializer, type RuntimeContextInterface, type ApplicationInitializerInterface } from '@sellgar/app';
 import { autorun } from 'mobx';
 
 import { ThemeStoreInterface } from '../classes/store/theme/theme-store.interface.ts';
@@ -13,7 +8,7 @@ import type { Theme, ThemePreference } from '../classes/store/theme/theme-store.
 export class ThemeInitializer implements ApplicationInitializerInterface {
   constructor(@Inject(ThemeStoreInterface) private readonly themeStore: ThemeStoreInterface) {}
 
-  execute(context: ApplicationInitializerContextInterface): void {
+  execute(context: RuntimeContextInterface): void {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const storedPreference = localStorage.getItem('theme');
 

@@ -37,7 +37,7 @@ const NameComponent: React.FC<IProps> = (props) => {
       <Typography size={'caption-m'} weight={'medium'}>
         <span>{props.product.name}</span>
       </Typography>
-      <Badge size={'sm'} label={count} />
+      <Badge size={'sm'} label={count} color={'surface'} stroke={true} />
     </div>
   );
 };

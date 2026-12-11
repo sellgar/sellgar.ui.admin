@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { CategoryListControllerInterface } from '../../category-list/category-list-controller.interface.ts';
 import type {
   ProductEntity,
@@ -65,6 +67,7 @@ const payload: StoreModifyActionPayload = {
 };
 
 const actionArgs = (nextPayload: StoreModifyActionPayload, uuid?: string) => ({
+  ...createRuntimeContext(),
   payload: nextPayload,
   params: { uuid },
   signal: new AbortController().signal,
@@ -85,10 +88,7 @@ describe('StoreModifyController', () => {
     const fixture = createController();
 
     await expect(
-      fixture.controller.loader({
-        params: {},
-        signal: new AbortController().signal,
-      }),
+      fixture.controller.loader({ ...createRuntimeContext(), params: {}, signal: new AbortController().signal }),
     ).resolves.toBeUndefined();
 
     expect(fixture.storeService.findByUuid).not.toHaveBeenCalled();
@@ -102,6 +102,7 @@ describe('StoreModifyController', () => {
 
     await expect(
       fixture.controller.loader({
+        ...createRuntimeContext(),
         params: { uuid: fixture.result.uuid },
         signal: new AbortController().signal,
       }),

@@ -1,7 +1,7 @@
-import type { ApplicationReporterContextInterface, SessionRuntimePhase } from '@sellgar/app';
+import type { RuntimeContextInterface, SessionRuntimePhase } from '@sellgar/app';
 import { vi } from 'vitest';
 
-export const createReporterContext = (phase: SessionRuntimePhase = 'unknown'): ApplicationReporterContextInterface => ({
+export const createReporterContext = (phase: SessionRuntimePhase = 'unknown'): RuntimeContextInterface => ({
   app: {
     lifecycle: { phase: 'ready', exception: null },
     location: null,
@@ -19,6 +19,7 @@ export const createReporterContext = (phase: SessionRuntimePhase = 'unknown'): A
     subscribeInterruption: vi.fn(() => () => undefined),
   },
   signal: new AbortController().signal,
+  disposables: { add: vi.fn() },
   store: {
     clear: vi.fn(),
     delete: vi.fn(),

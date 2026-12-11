@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { BrandEntity, BrandServiceInterface } from '@library/domain';
 import { BrandModifyRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface } from '@sellgar/app';
@@ -23,7 +25,11 @@ describe('BrandReviewController', () => {
     const brand = { code: 'brand', name: 'Бренд' } as BrandEntity;
     fixture.brandService.findByCode.mockResolvedValue(brand);
     await expect(
-      fixture.controller.loader({ params: { code: 'brand' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { code: 'brand' },
+        signal: new AbortController().signal,
+      }),
     ).resolves.toBe(brand);
     expect(fixture.brandService.findByCode).toHaveBeenCalledWith('brand');
   });
@@ -31,7 +37,11 @@ describe('BrandReviewController', () => {
   it('не вызывает сервис при пустом коде', async () => {
     const fixture = createController();
     await expect(
-      fixture.controller.loader({ params: { code: '' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { code: '' },
+        signal: new AbortController().signal,
+      }),
     ).rejects.toThrow('Не указан код бренда');
     expect(fixture.brandService.findByCode).not.toHaveBeenCalled();
   });

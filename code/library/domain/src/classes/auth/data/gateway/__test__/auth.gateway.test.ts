@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { RequestExecutionOptions, RequestExecutorInterface, RequestOperation } from '@sellgar/app';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -53,7 +55,7 @@ const createRequestExecutor = () => {
     cancelAll: vi.fn(),
     cancelScope: vi.fn(),
     run: vi.fn(async <T>(_options: RequestExecutionOptions, operation: RequestOperation<T>): Promise<T> => {
-      return operation({ signal: new AbortController().signal });
+      return operation({ ...createRuntimeContext(), signal: new AbortController().signal });
     }),
   } as unknown as RequestExecutorInterface;
 };

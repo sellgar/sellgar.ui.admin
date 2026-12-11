@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { PropertyEntity, PropertyServiceInterface } from '@library/domain';
 import { PropertyModifyRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface } from '@sellgar/app';
@@ -23,7 +25,11 @@ describe('PropertyReviewController', () => {
     const property = { code: 'property', name: 'Свойство' } as PropertyEntity;
     fixture.propertyService.findByCode.mockResolvedValue(property);
     await expect(
-      fixture.controller.loader({ params: { code: 'property' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { code: 'property' },
+        signal: new AbortController().signal,
+      }),
     ).resolves.toBe(property);
     expect(fixture.propertyService.findByCode).toHaveBeenCalledWith('property');
   });
@@ -31,7 +37,11 @@ describe('PropertyReviewController', () => {
   it('не вызывает сервис при пустом коде', async () => {
     const fixture = createController();
     await expect(
-      fixture.controller.loader({ params: { code: '' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { code: '' },
+        signal: new AbortController().signal,
+      }),
     ).rejects.toThrow('Не указан код свойства');
     expect(fixture.propertyService.findByCode).not.toHaveBeenCalled();
   });

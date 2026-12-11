@@ -12,11 +12,11 @@
     "@library/domain": "0.0.1",
     "@sellgar/kit": "0.0.1",
     "react": "19.3.1",
-    "react-hook-form": "7.90.0",
+    "react-hook-form": "7.93.0",
     "yup": "1.7.1"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0"
   }
 }

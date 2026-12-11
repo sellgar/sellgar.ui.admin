@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { UnitEntity, UnitServiceInterface } from '@library/domain';
 import { UnitModifyRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface } from '@sellgar/app';
@@ -23,7 +25,11 @@ describe('UnitReviewController', () => {
     const unit = { code: 'unit', name: 'Размерность' } as UnitEntity;
     fixture.unitService.findByCode.mockResolvedValue(unit);
     await expect(
-      fixture.controller.loader({ params: { code: 'unit' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { code: 'unit' },
+        signal: new AbortController().signal,
+      }),
     ).resolves.toBe(unit);
     expect(fixture.unitService.findByCode).toHaveBeenCalledWith('unit');
   });
@@ -31,7 +37,11 @@ describe('UnitReviewController', () => {
   it('не вызывает сервис при пустом коде', async () => {
     const fixture = createController();
     await expect(
-      fixture.controller.loader({ params: { code: '' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { code: '' },
+        signal: new AbortController().signal,
+      }),
     ).rejects.toThrow('Не указан код размерности');
     expect(fixture.unitService.findByCode).not.toHaveBeenCalled();
   });

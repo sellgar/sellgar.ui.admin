@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import type { AuthServiceInterface } from '@library/domain';
 import type { ApplicationStoreInterface, SessionRuntimeStateInterface } from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
@@ -15,6 +17,7 @@ describe('LogoutController', () => {
     const controller = new LogoutController(authService, applicationStore, session);
 
     await controller.action({
+      ...createRuntimeContext(),
       payload: undefined,
       props: {},
       signal: new AbortController().signal,
@@ -35,7 +38,12 @@ describe('LogoutController', () => {
     const controller = new LogoutController(authService, applicationStore, session);
 
     await expect(
-      controller.action({ payload: undefined, props: {}, signal: new AbortController().signal }),
+      controller.action({
+        ...createRuntimeContext(),
+        payload: undefined,
+        props: {},
+        signal: new AbortController().signal,
+      }),
     ).rejects.toBe(error);
 
     expect(applicationStore.clear).not.toHaveBeenCalled();

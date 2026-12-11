@@ -3,7 +3,7 @@ import {
   Inject,
   UseBindings,
   type ApplicationFeatureInterface,
-  type ApplicationFeatureInitializeContextInterface,
+  type RuntimeContextInterface,
   type ApplicationFeatureToken,
 } from '@sellgar/app';
 import { Feature } from '@sellgar/app/react';
@@ -28,7 +28,7 @@ export class ServiceWorkerFeature {
     class ConfiguredServiceWorkerFeature implements ApplicationFeatureInterface {
       constructor(@Inject(UpdateServiceInterface) private readonly service: UpdateServiceInterface) {}
 
-      initialize(context: ApplicationFeatureInitializeContextInterface) {
+      initialize(context: RuntimeContextInterface) {
         return this.service.start(context.signal);
       }
     }

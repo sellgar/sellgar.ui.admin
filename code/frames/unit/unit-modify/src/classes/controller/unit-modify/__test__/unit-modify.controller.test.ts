@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import { UnitEntity, UnitResultEntity, type UnitServiceInterface, type CreateUnitInput } from '@library/domain';
 import { UnitReviewRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface, NavigationBlockerServiceInterface } from '@sellgar/app';
@@ -52,13 +54,15 @@ const createPayload = (): CreateUnitInput => ({
 describe('UnitModifyController', () => {
   it('не загружает размерность при создании', async () => {
     const fixture = createController();
-    await expect(fixture.controller.loader({ params: {}, signal })).resolves.toBeUndefined();
+    await expect(fixture.controller.loader({ ...createRuntimeContext(), params: {}, signal })).resolves.toBeUndefined();
     expect(fixture.unitService.findByCode).not.toHaveBeenCalled();
   });
 
   it('загружает размерность по коду маршрута', async () => {
     const fixture = createController();
-    await expect(fixture.controller.loader({ params: { code: 'unit' }, signal })).resolves.toBe(fixture.unit);
+    await expect(
+      fixture.controller.loader({ ...createRuntimeContext(), params: { code: 'unit' }, signal }),
+    ).resolves.toBe(fixture.unit);
     expect(fixture.unitService.findByCode).toHaveBeenCalledWith('unit');
   });
 
@@ -67,7 +71,7 @@ describe('UnitModifyController', () => {
     const payload = createPayload();
     const created = plainToInstance(UnitEntity, { ...fixture.unit, code: 'created-unit' });
     fixture.unitService.create.mockResolvedValue(created);
-    await fixture.controller.action({ params: {}, payload, signal });
+    await fixture.controller.action({ ...createRuntimeContext(), params: {}, payload, signal });
     expect(fixture.unitService.create).toHaveBeenCalledWith(payload);
     expect(fixture.list.items).toContain(created);
     expect(fixture.list.items).toHaveLength(2);
@@ -90,7 +94,7 @@ describe('UnitModifyController', () => {
       version: 4,
     });
     fixture.unitService.update.mockResolvedValue(saved);
-    await fixture.controller.action({ params: { code: 'unit' }, payload, signal });
+    await fixture.controller.action({ ...createRuntimeContext(), params: { code: 'unit' }, payload, signal });
     expect(fixture.unitService.update).toHaveBeenCalledWith('unit', {
       version: 3,
       name: payload.name,
@@ -114,7 +118,12 @@ describe('UnitModifyController', () => {
   it('не сохраняет редактирование без версии', async () => {
     const fixture = createController();
     await expect(
-      fixture.controller.action({ params: { code: 'unit' }, payload: createPayload(), signal }),
+      fixture.controller.action({
+        ...createRuntimeContext(),
+        params: { code: 'unit' },
+        payload: createPayload(),
+        signal,
+      }),
     ).rejects.toThrow('Не передана версия размерности');
     expect(fixture.unitService.update).not.toHaveBeenCalled();
     expect(fixture.navigationBlocker.allow).not.toHaveBeenCalled();
@@ -131,6 +140,7 @@ describe('UnitModifyController', () => {
     );
 
     const action = fixture.controller.action({
+      ...createRuntimeContext(),
       params: { code: 'unit' },
       payload: { ...createPayload(), version: 3 },
       signal,
@@ -148,9 +158,9 @@ describe('UnitModifyController', () => {
   it('не переходит в просмотр при ошибке сохранения', async () => {
     const fixture = createController();
     fixture.unitService.create.mockRejectedValue(new Error('Сбой сохранения'));
-    await expect(fixture.controller.action({ params: {}, payload: createPayload(), signal })).rejects.toThrow(
-      'Сбой сохранения',
-    );
+    await expect(
+      fixture.controller.action({ ...createRuntimeContext(), params: {}, payload: createPayload(), signal }),
+    ).rejects.toThrow('Сбой сохранения');
     expect(fixture.navigateService.to).not.toHaveBeenCalled();
     expect(fixture.list.items).toHaveLength(1);
     expect(fixture.list.items[0].name).toBe('Размерность');
@@ -162,7 +172,12 @@ describe('UnitModifyController', () => {
     fixture.unitService.update.mockRejectedValue(new Error('Сбой обновления'));
 
     await expect(
-      fixture.controller.action({ params: { code: 'unit' }, payload: { ...createPayload(), version: 3 }, signal }),
+      fixture.controller.action({
+        ...createRuntimeContext(),
+        params: { code: 'unit' },
+        payload: { ...createPayload(), version: 3 },
+        signal,
+      }),
     ).rejects.toThrow('Сбой обновления');
     expect(fixture.list.items[0].version).toBe(3);
     expect(fixture.list.items[0].name).toBe('Размерность');

@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { ShopServiceInterface } from '@library/domain';
 import { ShopReviewRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface } from '@sellgar/app';
@@ -23,6 +25,7 @@ const createFixture = () => {
 };
 
 const createActionArgs = () => ({
+  ...createRuntimeContext(),
   params: { uuid: 'ddb201c7-f373-4393-8d45-f6b067c5490a' },
   payload: { ...ShopFormMapper.fromEntity(), version: 2, name: 'Магазин' },
   signal: new AbortController().signal,
@@ -33,7 +36,7 @@ describe('ShopModifyController', () => {
     const fixture = createFixture();
 
     await expect(
-      fixture.controller.loader({ params: {}, signal: new AbortController().signal }),
+      fixture.controller.loader({ ...createRuntimeContext(), params: {}, signal: new AbortController().signal }),
     ).resolves.toBeUndefined();
 
     expect(fixture.shopService.findByUuid).not.toHaveBeenCalled();
@@ -66,7 +69,7 @@ describe('ShopModifyController', () => {
 
   it('создаёт магазин и открывает просмотр созданного магазина', async () => {
     const fixture = createFixture();
-    const args = { ...createActionArgs(), params: {} };
+    const args = { ...createRuntimeContext(), ...createActionArgs(), params: {} };
     const shop = {
       uuid: 'ddb201c7-f373-4393-8d45-f6b067c5490a',
       version: 1,
@@ -93,7 +96,9 @@ describe('ShopModifyController', () => {
     const fixture = createFixture();
     fixture.shopService.create.mockRejectedValue(new Error('Ошибка создания'));
 
-    await expect(fixture.controller.action({ ...createActionArgs(), params: {} })).rejects.toThrow('Ошибка создания');
+    await expect(
+      fixture.controller.action({ ...createRuntimeContext(), ...createActionArgs(), params: {} }),
+    ).rejects.toThrow('Ошибка создания');
 
     expect(fixture.navigateService.to).not.toHaveBeenCalled();
   });

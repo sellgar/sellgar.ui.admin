@@ -192,7 +192,7 @@ HttpErrorBus;
 HttpErrorBusInterface;
 HttpErrorEvent;
 HttpErrorListener;
-RequestExecutionContext;
+RuntimeContextInterface;
 RequestExecutionOptions;
 RequestMode;
 RequestOperation;
@@ -447,7 +447,7 @@ HttpRequest;
 HttpErrorEvent;
 HttpErrorListener;
 HttpRequestConfig;
-RequestExecutionContext;
+RuntimeContextInterface;
 RequestExecutionOptions;
 RequestMode;
 RequestOperation;
@@ -859,7 +859,7 @@ package-local imports gateway/binding слоя.
    - `HttpErrorBus`;
    - `HttpErrorEvent`;
    - `HttpErrorListener`;
-   - `RequestExecutionContext`;
+   - `RuntimeContextInterface`;
    - `RequestExecutionOptions`;
    - `RequestMode`;
    - `RequestOperation`.

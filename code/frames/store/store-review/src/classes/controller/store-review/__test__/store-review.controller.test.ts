@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import type { StoreProductEntity, StoreServiceInterface } from '@library/domain';
 import { StoreInventoryRoute, StoreModifyRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface } from '@sellgar/app';
@@ -23,7 +25,11 @@ describe('StoreReviewController', () => {
     const product = { uuid: 'store' } as StoreProductEntity;
     fixture.storeService.findByUuid.mockResolvedValue(product);
     await expect(
-      fixture.controller.loader({ params: { uuid: 'store' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { uuid: 'store' },
+        signal: new AbortController().signal,
+      }),
     ).resolves.toBe(product);
     expect(fixture.storeService.findByUuid).toHaveBeenCalledWith('store');
   });
@@ -31,7 +37,11 @@ describe('StoreReviewController', () => {
   it('не вызывает сервис при пустом UUID', async () => {
     const fixture = createController();
     await expect(
-      fixture.controller.loader({ params: { uuid: '' }, signal: new AbortController().signal }),
+      fixture.controller.loader({
+        ...createRuntimeContext(),
+        params: { uuid: '' },
+        signal: new AbortController().signal,
+      }),
     ).rejects.toThrow('Не указан UUID товара витрины');
     expect(fixture.storeService.findByUuid).not.toHaveBeenCalled();
   });

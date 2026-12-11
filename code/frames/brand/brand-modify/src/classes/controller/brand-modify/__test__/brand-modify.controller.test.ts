@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import { BrandEntity, BrandResultEntity, type BrandServiceInterface, type CreateBrandInput } from '@library/domain';
 import { BrandReviewRoute } from '@library/route-tokens';
 import type { NavigateServiceInterface, NavigationBlockerServiceInterface } from '@sellgar/app';
@@ -52,13 +54,15 @@ const createPayload = (): CreateBrandInput => ({
 describe('BrandModifyController', () => {
   it('не загружает бренд при создании', async () => {
     const fixture = createController();
-    await expect(fixture.controller.loader({ params: {}, signal })).resolves.toBeUndefined();
+    await expect(fixture.controller.loader({ ...createRuntimeContext(), params: {}, signal })).resolves.toBeUndefined();
     expect(fixture.brandService.findByCode).not.toHaveBeenCalled();
   });
 
   it('загружает бренд по коду маршрута', async () => {
     const fixture = createController();
-    await expect(fixture.controller.loader({ params: { code: 'brand' }, signal })).resolves.toBe(fixture.brand);
+    await expect(
+      fixture.controller.loader({ ...createRuntimeContext(), params: { code: 'brand' }, signal }),
+    ).resolves.toBe(fixture.brand);
     expect(fixture.brandService.findByCode).toHaveBeenCalledWith('brand');
   });
 
@@ -67,7 +71,7 @@ describe('BrandModifyController', () => {
     const payload = createPayload();
     const created = plainToInstance(BrandEntity, { ...fixture.brand, code: 'created-brand' });
     fixture.brandService.create.mockResolvedValue(created);
-    await fixture.controller.action({ params: {}, payload, signal });
+    await fixture.controller.action({ ...createRuntimeContext(), params: {}, payload, signal });
     expect(fixture.brandService.create).toHaveBeenCalledWith(payload);
     expect(fixture.brandService.create.mock.calls[0]?.[0].images?.[0].file).toBe(payload.images?.[0].file);
     expect(fixture.list.items).toContain(created);
@@ -86,7 +90,7 @@ describe('BrandModifyController', () => {
     const listed = fixture.list.items[0];
     const saved = plainToInstance(BrandEntity, { ...fixture.brand, name: 'Обновлённый бренд', version: 4 });
     fixture.brandService.update.mockResolvedValue(saved);
-    await fixture.controller.action({ params: { code: 'brand' }, payload, signal });
+    await fixture.controller.action({ ...createRuntimeContext(), params: { code: 'brand' }, payload, signal });
     expect(fixture.brandService.update).toHaveBeenCalledWith('brand', {
       version: 3,
       name: payload.name,
@@ -109,7 +113,12 @@ describe('BrandModifyController', () => {
   it('не сохраняет редактирование без версии', async () => {
     const fixture = createController();
     await expect(
-      fixture.controller.action({ params: { code: 'brand' }, payload: createPayload(), signal }),
+      fixture.controller.action({
+        ...createRuntimeContext(),
+        params: { code: 'brand' },
+        payload: createPayload(),
+        signal,
+      }),
     ).rejects.toThrow('Не передана версия бренда');
     expect(fixture.brandService.update).not.toHaveBeenCalled();
     expect(fixture.navigationBlocker.allow).not.toHaveBeenCalled();
@@ -126,6 +135,7 @@ describe('BrandModifyController', () => {
     );
 
     const action = fixture.controller.action({
+      ...createRuntimeContext(),
       params: { code: 'brand' },
       payload: { ...createPayload(), version: 3 },
       signal,
@@ -143,9 +153,9 @@ describe('BrandModifyController', () => {
   it('не переходит в просмотр при ошибке сохранения', async () => {
     const fixture = createController();
     fixture.brandService.create.mockRejectedValue(new Error('Сбой сохранения'));
-    await expect(fixture.controller.action({ params: {}, payload: createPayload(), signal })).rejects.toThrow(
-      'Сбой сохранения',
-    );
+    await expect(
+      fixture.controller.action({ ...createRuntimeContext(), params: {}, payload: createPayload(), signal }),
+    ).rejects.toThrow('Сбой сохранения');
     expect(fixture.navigateService.to).not.toHaveBeenCalled();
     expect(fixture.list.items).toHaveLength(1);
     expect(fixture.list.items[0].name).toBe('Бренд');
@@ -157,7 +167,12 @@ describe('BrandModifyController', () => {
     fixture.brandService.update.mockRejectedValue(new Error('Сбой обновления'));
 
     await expect(
-      fixture.controller.action({ params: { code: 'brand' }, payload: { ...createPayload(), version: 3 }, signal }),
+      fixture.controller.action({
+        ...createRuntimeContext(),
+        params: { code: 'brand' },
+        payload: { ...createPayload(), version: 3 },
+        signal,
+      }),
     ).rejects.toThrow('Сбой обновления');
     expect(fixture.list.items[0].version).toBe(3);
     expect(fixture.list.items[0].name).toBe('Бренд');

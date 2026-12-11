@@ -2,7 +2,7 @@ import { ConfigInterface, EnvConfigInterface } from '@library/domain';
 import {
   type ApplicationReport,
   type ApplicationReportHandlerInterface,
-  type ApplicationReporterContextInterface,
+  type RuntimeContextInterface,
   Inject,
   Reporter,
   UseBindings,
@@ -35,7 +35,7 @@ export class SentryReporter implements ApplicationReportHandlerInterface {
     });
   }
 
-  report(report: ApplicationReport, context: ApplicationReporterContextInterface): void {
+  report(report: ApplicationReport, context: RuntimeContextInterface): void {
     this.client.log(SentryReportMapper.map(report, context));
   }
 

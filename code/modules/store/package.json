@@ -22,10 +22,10 @@
     "class-validator": "0.15.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-hook-form": "7.90.0"
+    "react-hook-form": "7.93.0"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0"
   }
 }

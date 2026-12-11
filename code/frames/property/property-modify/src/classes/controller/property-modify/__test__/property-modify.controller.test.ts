@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../../test/runtime-context.fixture';
+
 import {
   PropertyEntity,
   PropertyResultEntity,
@@ -64,13 +66,15 @@ const createPayload = (): CreatePropertyInput => ({
 describe('PropertyModifyController', () => {
   it('не загружает свойство при создании', async () => {
     const fixture = createController();
-    await expect(fixture.controller.loader({ params: {}, signal })).resolves.toBeUndefined();
+    await expect(fixture.controller.loader({ ...createRuntimeContext(), params: {}, signal })).resolves.toBeUndefined();
     expect(fixture.propertyService.findByCode).not.toHaveBeenCalled();
   });
 
   it('загружает свойство по коду маршрута', async () => {
     const fixture = createController();
-    await expect(fixture.controller.loader({ params: { code: 'property' }, signal })).resolves.toBe(fixture.property);
+    await expect(
+      fixture.controller.loader({ ...createRuntimeContext(), params: { code: 'property' }, signal }),
+    ).resolves.toBe(fixture.property);
     expect(fixture.propertyService.findByCode).toHaveBeenCalledWith('property');
   });
 

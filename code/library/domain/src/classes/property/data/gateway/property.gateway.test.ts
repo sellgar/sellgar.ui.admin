@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import axios, { type AxiosAdapter, type InternalAxiosRequestConfig } from 'axios';
 import type { RequestExecutorInterface, RequestOperation } from '@sellgar/app';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -44,7 +46,7 @@ describe('Property catalogue through HTTP transport', () => {
     }) satisfies AxiosAdapter;
     const executor = {
       run: async (_options: unknown, operation: RequestOperation<unknown>) =>
-        operation({ signal: new AbortController().signal }),
+        operation({ ...createRuntimeContext(), signal: new AbortController().signal }),
     } as RequestExecutorInterface;
     gateway = new PropertyGateway(
       { get: () => 'https://admin.test/api' } as unknown as ConfigInterface,

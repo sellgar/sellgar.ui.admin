@@ -9,7 +9,7 @@
   "dependencies": {
     "@library/domain": "0.0.1",
     "@sellgar/app": "0.0.1",
-    "@sentry/react": "11.14.0",
+    "@sentry/react": "11.26.0",
     "class-validator": "0.15.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

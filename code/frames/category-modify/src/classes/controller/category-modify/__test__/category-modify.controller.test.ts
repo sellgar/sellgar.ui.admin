@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import type { CategoryServiceInterface } from '@library/domain';
 import type { NavigateServiceInterface } from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
@@ -24,7 +26,9 @@ const payload = { name: 'Чай', description: null, parentUuid: null };
 describe('CategoryModifyController', () => {
   it('loads parent choices for the creation shop without fetching a category', async () => {
     const fixture = setup();
-    await expect(fixture.controller.loader({ params: { shopUuid: 'shop' }, signal: signal() })).resolves.toEqual({
+    await expect(
+      fixture.controller.loader({ ...createRuntimeContext(), params: { shopUuid: 'shop' }, signal: signal() }),
+    ).resolves.toEqual({
       shopUuid: 'shop',
       category: null,
       parents: [],
@@ -35,13 +39,22 @@ describe('CategoryModifyController', () => {
 
   it('derives the editing shop from the category', async () => {
     const fixture = setup();
-    await fixture.controller.loader({ params: { uuid: 'category', shopUuid: 'another' }, signal: signal() });
+    await fixture.controller.loader({
+      ...createRuntimeContext(),
+      params: { uuid: 'category', shopUuid: 'another' },
+      signal: signal(),
+    });
     expect(fixture.categories.getTree).toHaveBeenCalledWith('shop');
   });
 
   it('creates through Store and closes without manually refreshing data', async () => {
     const fixture = setup();
-    await fixture.controller.action({ params: { shopUuid: 'shop' }, payload, signal: signal() });
+    await fixture.controller.action({
+      ...createRuntimeContext(),
+      params: { shopUuid: 'shop' },
+      payload,
+      signal: signal(),
+    });
     expect(fixture.categories.create).toHaveBeenCalledWith({
       ...payload,
       shopUuid: 'shop',
@@ -53,6 +66,7 @@ describe('CategoryModifyController', () => {
   it('sends the route UUID and expected version on edit', async () => {
     const fixture = setup();
     await fixture.controller.action({
+      ...createRuntimeContext(),
       params: { uuid: 'category' },
       payload: { ...payload, expectedVersion: 2 },
       signal: signal(),
@@ -68,7 +82,7 @@ describe('CategoryModifyController', () => {
     const fixture = setup();
     fixture.categories.create.mockRejectedValue(new Error('Duplicate name'));
     await expect(
-      fixture.controller.action({ params: { shopUuid: 'shop' }, payload, signal: signal() }),
+      fixture.controller.action({ ...createRuntimeContext(), params: { shopUuid: 'shop' }, payload, signal: signal() }),
     ).rejects.toThrow('Duplicate name');
     expect(fixture.navigation.close).not.toHaveBeenCalled();
     expect(fixture.categories.getTree).not.toHaveBeenCalled();
@@ -76,9 +90,11 @@ describe('CategoryModifyController', () => {
 
   it('rejects missing creation context and missing edit version', async () => {
     const fixture = setup();
-    await expect(fixture.controller.loader({ params: {}, signal: signal() })).rejects.toThrow('Не выбран магазин');
     await expect(
-      fixture.controller.action({ params: { uuid: 'category' }, payload, signal: signal() }),
+      fixture.controller.loader({ ...createRuntimeContext(), params: {}, signal: signal() }),
+    ).rejects.toThrow('Не выбран магазин');
+    await expect(
+      fixture.controller.action({ ...createRuntimeContext(), params: { uuid: 'category' }, payload, signal: signal() }),
     ).rejects.toThrow('версия категории');
     expect(fixture.categories.update).not.toHaveBeenCalled();
   });

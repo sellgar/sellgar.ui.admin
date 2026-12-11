@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import { ProfileEntity, type AuthServiceInterface, type ProfileServiceInterface } from '@library/domain';
 import {
   HttpException,
@@ -35,6 +37,7 @@ const createController = () => {
 };
 
 const createActionArgs = (): Parameters<SignInController['action']>[0] => ({
+  ...createRuntimeContext(),
   payload: {
     login: 'admin@sellgar.ru',
     password: 'password',

@@ -1,5 +1,12 @@
 import { ProfileEntity, ProfileServiceInterface } from '@library/domain';
-import { ApplicationStoreInterface, Inject, Initializer, UnauthorizedException, type ApplicationInitializerContextInterface, type ApplicationInitializerInterface } from '@sellgar/app';
+import {
+  ApplicationStoreInterface,
+  Inject,
+  Initializer,
+  UnauthorizedException,
+  type RuntimeContextInterface,
+  type ApplicationInitializerInterface,
+} from '@sellgar/app';
 
 @Initializer()
 export class ResolveAuthStateInitializer implements ApplicationInitializerInterface {
@@ -10,7 +17,7 @@ export class ResolveAuthStateInitializer implements ApplicationInitializerInterf
     private readonly store: ApplicationStoreInterface,
   ) {}
 
-  async execute(context: ApplicationInitializerContextInterface): Promise<void> {
+  async execute(context: RuntimeContextInterface): Promise<void> {
     try {
       const profile = await this.profileService.get();
 

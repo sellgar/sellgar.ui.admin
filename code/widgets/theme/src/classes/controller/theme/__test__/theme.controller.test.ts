@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import type { ThemeStoreInterface } from '../../../store/theme/theme-store.interface.ts';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -16,6 +18,7 @@ describe('ThemeController', () => {
     const controller = new ThemeController(themeStore);
 
     controller.action({
+      ...createRuntimeContext(),
       payload: { preference: 'dark' },
       props: {},
       signal: new AbortController().signal,
@@ -29,6 +32,7 @@ describe('ThemeController', () => {
     const controller = new ThemeController(themeStore);
 
     controller.action({
+      ...createRuntimeContext(),
       payload: {},
       props: { isOnlyIcon: true },
       signal: new AbortController().signal,

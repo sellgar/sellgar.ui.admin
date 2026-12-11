@@ -61,7 +61,7 @@ Error mapper использует оба дочерних mapper и serializer. 
 ## Отчёты
 
 - `SentryReporter.report()` преобразует отчёт до обращения к клиенту. Mapper репортёра разделяет runtime failure и обычный application report; клиент получает готовую запись.
-- Framework-контекст принимается как `ApplicationReporterContextInterface` и остаётся на стороне репортёра. Mapper читает `ProfileEntity` из `context.store` только для `authenticated` и копирует `user.uuid`, `user.login` в стандартный Sentry `user`. Если профиля нет либо фаза равна `anonymous`/`unknown`, передаётся `user: null`.
+- Framework-контекст принимается как `RuntimeContextInterface` и остаётся на стороне репортёра. Mapper читает `ProfileEntity` из `context.store` только для `authenticated` и копирует `user.uuid`, `user.login` в стандартный Sentry `user`. Если профиля нет либо фаза равна `anonymous`/`unknown`, передаётся `user: null`.
 - Фаза и ревизия сессии сохраняются в `contexts.session`; tag `session_phase` позволяет искать события по `anonymous`, `authenticated` и `unknown`. Клиент только применяет подготовленный `user` к scope события и не знает о профиле, store или состоянии авторизации.
 - Runtime failure становится error-событием с диагностикой причины, исходным report context и propagation metadata. `contexts.runtime` содержит operation и плоские поля owner/participant; propagation содержит плоские поля owner для каждого шага. Токены представлены доступными строковыми именами; имена функций могут быть минифицированы в production, source maps не восстанавливают такие строковые значения.
 - Падение всего приложения (`application.failed`) помечается как unhandled; локализованные runtime failures остаются handled.

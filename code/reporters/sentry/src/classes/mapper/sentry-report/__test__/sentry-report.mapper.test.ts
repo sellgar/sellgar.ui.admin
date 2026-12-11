@@ -1,7 +1,7 @@
 import { ProfileEntity } from '@library/domain';
 import {
   type ApplicationReport,
-  type ApplicationReporterContextInterface,
+  type RuntimeContextInterface,
   InternalServerErrorException,
   type RuntimeFailureReport,
   type RuntimeOwner,
@@ -12,7 +12,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SentryReportMapper } from '..';
 import { createReporterContext } from '../../../../__test__/fixtures/reporter-context.fixture.ts';
 
-let context: ApplicationReporterContextInterface;
+let context: RuntimeContextInterface;
 beforeEach(() => {
   context = createReporterContext();
 });

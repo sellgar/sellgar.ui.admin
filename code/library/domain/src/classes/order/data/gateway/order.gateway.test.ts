@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import axios, { type AxiosAdapter, type InternalAxiosRequestConfig } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -50,7 +52,7 @@ describe('Order domain HTTP boundary', () => {
     }) satisfies AxiosAdapter;
     const executor = {
       run: vi.fn(async (_options, operation: RequestOperation<unknown>) =>
-        operation({ signal: new AbortController().signal }),
+        operation({ ...createRuntimeContext(), signal: new AbortController().signal }),
       ),
     } as unknown as RequestExecutorInterface;
     service = new OrderService(

@@ -1,7 +1,7 @@
 import { ProfileEntity } from '@library/domain';
 import {
   type ApplicationReport,
-  type ApplicationReporterContextInterface,
+  type RuntimeContextInterface,
   type DependencyToken,
   type RuntimeFailureReport,
   type RuntimeOwner,
@@ -12,13 +12,13 @@ import type { SentryLogInput } from '../../client/sentry';
 import { SentryErrorMapper } from './mapper/sentry-error';
 
 interface SessionSnapshot {
-  readonly phase: ApplicationReporterContextInterface['session']['phase'];
+  readonly phase: RuntimeContextInterface['session']['phase'];
   readonly revision: number;
   readonly user: SentryLogInput['user'];
 }
 
 export class SentryReportMapper {
-  static map(report: ApplicationReport, context: ApplicationReporterContextInterface): SentryLogInput {
+  static map(report: ApplicationReport, context: RuntimeContextInterface): SentryLogInput {
     const session = this.readSession(context);
 
     if (this.isRuntimeFailure(report)) {
@@ -32,7 +32,7 @@ export class SentryReportMapper {
     return report.event === 'runtime.failure' && 'failure' in report;
   }
 
-  private static readSession(context: ApplicationReporterContextInterface): SessionSnapshot {
+  private static readSession(context: RuntimeContextInterface): SessionSnapshot {
     const { phase, revision } = context.session;
     const profile = phase === 'authenticated' ? context.store.get(ProfileEntity) : undefined;
 

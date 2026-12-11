@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import axios, { AxiosError, type AxiosAdapter, type InternalAxiosRequestConfig } from 'axios';
 import { ConflictException, type RequestExecutorInterface, type RequestOperation } from '@sellgar/app';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -72,7 +74,7 @@ describe('Cart domain through HTTP transport', () => {
     }) satisfies AxiosAdapter;
     executor = {
       run: vi.fn(async (_options, operation: RequestOperation<unknown>) =>
-        operation({ signal: new AbortController().signal }),
+        operation({ ...createRuntimeContext(), signal: new AbortController().signal }),
       ),
     } as unknown as RequestExecutorInterface;
     gateway = new CartGateway(
@@ -252,7 +254,7 @@ describe('Cart domain through HTTP transport', () => {
   it('reuses the validated body on executor retry', async () => {
     response = { cartUuid: uuid, recordUuid, cartVersion: '10', quantity: 2 };
     vi.mocked(executor.run).mockImplementationOnce(async (_options, operation) => {
-      const context = { signal: new AbortController().signal };
+      const context = { ...createRuntimeContext(), signal: new AbortController().signal };
       await operation(context);
       return operation(context);
     });

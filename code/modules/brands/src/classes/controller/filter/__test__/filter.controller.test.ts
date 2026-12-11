@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import type { RouteQueryServiceInterface } from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -28,6 +30,7 @@ describe('FilterController', () => {
     const fixture = createController();
 
     await fixture.controller.action({
+      ...createRuntimeContext(),
       payload: { search: '  nike  ' },
       signal: new AbortController().signal,
     });

@@ -1,3 +1,5 @@
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
+
 import type { CategoryServiceInterface, ShopServiceInterface } from '@library/domain';
 import type { RouteQueryServiceInterface } from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
@@ -51,7 +53,11 @@ describe('CategoryController', () => {
 
   it('changes the selected shop through the module query', async () => {
     const fixture = createFixture();
-    await fixture.controller.action({ payload: { shopUuid: 'second' }, signal: new AbortController().signal });
+    await fixture.controller.action({
+      ...createRuntimeContext(),
+      payload: { shopUuid: 'second' },
+      signal: new AbortController().signal,
+    });
     expect(fixture.query.set).toHaveBeenCalledWith(CategoryQuery, { shopUuid: 'second' });
   });
 
