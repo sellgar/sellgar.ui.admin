@@ -29,14 +29,6 @@ export const Owner: React.FC<IProps> = (props) => {
               </dd>
             </Typography>
           </div>
-          <div>
-            <Typography size="caption-m" weight="regular">
-              <dt className={s.label}>Логин</dt>
-            </Typography>
-            <Typography size="caption-l" weight="regular">
-              <dd className={s.value}>{user.login}</dd>
-            </Typography>
-          </div>
         </dl>
       ) : (
         <Typography size="caption-l" weight="regular">

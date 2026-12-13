@@ -15,14 +15,9 @@ export const Owner: React.FC<IProps> = (props) => {
     <div className={s.wrapper}>
       <Typography size="caption-m" weight="regular">
         <p className={missing ? s.missing : s.value} title={missing ? 'Нет сведений о владельце' : undefined}>
-          {user ? name || user.login : props.owner?.kind === 'guest' ? 'Гость' : '—'}
+          {user ? name || 'Покупатель' : props.owner?.kind === 'guest' ? 'Гость' : '—'}
         </p>
       </Typography>
-      {user && name ? (
-        <Typography size="caption-m" weight="regular">
-          <p className={s.login}>{user.login}</p>
-        </Typography>
-      ) : null}
     </div>
   );
 };

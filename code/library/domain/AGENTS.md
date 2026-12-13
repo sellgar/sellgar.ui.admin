@@ -25,7 +25,7 @@
 - Источник контракта — административная ветка `/v1/carts` gateway. Список содержит
   `CartSummaryEntity`, карточка — `CartEntity`; результат команды — `CartItemMutationEntity`.
 - Карточка и строки списка содержат CartOwnerEntity: kind=user/guest/unknown и nullable user
-  с логином/ФИО; optional nullable expiresAt — известный срок гостевой сессии Identity. Источник — Identity через Admin Gateway, не отдельный UI-запрос.
+  с ФИО; optional nullable expiresAt — известный срок гостевой сессии Identity. Источник — локальная проекция Cart через Admin Gateway, не отдельный UI-запрос.
   Отсутствующий owner допустим при независимом обновлении gateway и клиента;
   интерфейс сообщает об отсутствии сведений и не считает владельца гостем.
   Полученный owner проходит вложенную валидацию; лишние поля не сохраняются.

@@ -5,7 +5,6 @@
   min-width: 0;
 }
 .value,
-.login,
 .missing {
   margin: 0;
   overflow-wrap: anywhere;
@@ -13,7 +12,6 @@
 .value {
   color: var(--text-base-primary);
 }
-.login,
 .missing {
   color: var(--text-base-secondary);
 }
