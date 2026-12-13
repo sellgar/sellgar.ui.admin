@@ -228,11 +228,19 @@ describe('Cart domain through HTTP transport', () => {
       ...createCart(),
       owner: {
         kind: 'user',
-        user: { login: 'buyer', name: 'Анна', surname: null, patronymic: null, password: 'drop' },
+        user: {
+          login: 'buyer',
+          email: 'buyer@example.test',
+          phone: '+79990000001',
+          password: 'drop',
+          name: 'Анна',
+          surname: null,
+          patronymic: null,
+        },
       },
     };
     const cart = await service.findByUuid(uuid);
-    expect(cart.owner?.user).toEqual({ login: 'buyer', name: 'Анна', surname: null, patronymic: null });
+    expect(cart.owner?.user).toEqual({ name: 'Анна', surname: null, patronymic: null });
   });
 
   it('keeps the cart readable during an additive owner-contract rollout', async () => {
@@ -245,7 +253,7 @@ describe('Cart domain through HTTP transport', () => {
     { kind: 'invalid', user: null },
     { kind: 'guest', user: null, expiresAt: 'invalid' },
     { kind: 'user', user: null },
-    { kind: 'user', user: { login: 42, name: null, surname: null, patronymic: null } },
+    { kind: 'user', user: { name: 42, surname: null, patronymic: null } },
   ])('rejects malformed owner details %j', async (owner) => {
     response = { ...createCart(), owner };
     await expect(service.findByUuid(uuid)).rejects.toBeDefined();
