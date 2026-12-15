@@ -4263,9 +4263,11 @@ __metadata:
   resolution: "@sellgar/app@workspace:library/sellgar.app.ui"
   dependencies:
     inversify: "npm:8.3.1"
+    jsdom: "npm:31.2.0"
     mobx: "npm:6.16.1"
     mobx-react: "npm:9.2.2"
     react-error-boundary: "npm:6.1.7"
+    sass: "npm:1.109.0"
     typescript: "npm:6.0.3"
   peerDependencies:
     "@floating-ui/react": ^0.27.0
