@@ -4,14 +4,8 @@
   gap: var(--numbers-4);
   min-width: 0;
 }
-.value,
-.missing {
+.value {
   margin: 0;
   overflow-wrap: anywhere;
-}
-.value {
   color: var(--text-base-primary);
-}
-.missing {
-  color: var(--text-base-secondary);
 }

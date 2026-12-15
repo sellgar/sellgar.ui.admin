@@ -51,10 +51,10 @@ export const List: React.FC = () => {
                 </>
               )}
             </Column>
-            <Column>
+            <Column minWidth={220}>
               {({ Head, Cell }) => (
                 <>
-                  <Head label={'Владелец'} />
+                  <Head label={'Клиент'} />
                   <Cell render={({ row }) => <Owner owner={row.owner} />} />
                 </>
               )}
