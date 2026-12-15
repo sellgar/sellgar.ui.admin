@@ -5,6 +5,7 @@ import {
   IsDefined,
   IsEmail,
   IsIn,
+  IsOptional,
   IsPhoneNumber,
   IsString,
   IsUUID,
@@ -14,6 +15,7 @@ import {
 } from 'class-validator';
 
 import { OrderManagementEntity } from './order-management.entity.ts';
+import { OrderOwnerEntity } from './order-owner.entity.ts';
 import { OrderSnapshotEntity } from './order-snapshot.entity.ts';
 
 export class OrderEntity {
@@ -26,6 +28,12 @@ export class OrderEntity {
   @IsString()
   @Matches(/^[0123456789ABCDEFGHJKMNPQRSTVWXYZ]{4}-[0123456789ABCDEFGHJKMNPQRSTVWXYZ]{4}$/)
   externalUuid: string;
+
+  @Expose()
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => OrderOwnerEntity)
+  owner?: OrderOwnerEntity | null;
 
   @Expose()
   @IsString()

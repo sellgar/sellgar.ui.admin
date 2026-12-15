@@ -73,6 +73,28 @@ export const Table: React.FC = () => {
                 </>
               )}
             </Column>
+            <Column minWidth={220}>
+              {({ Head, Cell }) => (
+                <>
+                  <Head label={'Клиент'} />
+                  <Cell
+                    render={({ row }) => {
+                      const customer = row.owner?.kind === 'user' ? row.owner.user : null;
+                      const name = [customer?.surname, customer?.name, customer?.patronymic]
+                        .map((part) => part?.trim())
+                        .filter(Boolean)
+                        .join(' ');
+
+                      return (
+                        <Typography size={'caption-m'}>
+                          <span>{name || 'Не указано'}</span>
+                        </Typography>
+                      );
+                    }}
+                  />
+                </>
+              )}
+            </Column>
             <Column minWidth={190}>
               {({ Head, Cell }) => (
                 <>

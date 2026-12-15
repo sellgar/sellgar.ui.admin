@@ -88,6 +88,41 @@ describe('Order domain HTTP boundary', () => {
     expect(page.meta.nextToken).toBeNull();
     expect(page.meta).not.toHaveProperty('total');
   });
+
+  it('preserves the projected customer profile in list and detail without extra requests', async () => {
+    const owner = { kind: 'user', user: { name: 'Иван', surname: 'Петров', patronymic: 'Иванович' } };
+    response = { items: [{ ...DETAIL, owner }], meta: { nextToken: null } };
+    const page = await service.getAll();
+    expect(page.items[0].owner).toEqual(owner);
+
+    response = { ...DETAIL, owner };
+    const detail = await service.findByUuid(UUID);
+    expect(detail.owner).toEqual(owner);
+    expect(requests).toHaveLength(2);
+  });
+
+  it.each([
+    undefined,
+    null,
+    { kind: 'unknown', user: null },
+    { kind: 'user', user: { name: null, surname: null, patronymic: null } },
+    { kind: 'user', user: { name: 'Иван', surname: null, patronymic: null } },
+  ])('accepts an absent or incomplete customer profile: %j', async (owner) => {
+    response = { items: [{ ...DETAIL, owner }], meta: { nextToken: null } };
+    const page = await service.getAll();
+    expect(page.items[0].owner).toEqual(owner);
+  });
+
+  it('validates the projected profile and discards unrelated identity fields', async () => {
+    response = { ...DETAIL, owner: { kind: 'user', user: { name: 42, surname: null, patronymic: null } } };
+    await expect(service.findByUuid(UUID)).rejects.toBeDefined();
+
+    response = {
+      ...DETAIL,
+      owner: { kind: 'user', user: { name: 'Иван', surname: null, patronymic: null, login: 'private' } },
+    };
+    expect((await service.findByUuid(UUID)).owner?.user).not.toHaveProperty('login');
+  });
   it('sends a validated correction; command ID and version survive transport unchanged', async () => {
     await service.manage(UUID, {
       kind: 'reduce',
