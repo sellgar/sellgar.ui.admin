@@ -3,3 +3,7 @@
   flex-wrap: wrap;
   gap: var(--numbers-16) var(--numbers-32);
 }
+
+.customer {
+  overflow-wrap: anywhere;
+}

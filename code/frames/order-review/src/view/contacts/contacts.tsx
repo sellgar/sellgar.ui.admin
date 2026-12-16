@@ -10,8 +10,19 @@ import s from './default.module.css';
 
 export const Contacts: React.FC = () => {
   const order = useLoaderData(OrderReviewControllerInterface);
+  const customer = order.owner?.kind === 'user' ? order.owner.user : null;
+  const name = [customer?.surname, customer?.name, customer?.patronymic]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <section className={s.wrapper} aria-label={'Сведения о заказе'}>
+      <Typography size={'body-s'}>
+        <p className={s.customer}>
+          Покупатель: <strong>{name || 'Не указано'}</strong>
+        </p>
+      </Typography>
       <Typography size={'body-s'}>
         <p>
           Магазин: <strong>{order.snapshot.shop.name}</strong>
