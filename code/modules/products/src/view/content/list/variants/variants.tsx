@@ -29,15 +29,21 @@ const VariantsComponent: React.FC<IProps> = (props) => {
       {({ Column }) => (
         <>
           <Column inherit={props.productColumnRef}>
-            {({ Cell }) => <Cell render={({ row }) => <Variant variant={row} />} />}
+            {({ Cell }) => (
+              <>
+                <Cell render={({ row }) => <Variant variant={row} />} />
+              </>
+            )}
           </Column>
           <Column inherit={props.statusColumnRef}>
             {({ Cell }) => (
-              <Cell
-                render={({ row }) => (
-                  <Badge size={'sm'} label={variantStatusFormat(row.status)} color={statusColorFormat(row.status)} />
-                )}
-              />
+              <>
+                <Cell
+                  render={({ row }) => (
+                    <Badge size={'sm'} label={variantStatusFormat(row.status)} color={statusColorFormat(row.status)} />
+                  )}
+                />
+              </>
             )}
           </Column>
           <Column>{({ Cell }) => <Cell />}</Column>
