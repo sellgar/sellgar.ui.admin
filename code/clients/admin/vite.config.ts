@@ -1,4 +1,5 @@
 import { serviceWorker } from '@feature/service-worker/vite';
+import { sellgarKitPostcss } from '@sellgar/kit/postcss';
 
 import { defineConfig } from 'vite';
 import reactSwc from '@vitejs/plugin-react-swc';
@@ -25,6 +26,8 @@ export default defineConfig({
     },
   },
   build: {
+    cssTarget: ['safari15.4', 'ios15.4', 'chrome109', 'firefox115'],
+    cssMinify: 'lightningcss',
     modulePreload: false,
     outDir: 'build',
     chunkSizeWarningLimit: 4000,
@@ -44,12 +47,8 @@ export default defineConfig({
     include: ['nanoid/non-secure'],
   },
   css: {
-    transformer: 'lightningcss',
-    lightningcss: {
-      drafts: {
-        customMedia: true,
-      },
-      cssModules: true,
+    postcss: {
+      plugins: sellgarKitPostcss(),
     },
   },
   plugins: [

@@ -1,6 +1,8 @@
 import { Expose, Type } from 'class-transformer';
-import { IsArray, IsDateString, IsEnum, IsInt, IsOptional, IsString, IsUUID, ValidateNested } from 'class-validator';
+import { IsArray, IsDefined, IsDateString, IsEnum, IsInt, IsOptional, IsString, IsUUID, ValidateNested } from 'class-validator';
 import { Entity } from '@sellgar/app';
+
+import { BrandEntity } from '../../brand';
 
 import { ProductStatus } from './product-status.enum.ts';
 import { ProductSummaryVariantEntity } from './product-summary-variant.entity.ts';
@@ -31,6 +33,12 @@ export class ProductSummaryEntity {
   @Expose()
   @IsString()
   brandCode: string;
+
+  @Expose()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => BrandEntity)
+  brand: BrandEntity;
 
   @Expose()
   @IsEnum(ProductStatus)

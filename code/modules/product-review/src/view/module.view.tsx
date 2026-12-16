@@ -36,7 +36,7 @@ const ModuleViewComponent: React.FC = () => {
         <div className={s.wrapper}>
           <div className={s.details}>
             <Typography size={'body-s'}>
-              <p>Бренд: {product.brandCode}</p>
+              <p>Бренд: {product.brand.name}</p>
             </Typography>
             {product.description && (
               <Typography size={'body-s'}>

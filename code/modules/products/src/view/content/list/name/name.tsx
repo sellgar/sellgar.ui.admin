@@ -34,8 +34,8 @@ const NameComponent: React.FC<IProps> = (props) => {
           onClick={handleToggle}
         />
       )}
-      <Typography size={'caption-m'} weight={'medium'}>
-        <span>{props.product.name}</span>
+      <Typography size={'caption-l'} weight={'medium'}>
+        <p>{props.product.name}</p>
       </Typography>
       <Badge size={'sm'} label={count} color={'surface'} stroke={true} />
     </div>

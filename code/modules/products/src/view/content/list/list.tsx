@@ -12,7 +12,7 @@ import { Name } from './name';
 import { Brand } from './brand';
 import { Variants } from './variants';
 
-import s from './default.module.scss';
+import s from './default.module.css';
 
 export const List: React.FC = () => {
   const controller = App.useController(ProductControllerInterface);
@@ -54,11 +54,7 @@ export const List: React.FC = () => {
                   <Head label={'Состояние'} />
                   <Cell
                     render={({ row }) => (
-                      <Badge
-                        size={'sm'}
-                        label={variantStatusFormat(row.status)}
-                        color={statusColorFormat(row.status)}
-                      />
+                      <Badge label={variantStatusFormat(row.status)} color={statusColorFormat(row.status)} />
                     )}
                   />
                 </>
@@ -72,7 +68,7 @@ export const List: React.FC = () => {
                 </>
               )}
             </Column>
-            <Column>
+            <Column width={'var(--numbers-120)'}>
               {({ Head, Cell }) => (
                 <>
                   <Head label={'Обновлён'} />
@@ -80,7 +76,7 @@ export const List: React.FC = () => {
                 </>
               )}
             </Column>
-            <Column>
+            <Column width={'var(--numbers-120)'}>
               {({ Head, Cell }) => (
                 <>
                   <Head label={'Создан'} />
@@ -88,6 +84,7 @@ export const List: React.FC = () => {
                 </>
               )}
             </Column>
+
             <Expand
               render={({ row }) => (
                 <Variants product={row} productColumnRef={productColumnRef} statusColumnRef={statusColumnRef} />
