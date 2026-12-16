@@ -1,4 +1,4 @@
-import { ProductEntity, type AuthServiceInterface, type ConfigInterface } from '@library/domain';
+import { BrandEntity, ProductEntity, type AuthServiceInterface, type ConfigInterface } from '@library/domain';
 import {
   type SocketIOConnectionInterface,
   type SocketIOConnectionOptions,
@@ -76,11 +76,32 @@ describe('ProductChangesHub', () => {
     expect(listener.updated).toHaveBeenCalledWith(expect.any(ProductEntity));
     expect(listener.updated).toHaveBeenCalledWith(
       expect.objectContaining({
+        brand: expect.any(BrandEntity),
         name: 'Product',
         uuid: '39782b12-1077-4b75-94d2-c783e2ce8817',
         version: 5,
       }),
     );
+    expect(listener.updated).toHaveBeenCalledWith(
+      expect.objectContaining({ brand: expect.objectContaining({ name: 'Brand' }) }),
+    );
+  });
+
+  it('rejects a product payload without brand data', async () => {
+    const fixture = createFixture();
+    const hub = new ProductChangesHub(fixture.config, fixture.auth, fixture.connections, fixture.locationService);
+    const listener = {
+      created: vi.fn(async () => undefined),
+      updated: vi.fn(async () => undefined),
+    };
+
+    hub.subscribe(listener);
+
+    await expect(
+      fixture.emit('product.updated', { ...createProductPayload(), brand: undefined }),
+    ).rejects.toBeDefined();
+
+    expect(listener.updated).not.toHaveBeenCalled();
   });
 
   it('rejects an invalid product payload', async () => {
@@ -231,6 +252,15 @@ const createLocation = (): RouterLocationSnapshot => ({
 
 const createProductPayload = () => ({
   brandCode: 'brand',
+  brand: {
+    code: 'brand',
+    name: 'Brand',
+    description: null,
+    version: 1,
+    images: [],
+    createdAt: '2026-08-08T12:00:00.000Z',
+    updatedAt: '2026-08-08T12:00:00.000Z',
+  },
   createdAt: '2026-08-08T12:00:00.000Z',
   description: 'Product description',
   name: 'Product',
