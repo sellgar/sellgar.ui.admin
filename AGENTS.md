@@ -45,6 +45,7 @@
 - Route graph создаётся в `code/clients/admin/src/application/routes` и подключается в `AdminApplication`.
 - Публичный route: `/sign-in`.
 - Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/orders`, `/brands`, `/categories`, `/units`, `/properties`, `/delivery-methods`, `/carriers`, `/carriers/:carrierUuid/pickup-points`.
+- Получение магазина: `/shops/:shopUuid/receiving`, `/shops/:shopUuid/receiving/carriers`, `/shops/:shopUuid/receiving/pickup-points`; вход из ShopReviewRoute. Настройки принадлежат Fulfillment, адреса редактируются только в Shop.
 - Drawer workflows подключаются как nested `Router` через `Route.routing` и открываются только по route tokens.
 - Для feature frames используется единый application-level `Drawer` shell. Отдельный Modal shell не создавать.
 

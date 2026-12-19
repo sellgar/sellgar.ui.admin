@@ -21,3 +21,7 @@ export type { UpdatePickupPointInput } from './data/gateway/input/update-pickup-
 export type { SetShopCarrierInput } from './data/gateway/input/set-shop-carrier.input.ts';
 export type { SetShopDeliveryOptionInput } from './data/gateway/input/set-shop-delivery-option.input.ts';
 export type { FulfillmentQueryInput } from './data/gateway/input/fulfillment-query.input.ts';
+
+export { ShopCarrierSettingEntity } from './domain/shop-carrier-setting.entity.ts';
+export { ShopCarrierSettingPageEntity } from './domain/shop-carrier-setting-page.entity.ts';
+export { PickupPointDetailsEntity } from './domain/pickup-point-details.entity.ts';

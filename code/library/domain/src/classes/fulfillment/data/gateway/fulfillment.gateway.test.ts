@@ -177,4 +177,46 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
     expect(result.items).toEqual([address]);
     expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/addresses`);
   });
+  it('keeps a nullable shop carrier setting and validates scoped list/detail responses', async () => {
+    response = { items: [{ carrier, setting: null }], meta: { limit: 2, nextToken: 'next' } };
+    const page = await service.shopCarrierSettings(shopUuid, { limit: 2, nextToken: 'previous' });
+    expect(page.items[0].setting).toBeNull();
+    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/carrier-settings`);
+    expect(requests[0].params).toEqual({ limit: 2, nextToken: 'previous' });
+    response = { carrier, setting: null };
+    expect((await service.shopCarrierSetting(shopUuid, uuid)).carrier.version).toBe(version);
+    expect(requests[1].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/carrier-settings/${uuid}`);
+    response = { carrier };
+    await expect(service.shopCarrierSetting(shopUuid, uuid)).rejects.toBeDefined();
+  });
+
+  it('retains the address projection for point detail and paginated list reads', async () => {
+    const address = {
+      uuid: commandId,
+      shopUuid,
+      type: 'pickup',
+      address: 'Address',
+      comment: null,
+      present: false,
+      sourceVersion: version,
+    };
+    const point = {
+      uuid,
+      shopUuid,
+      addressUuid: commandId,
+      name: 'Point',
+      instructions: null,
+      enabled: false,
+      version,
+      ...dates,
+    };
+    response = { ...point, address: { ...address, privateField: 'hidden' } };
+    const detail = await service.pickupPoint(shopUuid, uuid);
+    expect(detail.address).toMatchObject(address);
+    expect(detail.address).not.toHaveProperty('privateField');
+    response = { items: [{ ...point, address }], meta: { limit: 50, nextToken: null } };
+    expect((await service.pickupPoints(shopUuid)).items[0].address.present).toBe(false);
+    response = point;
+    await expect(service.pickupPoint(shopUuid, uuid)).rejects.toBeDefined();
+  });
 });

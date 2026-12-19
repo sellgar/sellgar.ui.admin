@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@sellgar/app';
 
+import { PickupPointDetailsEntity } from '../domain/pickup-point-details.entity.ts';
 import { FulfillmentGatewayInterface } from '../data/gateway/fulfillment-gateway.interface.ts';
 import { CarrierPageEntity } from '../domain/carrier-page.entity.ts';
 import { CarrierPickupPointPageEntity } from '../domain/carrier-pickup-point-page.entity.ts';
@@ -87,6 +88,14 @@ export class FulfillmentService implements FulfillmentServiceInterface {
     return this.gateway.setShopOption(shopUuid, code, input);
   }
 
+  shopCarrierSettings(...args: Parameters<FulfillmentServiceInterface['shopCarrierSettings']>) {
+    return this.gateway.shopCarrierSettings(...args);
+  }
+
+  shopCarrierSetting(...args: Parameters<FulfillmentServiceInterface['shopCarrierSetting']>) {
+    return this.gateway.shopCarrierSetting(...args);
+  }
+
   shopCarriers(shopUuid: string, query?: FulfillmentQueryInput): Promise<ShopCarrierPageEntity> {
     return this.gateway.shopCarriers(shopUuid, query);
   }
@@ -103,7 +112,7 @@ export class FulfillmentService implements FulfillmentServiceInterface {
     return this.gateway.pickupPoints(shopUuid, query);
   }
 
-  pickupPoint(shopUuid: string, uuid: string): Promise<PickupPointEntity> {
+  pickupPoint(shopUuid: string, uuid: string): Promise<PickupPointDetailsEntity> {
     return this.gateway.pickupPoint(shopUuid, uuid);
   }
 

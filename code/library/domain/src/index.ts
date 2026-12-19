@@ -147,3 +147,15 @@ export {
   CarrierPickupPointEntity,
   CarrierPickupPointPageEntity,
 } from './classes';
+
+export { ShopDeliveryOptionEntity } from './classes';
+
+export {
+  ShopCarrierSettingEntity,
+  ShopCarrierSettingPageEntity,
+  PickupPointDetailsEntity,
+  ShopPickupAddressEntity,
+  ShopPickupAddressPageEntity,
+  PickupPointEntity,
+  PickupPointPageEntity,
+} from './classes';

@@ -135,3 +135,5 @@ export type {
   SetShopDeliveryOptionInput,
   FulfillmentQueryInput,
 } from './fulfillment';
+
+export { ShopCarrierSettingEntity, ShopCarrierSettingPageEntity, PickupPointDetailsEntity } from './fulfillment';

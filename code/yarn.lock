@@ -1400,7 +1400,10 @@ __metadata:
     "@frame/product-variant-review": "npm:0.0.1"
     "@frame/property-modify": "npm:0.0.1"
     "@frame/property-review": "npm:0.0.1"
+    "@frame/shop-carrier-modify": "npm:0.0.1"
     "@frame/shop-modify": "npm:0.0.1"
+    "@frame/shop-option-modify": "npm:0.0.1"
+    "@frame/shop-pickup-point-modify": "npm:0.0.1"
     "@frame/shop-review": "npm:0.0.1"
     "@frame/store-inventory": "npm:0.0.1"
     "@frame/store-modify": "npm:0.0.1"
@@ -1424,6 +1427,9 @@ __metadata:
     "@module/product-review": "npm:0.0.1"
     "@module/products": "npm:0.0.1"
     "@module/properties": "npm:0.0.1"
+    "@module/shop-pickup-points": "npm:0.0.1"
+    "@module/shop-receiving-carriers": "npm:0.0.1"
+    "@module/shop-receiving-options": "npm:0.0.1"
     "@module/shops": "npm:0.0.1"
     "@module/sign-in": "npm:0.0.1"
     "@module/store": "npm:0.0.1"
@@ -2346,6 +2352,24 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@frame/shop-carrier-modify@npm:0.0.1, @frame/shop-carrier-modify@workspace:frames/fulfillment/shop-carrier-modify":
+  version: 0.0.0-use.local
+  resolution: "@frame/shop-carrier-modify@workspace:frames/fulfillment/shop-carrier-modify"
+  dependencies:
+    "@hookform/resolvers": "npm:7.0.13"
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    "@utils/generate": "npm:0.0.1"
+    react: "npm:19.3.1"
+    react-hook-form: "npm:7.93.0"
+    yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
 "@frame/shop-modify@npm:0.0.1, @frame/shop-modify@workspace:frames/shop/shop-modify":
   version: 0.0.0-use.local
   resolution: "@frame/shop-modify@workspace:frames/shop/shop-modify"
@@ -2362,6 +2386,42 @@ __metadata:
     class-validator: "npm:0.15.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+    react-hook-form: "npm:7.93.0"
+    yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
+"@frame/shop-option-modify@npm:0.0.1, @frame/shop-option-modify@workspace:frames/fulfillment/shop-option-modify":
+  version: 0.0.0-use.local
+  resolution: "@frame/shop-option-modify@workspace:frames/fulfillment/shop-option-modify"
+  dependencies:
+    "@hookform/resolvers": "npm:7.0.13"
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    "@utils/generate": "npm:0.0.1"
+    react: "npm:19.3.1"
+    react-hook-form: "npm:7.93.0"
+    yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
+"@frame/shop-pickup-point-modify@npm:0.0.1, @frame/shop-pickup-point-modify@workspace:frames/fulfillment/shop-pickup-point-modify":
+  version: 0.0.0-use.local
+  resolution: "@frame/shop-pickup-point-modify@workspace:frames/fulfillment/shop-pickup-point-modify"
+  dependencies:
+    "@hookform/resolvers": "npm:7.0.13"
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    "@utils/generate": "npm:0.0.1"
+    react: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     yup: "npm:1.7.1"
   languageName: unknown
@@ -3609,6 +3669,48 @@ __metadata:
     "@types/react-dom": "npm:19.3.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/shop-pickup-points@npm:0.0.1, @module/shop-pickup-points@workspace:modules/shop-pickup-points":
+  version: 0.0.0-use.local
+  resolution: "@module/shop-pickup-points@workspace:modules/shop-pickup-points"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/shop-receiving-carriers@npm:0.0.1, @module/shop-receiving-carriers@workspace:modules/shop-receiving-carriers":
+  version: 0.0.0-use.local
+  resolution: "@module/shop-receiving-carriers@workspace:modules/shop-receiving-carriers"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/shop-receiving-options@npm:0.0.1, @module/shop-receiving-options@workspace:modules/shop-receiving-options":
+  version: 0.0.0-use.local
+  resolution: "@module/shop-receiving-options@workspace:modules/shop-receiving-options"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 

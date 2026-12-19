@@ -1,3 +1,6 @@
+import { ShopCarrierSettingEntity } from '../domain/shop-carrier-setting.entity.ts';
+import { ShopCarrierSettingPageEntity } from '../domain/shop-carrier-setting-page.entity.ts';
+import { PickupPointDetailsEntity } from '../domain/pickup-point-details.entity.ts';
 import { CarrierPageEntity } from '../domain/carrier-page.entity.ts';
 import { CarrierPickupPointPageEntity } from '../domain/carrier-pickup-point-page.entity.ts';
 import { CarrierPickupPointEntity } from '../domain/carrier-pickup-point.entity.ts';
@@ -19,7 +22,6 @@ import type { UpdateCarrierPickupPointInput } from '../data/gateway/input/update
 import type { UpdateCarrierInput } from '../data/gateway/input/update-carrier.input.ts';
 import type { UpdateDeliveryMethodInput } from '../data/gateway/input/update-delivery-method.input.ts';
 import type { UpdatePickupPointInput } from '../data/gateway/input/update-pickup-point.input.ts';
-
 export abstract class FulfillmentServiceInterface {
   abstract methods(): Promise<DeliveryMethodEntity[]>;
   abstract updateMethod(
@@ -50,6 +52,8 @@ export abstract class FulfillmentServiceInterface {
     code: DeliveryMethodEntity['code'],
     input: SetShopDeliveryOptionInput,
   ): Promise<ShopDeliveryOptionEntity>;
+  abstract shopCarrierSettings(shopUuid: string, query?: FulfillmentQueryInput): Promise<ShopCarrierSettingPageEntity>;
+  abstract shopCarrierSetting(shopUuid: string, carrierUuid: string): Promise<ShopCarrierSettingEntity>;
   abstract shopCarriers(shopUuid: string, query?: FulfillmentQueryInput): Promise<ShopCarrierPageEntity>;
   abstract setShopCarrier(
     shopUuid: string,
@@ -58,7 +62,7 @@ export abstract class FulfillmentServiceInterface {
   ): Promise<ShopCarrierEntity>;
   abstract shopAddresses(shopUuid: string, query?: FulfillmentQueryInput): Promise<ShopPickupAddressPageEntity>;
   abstract pickupPoints(shopUuid: string, query?: FulfillmentQueryInput): Promise<PickupPointPageEntity>;
-  abstract pickupPoint(shopUuid: string, uuid: string): Promise<PickupPointEntity>;
+  abstract pickupPoint(shopUuid: string, uuid: string): Promise<PickupPointDetailsEntity>;
   abstract createPickupPoint(shopUuid: string, input: CreatePickupPointInput): Promise<PickupPointEntity>;
   abstract updatePickupPoint(shopUuid: string, uuid: string, input: UpdatePickupPointInput): Promise<PickupPointEntity>;
 }

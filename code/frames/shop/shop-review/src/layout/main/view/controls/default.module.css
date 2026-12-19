@@ -1,6 +1,7 @@
 .wrapper {
   display: flex;
   flex-direction: column;
+  gap: var(--numbers-12);
   flex: 1;
   padding: var(--numbers-24) var(--numbers-24) var(--numbers-16);
 }

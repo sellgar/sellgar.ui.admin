@@ -1,17 +1,6 @@
-# AGENTS
+# Карточка магазина
 
-## Зона ответственности
-
-`@frame/shop-modify` владеет drawer-frame создания и редактирования магазина.
-
-## Runtime-Контракт
-
-- Hash source: `shop`.
-- Shell: drawer.
-- Открывается из `@module/shops` через `useFrame(ShopModifyFrame)`.
-
-## Правила
-
-- Form магазина, loader, create/update requests и bindings держать внутри этого пакета.
-- Edit loaders должны читать `uuid` из frame open props.
-- После успешного сохранения закрывать frame и обновлять owning list по текущему локальному паттерну.
+- `@frame/shop-review` владеет просмотром магазина в общем Drawer; данные загружает ShopServiceInterface по args.params.uuid.
+- Карточка открывается по ShopReviewRoute. Редактирование переходит к ShopModifyRoute, настройки получения — к ShopReceivingOptionsRoute с shopUuid этого магазина.
+- Адреса и реквизиты принадлежат Shop; настройки способов, перевозчиков и точек самовывоза редактируются в отдельном сценарии Fulfillment.
+- Использовать действующие Module/Layout declarations, route tokens и общий FrameLayout. Legacy useFrame/open props здесь не применять.

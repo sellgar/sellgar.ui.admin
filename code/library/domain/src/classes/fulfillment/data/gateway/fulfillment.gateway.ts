@@ -2,6 +2,9 @@ import { Inject, Injectable, RequestExecutorInterface } from '@sellgar/app';
 import { plainToInstance, type ClassConstructor } from 'class-transformer';
 import { isUUID, validateOrReject } from 'class-validator';
 
+import { ShopCarrierSettingEntity } from '../../domain/shop-carrier-setting.entity.ts';
+import { ShopCarrierSettingPageEntity } from '../../domain/shop-carrier-setting-page.entity.ts';
+import { PickupPointDetailsEntity } from '../../domain/pickup-point-details.entity.ts';
 import { ConfigInterface } from '../../../../infrastructure/config/config.interface.ts';
 import { DeviceServiceInterface } from '../../../../infrastructure/device/service/device-service.interface.ts';
 import { HttpRequest } from '../../../../infrastructure/http-client';
@@ -164,6 +167,24 @@ export class FulfillmentGateway implements FulfillmentGatewayInterface {
     return this.toEntity(ShopDeliveryOptionEntity, result);
   }
 
+  async shopCarrierSettings(shopUuid: string, query?: FulfillmentQueryInput): Promise<ShopCarrierSettingPageEntity> {
+    this.uuid(shopUuid);
+    const dto = await this.toDto(FulfillmentQueryDto, query ?? {});
+    const result = await this.run(`fulfillment:shop-carrier-settings:${shopUuid}:${JSON.stringify(dto)}`, (request) =>
+      request.get(this.baseUrl + `/shops/${shopUuid}/carrier-settings`, { params: dto }),
+    );
+    return this.toEntity(ShopCarrierSettingPageEntity, result);
+  }
+
+  async shopCarrierSetting(shopUuid: string, carrierUuid: string): Promise<ShopCarrierSettingEntity> {
+    this.uuid(shopUuid);
+    this.uuid(carrierUuid);
+    const result = await this.run(`fulfillment:shop-carrier-setting:${shopUuid}:${carrierUuid}`, (request) =>
+      request.get(this.baseUrl + `/shops/${shopUuid}/carrier-settings/${carrierUuid}`),
+    );
+    return this.toEntity(ShopCarrierSettingEntity, result);
+  }
+
   async shopCarriers(shopUuid: string, query?: FulfillmentQueryInput): Promise<ShopCarrierPageEntity> {
     this.uuid(shopUuid);
     const dto = await this.toDto(FulfillmentQueryDto, query ?? {});
@@ -201,13 +222,13 @@ export class FulfillmentGateway implements FulfillmentGatewayInterface {
     return this.toEntity(PickupPointPageEntity, result);
   }
 
-  async pickupPoint(shopUuid: string, uuid: string): Promise<PickupPointEntity> {
+  async pickupPoint(shopUuid: string, uuid: string): Promise<PickupPointDetailsEntity> {
     this.uuid(shopUuid);
     this.uuid(uuid);
     const result = await this.run(`fulfillment:pickupPoint:${shopUuid}:${uuid}:`, (request) =>
       request.get(this.baseUrl + `/shops/${shopUuid}/pickup-points/${uuid}`),
     );
-    return this.toEntity(PickupPointEntity, result);
+    return this.toEntity(PickupPointDetailsEntity, result);
   }
 
   async createPickupPoint(shopUuid: string, input: CreatePickupPointInput): Promise<PickupPointEntity> {

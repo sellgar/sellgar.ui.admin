@@ -1,0 +1,5 @@
+.wrapper {
+  display: flex;
+  gap: var(--numbers-8);
+  flex-wrap: wrap;
+}

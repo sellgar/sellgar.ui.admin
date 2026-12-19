@@ -56,3 +56,13 @@ export {
   CarrierPickupPointCreateRoute,
   CarrierPickupPointModifyRoute,
 } from './frame/fulfillment.route-token.ts';
+
+export { ShopReceivingOptionsRoute } from './screen/fulfillment.route-token.ts';
+export { ShopOptionModifyRoute } from './frame/fulfillment.route-token.ts';
+
+export { ShopReceivingCarriersRoute, ShopPickupPointsRoute } from './screen/fulfillment.route-token.ts';
+export {
+  ShopCarrierModifyRoute,
+  ShopPickupPointCreateRoute,
+  ShopPickupPointModifyRoute,
+} from './frame/fulfillment.route-token.ts';
