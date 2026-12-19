@@ -8,12 +8,12 @@ import {
   NavigationBlockerServiceInterface,
 } from '@sellgar/app';
 import { uuid } from '@utils/generate';
-import type { ShopOptionFormEntity } from './domain/shop-option-form.entity.ts';
+import type { ShopOptionForm } from './domain/shop-option-form.data.ts';
 import { ShopOptionModifyControllerInterface } from './shop-option-modify-controller.interface.ts';
 
 @Controller()
 export class ShopOptionModifyController implements ShopOptionModifyControllerInterface {
-  private data: ShopOptionFormEntity | undefined;
+  private data: ShopOptionForm | undefined;
   private shopUuid = '';
   private pending: { intent: string; commandId: string } | undefined;
 
@@ -24,7 +24,7 @@ export class ShopOptionModifyController implements ShopOptionModifyControllerInt
     @Inject(NavigationBlockerServiceInterface) private readonly blocker: NavigationBlockerServiceInterface,
   ) {}
 
-  async loader(args: Parameters<ShopOptionModifyControllerInterface['loader']>[0]): Promise<ShopOptionFormEntity> {
+  async loader(args: Parameters<ShopOptionModifyControllerInterface['loader']>[0]): Promise<ShopOptionForm> {
     const [, methods, options] = await Promise.all([
       this.shops.findByUuid(args.params.shopUuid),
       this.fulfillment.methods(),

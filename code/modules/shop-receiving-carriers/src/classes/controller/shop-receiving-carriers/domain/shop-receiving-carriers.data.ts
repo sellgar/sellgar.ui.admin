@@ -1,6 +1,6 @@
 import type { ShopEntity, ShopCarrierSettingPageEntity } from '@library/domain';
 
-export interface ShopReceivingCarriersDataEntity {
+export interface ShopReceivingCarriersData {
   shop: ShopEntity;
   page: ShopCarrierSettingPageEntity;
 }
