@@ -1389,8 +1389,11 @@ __metadata:
     "@feature/service-worker": "npm:0.0.1"
     "@frame/brand-modify": "npm:0.0.1"
     "@frame/brand-review": "npm:0.0.1"
+    "@frame/carrier-modify": "npm:0.0.1"
+    "@frame/carrier-pickup-point-modify": "npm:0.0.1"
     "@frame/cart-review": "npm:0.0.1"
     "@frame/category-modify": "npm:0.0.1"
+    "@frame/delivery-method-modify": "npm:0.0.1"
     "@frame/order-operation": "npm:0.0.1"
     "@frame/order-review": "npm:0.0.1"
     "@frame/product-variant-modify": "npm:0.0.1"
@@ -1410,9 +1413,12 @@ __metadata:
     "@library/push": "npm:0.0.1"
     "@library/route-tokens": "npm:0.0.1"
     "@module/brands": "npm:0.0.1"
+    "@module/carrier-pickup-points": "npm:0.0.1"
+    "@module/carriers": "npm:0.0.1"
     "@module/carts": "npm:0.0.1"
     "@module/categories": "npm:0.0.1"
     "@module/dashboard": "npm:0.0.1"
+    "@module/delivery-methods": "npm:0.0.1"
     "@module/orders": "npm:0.0.1"
     "@module/product-modify": "npm:0.0.1"
     "@module/product-review": "npm:0.0.1"
@@ -2129,6 +2135,42 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@frame/carrier-modify@npm:0.0.1, @frame/carrier-modify@workspace:frames/fulfillment/carrier-modify":
+  version: 0.0.0-use.local
+  resolution: "@frame/carrier-modify@workspace:frames/fulfillment/carrier-modify"
+  dependencies:
+    "@hookform/resolvers": "npm:7.0.13"
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    "@utils/generate": "npm:0.0.1"
+    react: "npm:19.3.1"
+    react-hook-form: "npm:7.93.0"
+    yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
+"@frame/carrier-pickup-point-modify@npm:0.0.1, @frame/carrier-pickup-point-modify@workspace:frames/fulfillment/carrier-pickup-point-modify":
+  version: 0.0.0-use.local
+  resolution: "@frame/carrier-pickup-point-modify@workspace:frames/fulfillment/carrier-pickup-point-modify"
+  dependencies:
+    "@hookform/resolvers": "npm:7.0.13"
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    "@utils/generate": "npm:0.0.1"
+    react: "npm:19.3.1"
+    react-hook-form: "npm:7.93.0"
+    yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
 "@frame/cart-review@npm:0.0.1, @frame/cart-review@workspace:frames/cart/cart-review":
   version: 0.0.0-use.local
   resolution: "@frame/cart-review@workspace:frames/cart/cart-review"
@@ -2162,6 +2204,24 @@ __metadata:
     class-validator: "npm:0.15.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+    react-hook-form: "npm:7.93.0"
+    yup: "npm:1.7.1"
+  languageName: unknown
+  linkType: soft
+
+"@frame/delivery-method-modify@npm:0.0.1, @frame/delivery-method-modify@workspace:frames/fulfillment/delivery-method-modify":
+  version: 0.0.0-use.local
+  resolution: "@frame/delivery-method-modify@workspace:frames/fulfillment/delivery-method-modify"
+  dependencies:
+    "@hookform/resolvers": "npm:7.0.13"
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    "@utils/generate": "npm:0.0.1"
+    react: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     yup: "npm:1.7.1"
   languageName: unknown
@@ -3359,6 +3419,34 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@module/carrier-pickup-points@npm:0.0.1, @module/carrier-pickup-points@workspace:modules/carrier-pickup-points":
+  version: 0.0.0-use.local
+  resolution: "@module/carrier-pickup-points@workspace:modules/carrier-pickup-points"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/carriers@npm:0.0.1, @module/carriers@workspace:modules/carriers":
+  version: 0.0.0-use.local
+  resolution: "@module/carriers@workspace:modules/carriers"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
 "@module/carts@npm:0.0.1, @module/carts@workspace:modules/carts":
   version: 0.0.0-use.local
   resolution: "@module/carts@workspace:modules/carts"
@@ -3404,6 +3492,20 @@ __metadata:
     "@types/react-dom": "npm:19.3.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
+  languageName: unknown
+  linkType: soft
+
+"@module/delivery-methods@npm:0.0.1, @module/delivery-methods@workspace:modules/delivery-methods":
+  version: 0.0.0-use.local
+  resolution: "@module/delivery-methods@workspace:modules/delivery-methods"
+  dependencies:
+    "@library/design": "npm:0.0.1"
+    "@library/domain": "npm:0.0.1"
+    "@library/route-tokens": "npm:0.0.1"
+    "@sellgar/app": "npm:0.0.1"
+    "@sellgar/kit": "npm:0.0.1"
+    "@types/react": "npm:19.3.3"
+    react: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 

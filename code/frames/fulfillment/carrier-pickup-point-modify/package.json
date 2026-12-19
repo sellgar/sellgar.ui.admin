@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "@frame/carrier-pickup-point-modify",
+  "version": "0.0.1",
+  "description": "Пункт выдачи",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@hookform/resolvers": "7.0.13",
+    "@library/design": "0.0.1",
+    "@library/domain": "0.0.1",
+    "@library/route-tokens": "0.0.1",
+    "@sellgar/app": "0.0.1",
+    "@sellgar/kit": "0.0.1",
+    "@utils/generate": "0.0.1",
+    "react": "19.3.1",
+    "react-hook-form": "7.93.0",
+    "yup": "1.7.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3"
+  }
+}

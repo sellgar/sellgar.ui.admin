@@ -50,6 +50,7 @@
 - `/products` - список товаров, `/products/create` и `/products/:uuid` - форма товара.
 - `/store` - складские позиции и вложенные drawer routes.
 - `/brands`, `/categories`, `/units`, `/properties` - списки и вложенные create/edit drawer routes.
+- `/delivery-methods`, `/carriers`, `/carriers/:carrierUuid/pickup-points` — справочники Fulfillment; изменение способов, создание и изменение перевозчиков и ПВЗ, включение/отключение записей. Настройки магазинов и исполнение заказов подключаются отдельно.
 
 ## Скрипты
 

@@ -5,6 +5,9 @@ import { NavigateLayout } from '@layout/navigate';
 
 import { RequireAuthenticatedSessionPolicy } from '../../../policies';
 
+import { deliveryMethodsRoute } from './routes/delivery-methods';
+import { carriersRoute } from './routes/carriers';
+
 import { shopsRoute } from './routes/shops';
 import { templatesRoute } from './routes/templates';
 import { productsRoute } from './routes/products';
@@ -38,5 +41,7 @@ export const privateRoute = new Route({
     categoriesRoute,
     unitsRoute,
     propertiesRoute,
+    deliveryMethodsRoute,
+    carriersRoute,
   ],
 });

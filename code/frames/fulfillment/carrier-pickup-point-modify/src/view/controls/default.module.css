@@ -1,0 +1,10 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--numbers-16);
+  padding: var(--numbers-24) var(--numbers-24) var(--numbers-16);
+}
+.button {
+  display: flex;
+  flex: 1;
+}

@@ -39,6 +39,7 @@ Host не должен становиться местом для feature UI и�
 - `/products/:uuid` -> `@module/product-modify`;
 - `/store` -> `@module/store` и nested routes `@frame/store-review`/`@frame/store-modify` (в `code/frames/store/`) и `@frame/store-inventory`;
 - `/brands`, `/categories`, `/units`, `/properties` -> list pages и nested create/edit frame routes.
+- `/delivery-methods`, `/carriers`, `/carriers/:carrierUuid/pickup-points` — справочники Fulfillment; изменение способов, создание и изменение перевозчиков и ПВЗ, включение/отключение записей. Настройки магазинов и исполнение заказов подключаются отдельно.
 
 Все nested frame routes отображаются одним application-level `Drawer` shell. Отдельного Modal shell для frames нет.
 

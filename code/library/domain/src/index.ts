@@ -138,3 +138,12 @@ export {
   OrderServiceInterface,
 } from './classes';
 export type { OrderQueryInput, ManageOrderInput } from './classes';
+
+export {
+  FulfillmentServiceInterface,
+  DeliveryMethodEntity,
+  CarrierEntity,
+  CarrierPageEntity,
+  CarrierPickupPointEntity,
+  CarrierPickupPointPageEntity,
+} from './classes';

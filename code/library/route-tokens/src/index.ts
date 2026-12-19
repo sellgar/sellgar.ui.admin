@@ -47,3 +47,12 @@ export { OrdersRoute } from './screen/orders.route-token.ts';
 export { OrderReviewRoute } from './frame/order-review.route-token.ts';
 
 export { OrderOperationRoute } from './frame/order-operation.route-token.ts';
+
+export { DeliveryMethodsRoute, CarriersRoute, CarrierPickupPointsRoute } from './screen/fulfillment.route-token.ts';
+export {
+  DeliveryMethodModifyRoute,
+  CarrierCreateRoute,
+  CarrierModifyRoute,
+  CarrierPickupPointCreateRoute,
+  CarrierPickupPointModifyRoute,
+} from './frame/fulfillment.route-token.ts';

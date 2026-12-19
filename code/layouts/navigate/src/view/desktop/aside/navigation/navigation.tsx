@@ -14,6 +14,8 @@ import {
 } from '@sellgar/kit/icons';
 
 import {
+  DeliveryMethodsRoute,
+  CarriersRoute,
   BrandsRoute,
   CategoriesRoute,
   CartsRoute,
@@ -105,6 +107,16 @@ export const Navigation: React.FC = () => {
             navigation={(navigate) => navigate.to(PropertiesRoute)}
             icon={<EqualizerLineIcon />}
             caption={'Свойства'}
+          />
+          <NavigationItem
+            navigation={(navigate) => navigate.to(DeliveryMethodsRoute)}
+            icon={<ShoppingBag3LineIcon />}
+            caption={'Способы получения'}
+          />
+          <NavigationItem
+            navigation={(navigate) => navigate.to(CarriersRoute)}
+            icon={<StoreLineIcon />}
+            caption={'Перевозчики'}
           />
         </Sidebar.Block>
       </nav>
