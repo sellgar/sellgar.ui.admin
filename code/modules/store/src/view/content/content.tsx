@@ -123,41 +123,44 @@ export const Content: React.FC = () => {
                             </>
                           )}
                         </Column>
+                        <Column
+                          sort={{
+                            directionDefault:
+                              (filter.sortBy ?? 'createdAt') === 'createdAt'
+                                ? (filter.sortDirection ?? 'desc')
+                                : undefined,
+                            onToggle: (direction) =>
+                              void submit({ ...filter, sortBy: 'createdAt', sortDirection: direction ?? 'desc' }),
+                          }}
+                        >
+                          {({ Head, Cell }) => (
+                            <>
+                              <Head label={'Создан'} />
+                              <Cell render={({ item }) => <DateTime value={item.createdAt} />} />
+                            </>
+                          )}
+                        </Column>
+                        <Column
+                          sort={{
+                            directionDefault:
+                              filter.sortBy === 'updatedAt' ? (filter.sortDirection ?? 'desc') : undefined,
+                            onToggle: (direction) =>
+                              void submit({ ...filter, sortBy: 'updatedAt', sortDirection: direction ?? 'desc' }),
+                          }}
+                        >
+                          {({ Head, Cell }) => (
+                            <>
+                              <Head label={'Обновлён'} />
+                              <Cell render={({ item }) => <DateTime value={item.updatedAt} />} />
+                            </>
+                          )}
+                        </Column>
                       </>
                     )}
                   </Subrows>
                 </>
               )}
             </Subrows>
-            <Column
-              sort={{
-                directionDefault:
-                  (filter.sortBy ?? 'createdAt') === 'createdAt' ? (filter.sortDirection ?? 'desc') : undefined,
-                onToggle: (direction) =>
-                  void submit({ ...filter, sortBy: 'createdAt', sortDirection: direction ?? 'desc' }),
-              }}
-            >
-              {({ Head, Cell }) => (
-                <>
-                  <Head label={'Создан'} />
-                  <Cell render={({ row }) => <DateTime value={row.createdAt} />} />
-                </>
-              )}
-            </Column>
-            <Column
-              sort={{
-                directionDefault: filter.sortBy === 'updatedAt' ? (filter.sortDirection ?? 'desc') : undefined,
-                onToggle: (direction) =>
-                  void submit({ ...filter, sortBy: 'updatedAt', sortDirection: direction ?? 'desc' }),
-              }}
-            >
-              {({ Head, Cell }) => (
-                <>
-                  <Head label={'Обновлён'} />
-                  <Cell render={({ row }) => <DateTime value={row.updatedAt} />} />
-                </>
-              )}
-            </Column>
           </>
         )}
       </Table>
