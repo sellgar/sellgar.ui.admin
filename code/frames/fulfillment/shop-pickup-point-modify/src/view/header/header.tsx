@@ -12,7 +12,7 @@ export const Header: React.FC = () => {
   return (
     <div className={s.wrapper}>
       <Typography size={'body-m'} weight={'medium'}>
-        <h2>{data ? 'Редактировать пункт выдачи' : 'Новый пункт выдачи'}</h2>
+        <h2>{data ? 'Редактировать точку самовывоза' : 'Новая точка самовывоза'}</h2>
       </Typography>
       <Drawer.Close />
     </div>

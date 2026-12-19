@@ -3,7 +3,7 @@
   "type": "module",
   "name": "@frame/shop-carrier-modify",
   "version": "0.0.1",
-  "description": "Способ получения",
+  "description": "Перевозчик магазина",
   "main": "src/index.ts",
   "dependencies": {
     "@hookform/resolvers": "7.0.13",

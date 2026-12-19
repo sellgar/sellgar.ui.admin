@@ -11,7 +11,7 @@ export const ErrorMessage: React.FC = () => {
   const { error } = useSubmit(ShopPickupPointModifyControllerInterface);
   const message = isHttpException(error)
     ? error.status === 409
-      ? 'Данные изменились или код уже используется. Проверьте список и откройте запись заново.'
+      ? 'Точка изменилась или адрес больше не доступен для самовывоза. Проверьте адреса магазина и откройте форму заново.'
       : 'Сохранение не подтверждено. Повторите отправку с теми же значениями. Если ошибка повторится, проверьте список.'
     : error instanceof Error
       ? error.message

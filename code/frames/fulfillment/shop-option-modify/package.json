@@ -3,7 +3,7 @@
   "type": "module",
   "name": "@frame/shop-option-modify",
   "version": "0.0.1",
-  "description": "Получение в магазине",
+  "description": "Способ получения магазина",
   "main": "src/index.ts",
   "dependencies": {
     "@hookform/resolvers": "7.0.13",
