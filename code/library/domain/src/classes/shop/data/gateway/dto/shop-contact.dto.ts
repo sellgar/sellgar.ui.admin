@@ -3,7 +3,7 @@ import { IsBoolean, IsEnum, IsInt, IsString, Max, MaxLength, Min, MinLength } fr
 
 import { ShopContactPurpose } from '../../../domain/shop-contact-purpose.enum.ts';
 import { ShopContactType } from '../../../domain/shop-contact-type.enum.ts';
-import type { ShopContactInput } from '../input/shop-details.input.ts';
+import type { ShopContactInput } from '../input/shop-contact.input.ts';
 
 export class ShopContactDto implements ShopContactInput {
   @Expose()

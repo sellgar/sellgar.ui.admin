@@ -70,6 +70,7 @@ export const schema: yup.ObjectSchema<ShopFormInput> = yup.object({
     .array()
     .of(
       yup.object({
+        uuid: yup.string().uuid().optional(),
         type: yup.mixed<ShopAddressType>().oneOf(Object.values(ShopAddressType)).required(),
         address: yup.string().trim().required('Укажите адрес'),
         comment: yup.string().defined(),

@@ -1,9 +1,25 @@
-import { ShopLegalForm } from '@library/domain';
+import { ShopAddressType, ShopEntity, ShopLegalForm } from '@library/domain';
 import { describe, expect, it } from 'vitest';
 
 import { ShopFormMapper } from './shop-form.mapper.ts';
 
 describe('ShopFormMapper', () => {
+  it('сохраняет UUID адресов при чтении и отправке формы после перестановки', () => {
+    const uuid = '746abec4-9f55-400b-b64c-268ba5de1ab6';
+    const shop = Object.assign(new ShopEntity(), {
+      version: 3,
+      addresses: [{ uuid, type: ShopAddressType.PICKUP, address: 'Адрес', comment: null }],
+    });
+    const form = ShopFormMapper.fromEntity(shop);
+    form.addresses.unshift({ type: ShopAddressType.PICKUP, address: 'Новый адрес', comment: '' });
+    form.addresses[1].address = 'Изменённый адрес';
+
+    expect(ShopFormMapper.toUpdateInput(form).addresses).toEqual([
+      { type: ShopAddressType.PICKUP, address: 'Новый адрес', comment: null },
+      { uuid, type: ShopAddressType.PICKUP, address: 'Изменённый адрес', comment: null },
+    ]);
+  });
+
   it('не отправляет реквизиты юридического лица для предпринимателя', () => {
     const form = {
       ...ShopFormMapper.fromEntity(),

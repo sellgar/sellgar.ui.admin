@@ -107,3 +107,31 @@ export {
   OrderServiceInterface,
 } from './order';
 export type { OrderQueryInput, ManageOrderInput } from './order';
+
+export {
+  PickupPointPageEntity,
+  CarrierPickupPointEntity,
+  ShopCarrierEntity,
+  CarrierEntity,
+  CarrierPickupPointPageEntity,
+  ShopPickupAddressEntity,
+  PickupPointEntity,
+  CarrierPageEntity,
+  DeliveryMethodEntity,
+  ShopDeliveryOptionEntity,
+  ShopPickupAddressPageEntity,
+  ShopCarrierPageEntity,
+  FulfillmentServiceInterface,
+} from './fulfillment';
+export type {
+  CreateCarrierInput,
+  UpdateCarrierInput,
+  UpdateDeliveryMethodInput,
+  CreateCarrierPickupPointInput,
+  UpdateCarrierPickupPointInput,
+  CreatePickupPointInput,
+  UpdatePickupPointInput,
+  SetShopCarrierInput,
+  SetShopDeliveryOptionInput,
+  FulfillmentQueryInput,
+} from './fulfillment';

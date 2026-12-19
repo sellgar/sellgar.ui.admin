@@ -17,6 +17,7 @@ import { ProductBinding } from './product/product.binding.ts';
 import { ProductTypeBinding } from './product-type/product-type.binding.ts';
 import { ProfileBinding } from './profile/profile.binding.ts';
 import { PropertyBinding } from './property/property.binding.ts';
+import { FulfillmentBinding } from './fulfillment/fulfillment.binding.ts';
 import { ShopBinding } from './shop/shop.binding.ts';
 import { StoreBinding } from './store/store.binding.ts';
 import { UnitBinding } from './unit/unit.binding.ts';
@@ -43,6 +44,7 @@ export class DomainBinding extends BindingModuleInterface {
     new ProfileBinding().register(registry);
     new PropertyBinding().register(registry);
     new ShopBinding().register(registry);
+    new FulfillmentBinding().register(registry);
     new StoreBinding().register(registry);
     new UnitBinding().register(registry);
     new UserBinding().register(registry);

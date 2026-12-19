@@ -27,7 +27,8 @@ export class ShopFormMapper {
         value,
         isPublic,
       })),
-      addresses: (shop?.addresses ?? []).map(({ type, address, comment }) => ({
+      addresses: (shop?.addresses ?? []).map(({ uuid, type, address, comment }) => ({
+        uuid,
         type,
         address,
         comment: comment ?? '',

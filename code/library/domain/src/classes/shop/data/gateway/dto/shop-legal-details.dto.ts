@@ -12,7 +12,7 @@ import {
 } from 'class-validator';
 
 import { ShopLegalForm } from '../../../domain/shop-legal-form.enum.ts';
-import type { ShopLegalDetailsInput } from '../input/shop-details.input.ts';
+import type { ShopLegalDetailsInput } from '../input/shop-legal-details.input.ts';
 
 export class ShopLegalDetailsDto implements ShopLegalDetailsInput {
   @Expose()

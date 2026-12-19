@@ -1,4 +1,4 @@
-import { ShopLegalForm } from '@library/domain';
+import { ShopAddressType, ShopLegalForm } from '@library/domain';
 import { describe, expect, it } from 'vitest';
 
 import { ShopFormMapper } from '../../../classes/controller/shop-modify/mapper/shop-form.mapper.ts';
@@ -28,6 +28,16 @@ const entrepreneur = {
 };
 
 describe('Состав юридических сведений магазина', () => {
+  it('сохраняет идентичность адреса после валидации формы, новый адрес остаётся без UUID', async () => {
+    const addresses = [
+      { uuid: '746abec4-9f55-400b-b64c-268ba5de1ab6', type: ShopAddressType.PICKUP, address: 'Первый', comment: '' },
+      { type: ShopAddressType.PICKUP, address: 'Второй', comment: '' },
+    ];
+    const form = await schema.validate({ ...organization, addresses }, { stripUnknown: true });
+    expect(form.addresses).toEqual(addresses);
+    expect(await schema.isValid({ ...organization, addresses: [{ ...addresses[0], uuid: 'broken' }] })).toBe(false);
+  });
+
   it.each([organization, entrepreneur])('принимает реквизиты $legalForm', async (form) => {
     expect(await schema.isValid(form)).toBe(true);
   });

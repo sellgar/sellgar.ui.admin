@@ -1,17 +1,7 @@
-import type { ShopAddressType, ShopContactPurpose, ShopContactType, ShopLegalForm } from '@library/domain';
+import type { ShopLegalForm } from '@library/domain';
 
-export interface ShopContactFormInput {
-  type: ShopContactType;
-  purpose: ShopContactPurpose;
-  value: string;
-  isPublic: boolean;
-}
-
-export interface ShopAddressFormInput {
-  type: ShopAddressType;
-  address: string;
-  comment: string;
-}
+import type { ShopContactFormInput } from './shop-contact-form.input.ts';
+import type { ShopAddressFormInput } from './shop-address-form.input.ts';
 
 export interface ShopFormInput {
   version?: number;

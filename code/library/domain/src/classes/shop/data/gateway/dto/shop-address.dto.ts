@@ -1,10 +1,15 @@
 import { Expose } from 'class-transformer';
-import { IsEnum, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEnum, IsOptional, IsString, IsUUID, MaxLength, MinLength, ValidateIf } from 'class-validator';
 
 import { ShopAddressType } from '../../../domain/shop-address-type.enum.ts';
-import type { ShopAddressInput } from '../input/shop-details.input.ts';
+import type { ShopAddressInput } from '../input/shop-address.input.ts';
 
 export class ShopAddressDto implements ShopAddressInput {
+  @Expose()
+  @ValidateIf((_, value) => value !== undefined)
+  @IsUUID()
+  uuid?: string;
+
   @Expose()
   @IsEnum(ShopAddressType)
   type: ShopAddressType;
