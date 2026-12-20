@@ -17,3 +17,6 @@ export type { SetShopDeliveryOptionInput } from './data/gateway/input/set-shop-d
 export type { SetShopPickupPointInput } from './data/gateway/input/set-shop-pickup-point.input.ts';
 export type { FulfillmentQueryInput } from './data/gateway/input/fulfillment-query.input.ts';
 export { ShopReceivingSummaryEntity } from './domain/shop-receiving-summary.entity.ts';
+
+export { ShopSettingsResultEntity } from './domain/shop-settings-result.entity.ts';
+export type { SaveShopSettingsInput } from './data/gateway/input/save-shop-settings.input.ts';

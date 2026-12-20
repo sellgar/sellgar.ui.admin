@@ -1,3 +1,5 @@
+import { ShopSettingsResultEntity } from '../../domain/shop-settings-result.entity.ts';
+import type { SaveShopSettingsInput } from './input/save-shop-settings.input.ts';
 import { ShopReceivingSummaryEntity } from '../../domain/shop-receiving-summary.entity.ts';
 import { DeliveryMethodEntity } from '../../domain/delivery-method.entity.ts';
 import { DeliveryMethodPageEntity } from '../../domain/delivery-method-page.entity.ts';
@@ -18,6 +20,8 @@ import type { SetShopPickupPointInput } from './input/set-shop-pickup-point.inpu
 import type { FulfillmentQueryInput } from './input/fulfillment-query.input.ts';
 
 export abstract class FulfillmentGatewayInterface {
+  abstract saveShopSettings(shopUuid: string, input: SaveShopSettingsInput): Promise<ShopSettingsResultEntity>;
+
   abstract shopSummaries(shopUuids: string[]): Promise<ShopReceivingSummaryEntity[]>;
 
   abstract methods(query?: FulfillmentQueryInput): Promise<DeliveryMethodPageEntity>;

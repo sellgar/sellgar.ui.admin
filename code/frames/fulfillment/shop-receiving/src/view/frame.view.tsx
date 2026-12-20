@@ -3,6 +3,7 @@ import { FrameLayout } from '@library/design';
 
 import { Header } from './header';
 import { Content } from './content';
+import { Controls } from './controls';
 
 export const FrameView: React.FC = () => (
   <FrameLayout>
@@ -12,5 +13,8 @@ export const FrameView: React.FC = () => (
     <FrameLayout.Content>
       <Content />
     </FrameLayout.Content>
+    <FrameLayout.Controls>
+      <Controls />
+    </FrameLayout.Controls>
   </FrameLayout>
 );

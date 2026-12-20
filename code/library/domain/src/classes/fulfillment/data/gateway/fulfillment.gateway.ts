@@ -2,6 +2,9 @@ import { Inject, Injectable, RequestExecutorInterface } from '@sellgar/app';
 import { plainToInstance, type ClassConstructor } from 'class-transformer';
 import { isUUID, validateOrReject } from 'class-validator';
 
+import { ShopSettingsResultEntity } from '../../domain/shop-settings-result.entity.ts';
+import type { SaveShopSettingsInput } from './input/save-shop-settings.input.ts';
+import { SaveShopSettingsDto } from './dto/save-shop-settings.dto.ts';
 import { ConfigInterface } from '../../../../infrastructure/config/config.interface.ts';
 import { DeviceServiceInterface } from '../../../../infrastructure/device/service/device-service.interface.ts';
 import { HttpRequest } from '../../../../infrastructure/http-client';
@@ -40,6 +43,15 @@ export class FulfillmentGateway implements FulfillmentGatewayInterface {
     @Inject(DeviceServiceInterface) private readonly device: DeviceServiceInterface,
     @Inject(RequestExecutorInterface) private readonly executor: RequestExecutorInterface,
   ) {}
+
+  async saveShopSettings(shopUuid: string, input: SaveShopSettingsInput): Promise<ShopSettingsResultEntity> {
+    this.uuid(shopUuid);
+    const dto = await this.toDto(SaveShopSettingsDto, input);
+    const result = await this.run(`fulfillment:saveShopSettings:${shopUuid}`, (request) =>
+      request.put(this.baseUrl + `/shops/${shopUuid}/settings`, dto),
+    );
+    return this.toEntity(ShopSettingsResultEntity, result);
+  }
 
   async shopSummaries(shopUuids: string[]): Promise<ShopReceivingSummaryEntity[]> {
     if (!shopUuids.length) return [];

@@ -1,106 +1,41 @@
 import React from 'react';
-import { useController, useLoaderData, useRevalidate, useSubmit } from '@sellgar/app/react';
-import { Badge, Button, Checkbox, Typography } from '@sellgar/kit';
-import { Table } from '@sellgar/kit/table';
+import { useController as useFormController } from 'react-hook-form';
+import { useController, useLoaderData, useSubmit } from '@sellgar/app/react';
+import { Caption, NewSelectList, Typography } from '@sellgar/kit';
 
-import { ShopMethodsControllerInterface } from '../../../classes/controller/shop-methods/shop-methods-controller.interface.ts';
+import { ShopReceivingControllerInterface } from '../../../classes/controller/shop-receiving/shop-receiving-controller.interface.ts';
+import type { ShopReceivingInput } from '../../../classes/controller/shop-receiving/input/shop-receiving.input.ts';
 
 import s from './default.module.css';
 
 export const Methods: React.FC = () => {
-  const data = useLoaderData(ShopMethodsControllerInterface);
-  const controller = useController(ShopMethodsControllerInterface);
-  const submit = useSubmit(ShopMethodsControllerInterface);
-  const revalidate = useRevalidate(ShopMethodsControllerInterface);
-  return (
-    <section className={s.wrapper}>
-      <Typography size={'body-m'} weight={'medium'}>
-        <h3>Способы получения</h3>
-      </Typography>
-      <Typography size={'body-s'}>
-        <p>Выберите способы из справочника. Изменения сохраняются сразу.</p>
-      </Typography>
-      <Table size={'lg'} data={{ nodes: data.items }} loading={revalidate.inProcess}>
-        {({ Column }) => (
-          <>
-            <Column>
-              {({ Head, Cell }) => (
-                <>
-                  <Head label={'Наименование'} />
-                  <Cell
-                    render={({ row }) => (
-                      <div className={s.name}>
-                        <Typography size={'body-s'}>{row.method.name}</Typography>
-                        {!row.method.enabled ? (
-                          <Badge label={'Отключён в справочнике'} color={'gray'} size={'sm'} />
-                        ) : null}
-                      </div>
-                    )}
-                  />
-                </>
-              )}
-            </Column>
+  const data = useLoaderData(ShopReceivingControllerInterface);
+  const controller = useController(ShopReceivingControllerInterface);
+  const submit = useSubmit(ShopReceivingControllerInterface);
+  const { field, fieldState } = useFormController<ShopReceivingInput, 'methodCodes'>({ name: 'methodCodes' });
 
-            <Column width={'var(--numbers-160)'}>
-              {({ Head, Cell }) => (
-                <>
-                  <Head label={'В магазине'} />
-                  <Cell
-                    render={({ row }) => (
-                      <Checkbox
-                        aria-label={`Подключить ${row.method.name} к магазину`}
-                        checked={row.setting?.enabled ?? false}
-                        disabled={submit.inProcess || revalidate.inProcess}
-                        onChange={(event) =>
-                          void submit({ identity: row.method.code, enabled: event.target.checked }).catch(
-                            () => undefined,
-                          )
-                        }
-                      />
-                    )}
-                  />
-                </>
-              )}
-            </Column>
-          </>
-        )}
-      </Table>
-      {submit.error ? (
-        <Typography size={'body-s'}>
-          <p>Не удалось сохранить изменение. Повторите сохранение или обновите список.</p>
-        </Typography>
-      ) : null}
-      {submit.error && controller.retryPayload ? (
-        <Button
-          disabled={submit.inProcess}
-          onClick={() => void submit(controller.retryPayload!).catch(() => undefined)}
-        >
-          Повторить сохранение
-        </Button>
-      ) : null}
-      {revalidate.error ? (
-        <Typography size={'body-s'}>
-          <p>Не удалось загрузить список.</p>
-        </Typography>
-      ) : null}
-      <div className={s.actions}>
-        <Button
-          style={'secondary'}
-          disabled={submit.inProcess || revalidate.inProcess}
-          onClick={() => void controller.refresh().catch(() => undefined)}
-        >
-          Обновить
-        </Button>
-        {controller.hasMore ? (
-          <Button
-            style={'secondary'}
-            disabled={submit.inProcess || revalidate.inProcess}
-            onClick={() => void revalidate().catch(() => undefined)}
-          >
-            Показать ещё
-          </Button>
-        ) : null}
+  return (
+    <section className={s.wrapper} aria-labelledby={'shop-receiving-methods-label'}>
+      <Typography size={'body-m'} weight={'medium'}>
+        <h3 id={'shop-receiving-methods-label'}>
+          Способы получения · выбрано {field.value.length} из {data.methods.length}
+        </h3>
+      </Typography>
+      <div className={s.list}>
+        <NewSelectList.Multiple
+          aria-labelledby={'shop-receiving-methods-label'}
+          options={data.methods}
+          resolveKey={(item) => item.method.code}
+          resolveValue={(item) => item.method.name}
+          resolveCaption={(item) => (item.method.enabled ? undefined : 'Отключён в справочнике')}
+          value={field.value}
+          onChange={field.onChange}
+          onBlur={field.onBlur}
+          disabled={submit.inProcess || controller.awaitingConfirmation || controller.requiresReopen}
+          emptyText={'Справочник пуст'}
+        />
       </div>
+      {fieldState.error ? <Caption state={'destructive'} caption={fieldState.error.message} /> : null}
     </section>
   );
 };

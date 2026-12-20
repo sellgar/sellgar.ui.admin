@@ -101,6 +101,27 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
     expect(requests[1].url).toBe(`http://localhost:4020/v1/fulfillment/methods/${method.code}`);
   });
 
+  it('submits both selection deltas once and validates nested command/result fields', async () => {
+    const input = {
+      commandId,
+      methods: [{ methodCode: 'pickup', expectedVersion: version, enabled: false }],
+      pickupPoints: [{ pickupPointUuid: uuid, expectedVersion: '0', enabled: true }],
+    };
+    response = { shopUuid, methods: [], pickupPoints: [], privateField: true };
+    const result = await service.saveShopSettings(shopUuid, input);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe('put');
+    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/settings`);
+    expect(JSON.parse(requests[0].data)).toEqual(input);
+    expect(result).not.toHaveProperty('privateField');
+    await expect(
+      service.saveShopSettings(shopUuid, { ...input, methods: [{ ...input.methods[0], expectedVersion: '-1' }] }),
+    ).rejects.toBeDefined();
+    expect(requests).toHaveLength(1);
+    response = { shopUuid, methods: [{ version: 1 }], pickupPoints: [] };
+    await expect(service.saveShopSettings(shopUuid, input)).rejects.toBeDefined();
+  });
+
   it('keeps shop assignments separate from catalog fields', async () => {
     response = { uuid, shopUuid, pickupPointUuid: uuid, enabled: true, version, ...dates };
     await service.setShopPickupPoint(shopUuid, uuid, {

@@ -45,8 +45,9 @@
 - Route graph создаётся в `code/clients/admin/src/application/routes` и подключается в `AdminApplication`.
 - Публичный route: `/sign-in`.
 - Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/orders`, `/brands`, `/categories`, `/units`, `/properties`, `/delivery-methods`, `/pickup-points`.
-- Получение магазина — один frame `/shops#shop/:shopUuid/receiving`, вход из таблицы магазинов и карточки Shop. Два независимых списка с kit Checkbox: способы и ПВЗ. ПВЗ имеет собственный адрес в Fulfillment; зависимости от Shop addresses или перевозчика нет.
-- В таблице магазинов показываются подключённые способы/ПВЗ из пакетного summary Fulfillment. Недоступность summary не скрывает магазины и явно отображается.
+- Получение магазина — один frame `/shops#shop/:shopUuid/receiving`, вход из таблицы магазинов и карточки Shop. Одна форма с двумя независимыми плоскими NewSelectList.Multiple: способы и ПВЗ. ПВЗ имеет собственный адрес в Fulfillment; зависимости от Shop addresses или перевозчика нет.
+- В таблице магазинов показываются количества подключённых способов/ПВЗ из пакетного summary Fulfillment, без перечислений. Недоступность summary не скрывает магазины и явно отображается.
+- Выбор способов/ПВЗ меняется только локально через react-hook-form; одна кнопка сохраняет оба списка единым пакетом. Автоприменение Checkbox и постоянная кнопка «Обновить» запрещены.
 - Не добавлять shared FrameHeading/NavigationList: использовать штатные элементы кита и существующие wrappers.
 - Drawer workflows подключаются как nested `Router` через `Route.routing` и открываются только по route tokens.
 - Для feature frames используется единый application-level `Drawer` shell. Отдельный Modal shell не создавать.

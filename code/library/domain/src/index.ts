@@ -162,3 +162,6 @@ export type {
   FulfillmentQueryInput,
 } from './classes';
 export { ShopReceivingSummaryEntity } from './classes';
+
+export { ShopSettingsResultEntity } from './classes';
+export type { SaveShopSettingsInput } from './classes';

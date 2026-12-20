@@ -1,5 +1,7 @@
 import { Inject, Injectable } from '@sellgar/app';
 
+import { ShopSettingsResultEntity } from '../domain/shop-settings-result.entity.ts';
+import type { SaveShopSettingsInput } from '../data/gateway/input/save-shop-settings.input.ts';
 import { ShopReceivingSummaryEntity } from '../domain/shop-receiving-summary.entity.ts';
 import { DeliveryMethodEntity } from '../domain/delivery-method.entity.ts';
 import { DeliveryMethodPageEntity } from '../domain/delivery-method-page.entity.ts';
@@ -24,6 +26,10 @@ import { FulfillmentServiceInterface } from './fulfillment-service.interface.ts'
 @Injectable()
 export class FulfillmentService implements FulfillmentServiceInterface {
   constructor(@Inject(FulfillmentGatewayInterface) private readonly gateway: FulfillmentGatewayInterface) {}
+
+  saveShopSettings(shopUuid: string, input: SaveShopSettingsInput): Promise<ShopSettingsResultEntity> {
+    return this.gateway.saveShopSettings(shopUuid, input);
+  }
 
   shopSummaries(shopUuids: string[]): Promise<ShopReceivingSummaryEntity[]> {
     return this.gateway.shopSummaries(shopUuids);

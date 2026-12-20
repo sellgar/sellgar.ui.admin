@@ -7,7 +7,7 @@ import { ShopReceivingControllerInterface } from '../../classes/controller/shop-
 import s from './default.module.css';
 
 export const Header: React.FC = () => {
-  const shop = useLoaderData(ShopReceivingControllerInterface);
+  const { shop } = useLoaderData(ShopReceivingControllerInterface);
   return (
     <div className={s.wrapper}>
       <Typography size={'body-m'} weight={'medium'}>

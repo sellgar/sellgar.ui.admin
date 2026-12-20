@@ -17,14 +17,8 @@ export const Receiving: React.FC<IProps> = (props) => {
     <div className={s.wrapper}>
       {props.shop.receiving?.ready ? (
         <Typography size={'body-s'}>
-          <p>
-            Способы: {props.shop.receiving.methodNames.join(', ') || 'не подключены'}
-            {props.shop.receiving.methodCount > 3 ? ` и ещё ${props.shop.receiving.methodCount - 3}` : ''}
-          </p>
-          <p>
-            ПВЗ: {props.shop.receiving.pointNames.join(', ') || 'не подключены'}
-            {props.shop.receiving.pointCount > 3 ? ` и ещё ${props.shop.receiving.pointCount - 3}` : ''}
-          </p>
+          <p>Способы: {props.shop.receiving.methodCount}</p>
+          <p>ПВЗ: {props.shop.receiving.pointCount}</p>
         </Typography>
       ) : (
         <Typography size={'body-s'}>
