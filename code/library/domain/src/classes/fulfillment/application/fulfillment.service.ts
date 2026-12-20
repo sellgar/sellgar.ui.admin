@@ -1,10 +1,12 @@
 import { Inject, Injectable } from '@sellgar/app';
 
-import { ShopSettingsResultEntity } from '../domain/shop-settings-result.entity.ts';
+import { FulfillmentGatewayInterface } from '../data/gateway/fulfillment-gateway.interface.ts';
+import type { CreatePickupPointInput } from '../data/gateway/input/create-pickup-point.input.ts';
+import type { FulfillmentQueryInput } from '../data/gateway/input/fulfillment-query.input.ts';
 import type { SaveShopSettingsInput } from '../data/gateway/input/save-shop-settings.input.ts';
-import { ShopReceivingSummaryEntity } from '../domain/shop-receiving-summary.entity.ts';
-import { DeliveryMethodEntity } from '../domain/delivery-method.entity.ts';
-import { DeliveryMethodPageEntity } from '../domain/delivery-method-page.entity.ts';
+import type { SetShopDeliveryOptionInput } from '../data/gateway/input/set-shop-delivery-option.input.ts';
+import type { SetShopPickupPointInput } from '../data/gateway/input/set-shop-pickup-point.input.ts';
+import type { UpdatePickupPointInput } from '../data/gateway/input/update-pickup-point.input.ts';
 import { PickupPointEntity } from '../domain/pickup-point.entity.ts';
 import { PickupPointPageEntity } from '../domain/pickup-point-page.entity.ts';
 import { ShopDeliveryOptionEntity } from '../domain/shop-delivery-option.entity.ts';
@@ -13,14 +15,8 @@ import { ShopMethodSettingPageEntity } from '../domain/shop-method-setting-page.
 import { ShopPickupPointEntity } from '../domain/shop-pickup-point.entity.ts';
 import { ShopPickupPointSettingEntity } from '../domain/shop-pickup-point-setting.entity.ts';
 import { ShopPickupPointSettingPageEntity } from '../domain/shop-pickup-point-setting-page.entity.ts';
-import type { CreateDeliveryMethodInput } from '../data/gateway/input/create-delivery-method.input.ts';
-import type { UpdateDeliveryMethodInput } from '../data/gateway/input/update-delivery-method.input.ts';
-import type { CreatePickupPointInput } from '../data/gateway/input/create-pickup-point.input.ts';
-import type { UpdatePickupPointInput } from '../data/gateway/input/update-pickup-point.input.ts';
-import type { SetShopDeliveryOptionInput } from '../data/gateway/input/set-shop-delivery-option.input.ts';
-import type { SetShopPickupPointInput } from '../data/gateway/input/set-shop-pickup-point.input.ts';
-import type { FulfillmentQueryInput } from '../data/gateway/input/fulfillment-query.input.ts';
-import { FulfillmentGatewayInterface } from '../data/gateway/fulfillment-gateway.interface.ts';
+import { ShopReceivingSummaryEntity } from '../domain/shop-receiving-summary.entity.ts';
+import { ShopSettingsResultEntity } from '../domain/shop-settings-result.entity.ts';
 import { FulfillmentServiceInterface } from './fulfillment-service.interface.ts';
 
 @Injectable()
@@ -33,22 +29,6 @@ export class FulfillmentService implements FulfillmentServiceInterface {
 
   shopSummaries(shopUuids: string[]): Promise<ShopReceivingSummaryEntity[]> {
     return this.gateway.shopSummaries(shopUuids);
-  }
-
-  methods(query?: FulfillmentQueryInput): Promise<DeliveryMethodPageEntity> {
-    return this.gateway.methods(query);
-  }
-
-  method(code: string): Promise<DeliveryMethodEntity> {
-    return this.gateway.method(code);
-  }
-
-  createMethod(input: CreateDeliveryMethodInput): Promise<DeliveryMethodEntity> {
-    return this.gateway.createMethod(input);
-  }
-
-  updateMethod(code: string, input: UpdateDeliveryMethodInput): Promise<DeliveryMethodEntity> {
-    return this.gateway.updateMethod(code, input);
   }
 
   pickupPoints(query?: FulfillmentQueryInput): Promise<PickupPointPageEntity> {

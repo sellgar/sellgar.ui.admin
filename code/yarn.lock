@@ -1391,7 +1391,6 @@ __metadata:
     "@frame/brand-review": "npm:0.0.1"
     "@frame/cart-review": "npm:0.0.1"
     "@frame/category-modify": "npm:0.0.1"
-    "@frame/delivery-method-modify": "npm:0.0.1"
     "@frame/order-operation": "npm:0.0.1"
     "@frame/order-review": "npm:0.0.1"
     "@frame/pickup-point-modify": "npm:0.0.1"
@@ -1416,7 +1415,6 @@ __metadata:
     "@module/carts": "npm:0.0.1"
     "@module/categories": "npm:0.0.1"
     "@module/dashboard": "npm:0.0.1"
-    "@module/delivery-methods": "npm:0.0.1"
     "@module/orders": "npm:0.0.1"
     "@module/pickup-points": "npm:0.0.1"
     "@module/product-modify": "npm:0.0.1"
@@ -2167,24 +2165,6 @@ __metadata:
     class-validator: "npm:0.15.1"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-    react-hook-form: "npm:7.93.0"
-    yup: "npm:1.7.1"
-  languageName: unknown
-  linkType: soft
-
-"@frame/delivery-method-modify@npm:0.0.1, @frame/delivery-method-modify@workspace:frames/fulfillment/delivery-method-modify":
-  version: 0.0.0-use.local
-  resolution: "@frame/delivery-method-modify@workspace:frames/fulfillment/delivery-method-modify"
-  dependencies:
-    "@hookform/resolvers": "npm:7.0.13"
-    "@library/design": "npm:0.0.1"
-    "@library/domain": "npm:0.0.1"
-    "@library/route-tokens": "npm:0.0.1"
-    "@sellgar/app": "npm:0.0.1"
-    "@sellgar/kit": "npm:0.0.1"
-    "@types/react": "npm:19.3.3"
-    "@utils/generate": "npm:0.0.1"
-    react: "npm:19.3.1"
     react-hook-form: "npm:7.93.0"
     yup: "npm:1.7.1"
   languageName: unknown
@@ -3463,20 +3443,6 @@ __metadata:
     "@types/react-dom": "npm:19.3.0"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
-  languageName: unknown
-  linkType: soft
-
-"@module/delivery-methods@npm:0.0.1, @module/delivery-methods@workspace:modules/delivery-methods":
-  version: 0.0.0-use.local
-  resolution: "@module/delivery-methods@workspace:modules/delivery-methods"
-  dependencies:
-    "@library/design": "npm:0.0.1"
-    "@library/domain": "npm:0.0.1"
-    "@library/route-tokens": "npm:0.0.1"
-    "@sellgar/app": "npm:0.0.1"
-    "@sellgar/kit": "npm:0.0.1"
-    "@types/react": "npm:19.3.3"
-    react: "npm:19.3.1"
   languageName: unknown
   linkType: soft
 

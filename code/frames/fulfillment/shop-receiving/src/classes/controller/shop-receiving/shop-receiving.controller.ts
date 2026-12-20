@@ -1,5 +1,3 @@
-import { FulfillmentServiceInterface, ShopServiceInterface } from '@library/domain';
-import { ShopsRoute } from '@library/route-tokens';
 import {
   Controller,
   Inject,
@@ -7,6 +5,9 @@ import {
   NavigateServiceInterface,
   NavigationBlockerServiceInterface,
 } from '@sellgar/app';
+
+import { FulfillmentServiceInterface, ShopServiceInterface } from '@library/domain';
+import { ShopsRoute } from '@library/route-tokens';
 import { uuid } from '@utils/generate';
 
 import type { ShopReceivingData } from './data/shop-receiving.data.ts';
@@ -16,7 +17,9 @@ import { ShopReceivingControllerInterface } from './shop-receiving-controller.in
 @Controller()
 export class ShopReceivingController implements ShopReceivingControllerInterface {
   private data: ShopReceivingData | undefined;
+
   private pending: ShopReceivingPendingData | undefined;
+
   private conflict = false;
 
   constructor(
@@ -41,28 +44,38 @@ export class ShopReceivingController implements ShopReceivingControllerInterface
       this.readAll((nextToken) => this.fulfillment.shopMethodSettings(shopUuid, { limit: 100, nextToken })),
       this.readAll((nextToken) => this.fulfillment.shopPickupPointSettings(shopUuid, { limit: 100, nextToken })),
     ]);
+
     this.data = { shop, methods, pickupPoints };
+
     return this.data;
   }
 
   async action(args: Parameters<ShopReceivingControllerInterface['action']>[0]): Promise<void> {
     const data = this.data;
+
     if (!data || data.shop.uuid !== args.params.shopUuid) throw new Error('Откройте настройки магазина заново');
+
     if (this.conflict) throw new Error('Настройки изменились. Закройте форму и откройте её снова.');
+
     const methodCodes = new Set(args.payload.methodCodes);
     const pointUuids = new Set(args.payload.pickupPointUuids);
+
     for (const item of data.methods) methodCodes.delete(item.method.code);
     for (const item of data.pickupPoints) pointUuids.delete(item.point.uuid);
     if (methodCodes.size || pointUuids.size) throw new Error('Выбор содержит неизвестные записи справочника');
+
     const intent = JSON.stringify({
       methodCodes: [...new Set(args.payload.methodCodes)].sort(),
       pickupPointUuids: [...new Set(args.payload.pickupPointUuids)].sort(),
     });
+
     if (this.pending && (this.pending.shopUuid !== data.shop.uuid || this.pending.intent !== intent)) {
       throw new Error('Сначала повторите сохранение прежнего выбора: его результат ещё неизвестен');
     }
+
     const selectedMethods = new Set(args.payload.methodCodes);
     const selectedPoints = new Set(args.payload.pickupPointUuids);
+
     this.pending ??= {
       shopUuid: data.shop.uuid,
       intent,
@@ -85,6 +98,7 @@ export class ShopReceivingController implements ShopReceivingControllerInterface
       },
     };
     const pending = this.pending;
+
     try {
       if (pending.command.methods.length || pending.command.pickupPoints.length) {
         await this.fulfillment.saveShopSettings(pending.shopUuid, pending.command);
@@ -94,6 +108,7 @@ export class ShopReceivingController implements ShopReceivingControllerInterface
         this.pending = undefined;
         this.conflict = error.status === 409;
       }
+
       throw error;
     }
     await this.blocker.allow(() => this.close());
@@ -109,12 +124,16 @@ export class ShopReceivingController implements ShopReceivingControllerInterface
   ): Promise<T[]> {
     const items: T[] = [];
     let nextToken: string | undefined;
+
     do {
       const page = await read(nextToken);
+
       items.push(...page.items);
       if (page.meta.nextToken === null) break;
+
       nextToken = page.meta.nextToken;
     } while (true);
+
     return items;
   }
 }

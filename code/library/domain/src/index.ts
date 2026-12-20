@@ -141,7 +141,7 @@ export type { OrderQueryInput, ManageOrderInput } from './classes';
 
 export {
   DeliveryMethodEntity,
-  DeliveryMethodPageEntity,
+  DeliveryMethodCode,
   PickupPointEntity,
   PickupPointPageEntity,
   ShopDeliveryOptionEntity,
@@ -153,8 +153,6 @@ export {
   FulfillmentServiceInterface,
 } from './classes';
 export type {
-  CreateDeliveryMethodInput,
-  UpdateDeliveryMethodInput,
   CreatePickupPointInput,
   UpdatePickupPointInput,
   SetShopDeliveryOptionInput,

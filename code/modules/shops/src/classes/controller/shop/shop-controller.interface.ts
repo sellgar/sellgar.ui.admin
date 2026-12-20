@@ -1,7 +1,7 @@
-import type { ShopListData } from './data/shop-list.data.ts';
+import type { ShopResultEntity } from '@library/domain';
 
 export abstract class ShopControllerInterface {
   abstract readonly hasMore: boolean;
 
-  abstract loader(): Promise<ShopListData>;
+  abstract loader(): Promise<ShopResultEntity>;
 }

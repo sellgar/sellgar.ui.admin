@@ -1,11 +1,11 @@
 import React from 'react';
 import { useController as useFormController } from 'react-hook-form';
+
 import { useController, useLoaderData, useSubmit } from '@sellgar/app/react';
 import { Caption, NewSelectList, Typography } from '@sellgar/kit';
 
-import { ShopReceivingControllerInterface } from '../../../classes/controller/shop-receiving/shop-receiving-controller.interface.ts';
 import type { ShopReceivingInput } from '../../../classes/controller/shop-receiving/input/shop-receiving.input.ts';
-
+import { ShopReceivingControllerInterface } from '../../../classes/controller/shop-receiving/shop-receiving-controller.interface.ts';
 import s from './default.module.css';
 
 export const Points: React.FC = () => {
@@ -18,7 +18,7 @@ export const Points: React.FC = () => {
     <section className={s.wrapper} aria-labelledby={'shop-receiving-points-label'}>
       <Typography size={'body-m'} weight={'medium'}>
         <h3 id={'shop-receiving-points-label'}>
-          Пункты выдачи · выбрано {field.value.length} из {data.pickupPoints.length}
+          Пункты самовывоза · выбрано {field.value.length} из {data.pickupPoints.length}
         </h3>
       </Typography>
       <div className={s.list}>

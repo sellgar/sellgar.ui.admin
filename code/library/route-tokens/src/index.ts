@@ -74,11 +74,5 @@ export { OrderReviewRoute } from './frame/order-review.route-token.ts';
 
 export { OrderOperationRoute } from './frame/order-operation.route-token.ts';
 
-export { DeliveryMethodsRoute, PickupPointsRoute } from './screen/fulfillment.route-token.ts';
-export {
-  DeliveryMethodCreateRoute,
-  DeliveryMethodModifyRoute,
-  PickupPointCreateRoute,
-  PickupPointModifyRoute,
-  ShopReceivingRoute,
-} from './frame/fulfillment.route-token.ts';
+export { PickupPointsRoute } from './screen/fulfillment.route-token.ts';
+export { PickupPointCreateRoute, PickupPointModifyRoute, ShopReceivingRoute } from './frame/fulfillment.route-token.ts';

@@ -45,8 +45,8 @@
 - Route graph создаётся в `code/clients/admin/src/application/routes` и подключается в `AdminApplication`.
 - Публичный route: `/sign-in`.
 - Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/orders`, `/brands`, `/categories`, `/units`, `/properties`, `/delivery-methods`, `/pickup-points`.
-- Получение магазина — один frame `/shops#shop/:shopUuid/receiving`, вход из таблицы магазинов и карточки Shop. Одна форма с двумя независимыми плоскими NewSelectList.Multiple: способы и ПВЗ. ПВЗ имеет собственный адрес в Fulfillment; зависимости от Shop addresses или перевозчика нет.
-- В таблице магазинов показываются количества подключённых способов/ПВЗ из пакетного summary Fulfillment, без перечислений. Недоступность summary не скрывает магазины и явно отображается.
+- Получение магазина — один frame `/shops#shop/:shopUuid/receiving`, вход из карточки Shop. Одна форма с двумя плоскими NewSelectList.Multiple: два системных способа pickup/courier и ПВЗ для самовывоза. Отдельного раздела CRUD способов нет. ПВЗ имеет собственный адрес в Fulfillment; зависимости от Shop addresses или перевозчика нет.
+- В списке магазинов только название и ИНН. Сведения и кнопки настройки получения в его строки не добавлять; список не обращается к Fulfillment.
 - Выбор способов/ПВЗ меняется только локально через react-hook-form; одна кнопка сохраняет оба списка единым пакетом. Автоприменение Checkbox и постоянная кнопка «Обновить» запрещены.
 - Не добавлять shared FrameHeading/NavigationList: использовать штатные элементы кита и существующие wrappers.
 - Drawer workflows подключаются как nested `Router` через `Route.routing` и открываются только по route tokens.

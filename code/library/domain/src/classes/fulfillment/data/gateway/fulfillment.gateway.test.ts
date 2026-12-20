@@ -1,9 +1,9 @@
-import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
-
 import axios, { type AxiosAdapter, type InternalAxiosRequestConfig } from 'axios';
-import type { RequestExecutorInterface, RequestOperation } from '@sellgar/app';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { RequestExecutorInterface, RequestOperation } from '@sellgar/app';
+
+import { createRuntimeContext } from '../../../../../../../test/runtime-context.fixture';
 import type { ConfigInterface } from '../../../../infrastructure/config/config.interface.ts';
 import type { DeviceServiceInterface } from '../../../../infrastructure/device/service/device-service.interface.ts';
 import { FulfillmentService } from '../../application/fulfillment.service.ts';
@@ -15,7 +15,7 @@ const commandId = 'fb5713a5-6ff2-45b8-95be-41e6645fb58d';
 const version = '9007199254740993';
 const dates = { createdAt: '2026-12-19T12:00:00.000Z', updatedAt: '2026-12-19T12:00:00.000Z' };
 const point = { uuid, name: 'Общий ПВЗ', address: 'Адрес ПВЗ', instructions: null, enabled: false, version, ...dates };
-const method = { code: uuid, name: 'Получение у стойки', enabled: true, version, ...dates };
+const method = { code: 'pickup', name: 'Самовывоз' };
 
 describe('Fulfillment frontend domain through HTTP transport', () => {
   const previousAdapter = axios.defaults.adapter;
@@ -28,6 +28,7 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
     response = point;
     axios.defaults.adapter = (async (config) => {
       requests.push(config);
+
       return { config, data: response, headers: {}, status: 200, statusText: 'OK' };
     }) satisfies AxiosAdapter;
     const executor = {
@@ -35,6 +36,7 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
         operation({ ...createRuntimeContext(), signal: new AbortController().signal }),
       ),
     } as unknown as RequestExecutorInterface;
+
     service = new FulfillmentService(
       new FulfillmentGateway(
         { get: () => 'http://localhost:4020' } as unknown as ConfigInterface,
@@ -52,6 +54,7 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
   it('loads cursor pages with disabled records and exact versions', async () => {
     response = { items: [{ ...point, privateField: true }], meta: { limit: 5, nextToken: 'next' } };
     const result = await service.pickupPoints({ limit: 5, nextToken: 'previous' });
+
     expect(requests[0].url).toBe('http://localhost:4020/v1/fulfillment/pickup-points');
     expect(requests[0].params).toEqual({ limit: 5, nextToken: 'previous' });
     expect(result.items[0].version).toBe(version);
@@ -93,22 +96,16 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
     expect(JSON.parse(requests[0].data)).toMatchObject({ commandId, expectedVersion: version });
   });
 
-  it('supports arbitrary method identities and method creation', async () => {
-    response = method;
-    await service.createMethod({ commandId, name: method.name, enabled: true });
-    expect(JSON.parse(requests[0].data)).toEqual({ commandId, name: method.name, enabled: true });
-    await service.method(method.code);
-    expect(requests[1].url).toBe(`http://localhost:4020/v1/fulfillment/methods/${method.code}`);
-  });
-
   it('submits both selection deltas once and validates nested command/result fields', async () => {
     const input = {
       commandId,
       methods: [{ methodCode: 'pickup', expectedVersion: version, enabled: false }],
       pickupPoints: [{ pickupPointUuid: uuid, expectedVersion: '0', enabled: true }],
     };
+
     response = { shopUuid, methods: [], pickupPoints: [], privateField: true };
     const result = await service.saveShopSettings(shopUuid, input);
+
     expect(requests).toHaveLength(1);
     expect(requests[0].method).toBe('put');
     expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/settings`);

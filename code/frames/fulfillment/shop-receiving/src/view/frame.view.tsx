@@ -1,9 +1,10 @@
 import React from 'react';
+
 import { FrameLayout } from '@library/design';
 
-import { Header } from './header';
 import { Content } from './content';
 import { Controls } from './controls';
+import { Header } from './header';
 
 export const FrameView: React.FC = () => (
   <FrameLayout>

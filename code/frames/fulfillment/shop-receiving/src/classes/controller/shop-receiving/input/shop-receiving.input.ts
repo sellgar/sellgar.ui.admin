@@ -1,4 +1,6 @@
+import type { DeliveryMethodCode } from '@library/domain';
+
 export interface ShopReceivingInput {
-  methodCodes: string[];
+  methodCodes: DeliveryMethodCode[];
   pickupPointUuids: string[];
 }

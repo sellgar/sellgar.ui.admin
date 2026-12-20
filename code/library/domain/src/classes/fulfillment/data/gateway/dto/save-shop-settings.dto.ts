@@ -1,4 +1,5 @@
 import { Expose, Type } from 'class-transformer';
+import { IsEnum } from 'class-validator';
 import {
   ArrayMaxSize,
   ArrayUnique,
@@ -7,19 +8,16 @@ import {
   IsString,
   IsUUID,
   Matches,
-  MaxLength,
-  MinLength,
   ValidateNested,
 } from 'class-validator';
 
+import { DeliveryMethodCode } from '../../../domain/delivery-method-code.enum';
 import { CommandDto } from './command.dto.ts';
 
 export class ShopMethodChangeDto {
   @Expose()
-  @IsString()
-  @MinLength(1)
-  @MaxLength(64)
-  methodCode: string;
+  @IsEnum(DeliveryMethodCode)
+  methodCode: DeliveryMethodCode;
 
   @Expose()
   @IsString()
@@ -49,7 +47,7 @@ export class ShopPointChangeDto {
 export class SaveShopSettingsDto extends CommandDto {
   @Expose()
   @IsArray()
-  @ArrayMaxSize(1000)
+  @ArrayMaxSize(2)
   @ArrayUnique((item: ShopMethodChangeDto | null) => item?.methodCode)
   @ValidateNested({ each: true })
   @Type(() => ShopMethodChangeDto)

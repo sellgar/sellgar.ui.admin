@@ -14,12 +14,11 @@ import {
 } from '@sellgar/kit/icons';
 
 import {
-  DeliveryMethodsRoute,
-  PickupPointsRoute,
   BrandsRoute,
-  CategoriesRoute,
   CartsRoute,
+  CategoriesRoute,
   OrdersRoute,
+  PickupPointsRoute,
   ProductsRoute,
   PropertiesRoute,
   ShopsRoute,
@@ -28,9 +27,8 @@ import {
   UnitsRoute,
 } from '@library/route-tokens';
 
-import { NavigationItem } from './navigation-item';
-
 import s from './default.module.css';
+import { NavigationItem } from './navigation-item';
 
 export const Navigation: React.FC = () => {
   return (
@@ -107,11 +105,6 @@ export const Navigation: React.FC = () => {
             navigation={(navigate) => navigate.to(PropertiesRoute)}
             icon={<EqualizerLineIcon />}
             caption={'Свойства'}
-          />
-          <NavigationItem
-            navigation={(navigate) => navigate.to(DeliveryMethodsRoute)}
-            icon={<ShoppingBag3LineIcon />}
-            caption={'Способы получения'}
           />
           <NavigationItem
             navigation={(navigate) => navigate.to(PickupPointsRoute)}

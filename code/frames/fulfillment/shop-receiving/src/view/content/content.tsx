@@ -1,17 +1,16 @@
+import { yupResolver } from '@hookform/resolvers/yup';
 import React from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+
 import { useBlocker, useLoaderData, useSubmit } from '@sellgar/app/react';
 
-import { ShopReceivingControllerInterface } from '../../classes/controller/shop-receiving/shop-receiving-controller.interface.ts';
 import type { ShopReceivingInput } from '../../classes/controller/shop-receiving/input/shop-receiving.input.ts';
-
-import { Methods } from './methods';
-import { Points } from './points';
+import { ShopReceivingControllerInterface } from '../../classes/controller/shop-receiving/shop-receiving-controller.interface.ts';
+import s from './default.module.css';
 import { ErrorMessage } from './error-message';
 import { schema } from './form.schema.ts';
-
-import s from './default.module.css';
+import { Methods } from './methods';
+import { Points } from './points';
 
 export const Content: React.FC = () => {
   const data = useLoaderData(ShopReceivingControllerInterface);
