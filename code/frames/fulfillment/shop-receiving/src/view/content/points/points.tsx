@@ -27,7 +27,7 @@ export const Points: React.FC = () => {
           options={data.pickupPoints}
           resolveKey={(item) => item.point.uuid}
           resolveValue={(item) => item.point.name}
-          resolveCaption={(item) => `${item.point.address}${item.point.enabled ? '' : ' · Отключён в справочнике'}`}
+          resolveCaption={(item) => item.point.address}
           value={field.value}
           onChange={field.onChange}
           onBlur={field.onBlur}

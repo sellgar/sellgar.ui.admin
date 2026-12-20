@@ -4,5 +4,4 @@ export interface CreatePickupPointInput extends CommandInput {
   name: string;
   address: string;
   instructions?: string | null;
-  enabled: boolean;
 }

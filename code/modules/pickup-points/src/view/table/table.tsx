@@ -1,13 +1,14 @@
 import React from 'react';
-import { useLoaderData, useNavigate, useController, useRevalidate } from '@sellgar/app/react';
-import { Badge, Typography } from '@sellgar/kit';
+
+import { useController, useLoaderData, useNavigate, useRevalidate } from '@sellgar/app/react';
+import { Typography } from '@sellgar/kit';
 import { Table as KitTable } from '@sellgar/kit/table';
+
 import { PickupPointModifyRoute } from '@library/route-tokens';
 
 import { PickupPointsControllerInterface } from '../../classes/controller/pickup-points/pickup-points-controller.interface.ts';
-import { LoadError } from './load-error';
-
 import s from './default.module.css';
+import { LoadError } from './load-error';
 
 export const Table: React.FC = () => {
   const data = useLoaderData(PickupPointsControllerInterface);
@@ -59,22 +60,6 @@ export const Table: React.FC = () => {
                           {row.name}
                         </span>
                       </Typography>
-                    )}
-                  />
-                </>
-              )}
-            </Column>
-            <Column width={'var(--numbers-160)'}>
-              {({ Head, Cell }) => (
-                <>
-                  <Head label={'Состояние'} />
-                  <Cell
-                    render={({ row }) => (
-                      <Badge
-                        label={row.enabled ? 'Включён' : 'Отключён'}
-                        color={row.enabled ? 'green' : 'gray'}
-                        size={'sm'}
-                      />
                     )}
                   />
                 </>

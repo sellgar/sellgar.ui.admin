@@ -14,7 +14,7 @@ const shopUuid = 'a7bded5f-24ee-4d2a-b13f-2436f4f5337f';
 const commandId = 'fb5713a5-6ff2-45b8-95be-41e6645fb58d';
 const version = '9007199254740993';
 const dates = { createdAt: '2026-12-19T12:00:00.000Z', updatedAt: '2026-12-19T12:00:00.000Z' };
-const point = { uuid, name: 'Общий ПВЗ', address: 'Адрес ПВЗ', instructions: null, enabled: false, version, ...dates };
+const point = { uuid, name: 'Общий ПВЗ', address: 'Адрес ПВЗ', instructions: null, version, ...dates };
 const method = { code: 'pickup', name: 'Самовывоз' };
 
 describe('Fulfillment frontend domain through HTTP transport', () => {
@@ -51,14 +51,14 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
     vi.restoreAllMocks();
   });
 
-  it('loads cursor pages with disabled records and exact versions', async () => {
+  it('loads cursor pages with exact versions and no global availability', async () => {
     response = { items: [{ ...point, privateField: true }], meta: { limit: 5, nextToken: 'next' } };
     const result = await service.pickupPoints({ limit: 5, nextToken: 'previous' });
 
     expect(requests[0].url).toBe('http://localhost:4020/v1/fulfillment/pickup-points');
     expect(requests[0].params).toEqual({ limit: 5, nextToken: 'previous' });
     expect(result.items[0].version).toBe(version);
-    expect(result.items[0].enabled).toBe(false);
+    expect(result.items[0]).not.toHaveProperty('enabled');
     expect(result.items[0]).not.toHaveProperty('privateField');
   });
 
@@ -67,7 +67,6 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
       commandId,
       name: ' ПВЗ ',
       address: ' Адрес ',
-      enabled: false,
       shopUuid,
       carrierUuid: uuid,
       addressUuid: uuid,
@@ -77,7 +76,6 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
       commandId,
       name: 'ПВЗ',
       address: 'Адрес',
-      enabled: false,
       instructions: null,
     });
     expect(requests[0].withCredentials).toBe(true);
@@ -90,7 +88,6 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
       expectedVersion: version,
       name: point.name,
       address: point.address,
-      enabled: true,
     });
     expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/pickup-points/${uuid}`);
     expect(JSON.parse(requests[0].data)).toMatchObject({ commandId, expectedVersion: version });
@@ -141,9 +138,7 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
   });
 
   it('rejects an invalid outgoing command before HTTP', async () => {
-    await expect(
-      service.createPickupPoint({ commandId, name: 'ПВЗ', address: ' ', enabled: true }),
-    ).rejects.toBeDefined();
+    await expect(service.createPickupPoint({ commandId, name: 'ПВЗ', address: ' ' })).rejects.toBeDefined();
     expect(requests).toHaveLength(0);
   });
 });

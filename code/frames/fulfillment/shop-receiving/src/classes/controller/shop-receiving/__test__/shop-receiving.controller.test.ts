@@ -12,7 +12,7 @@ const setup = () => {
     { method: { code: 'courier', name: 'Курьерская доставка' }, setting: null },
   ];
   const points = Array.from({ length: 50 }, (_, index) => ({
-    point: { uuid: `point-${index}`, name: `ПВЗ ${index}`, address: 'Адрес', enabled: true },
+    point: { uuid: `point-${index}`, name: `ПВЗ ${index}`, address: 'Адрес' },
     setting: null,
   }));
   const readMethods = vi.fn().mockResolvedValue({ items: methods, meta: { nextToken: null } });

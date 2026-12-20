@@ -1,11 +1,9 @@
 import React from 'react';
 
-import { NameField } from './name-field';
 import { AddressField } from './address-field';
-import { InstructionsField } from './instructions-field';
-import { EnabledField } from './enabled-field';
-
 import s from './default.module.css';
+import { InstructionsField } from './instructions-field';
+import { NameField } from './name-field';
 
 export const Fields: React.FC = () => {
   return (
@@ -13,7 +11,6 @@ export const Fields: React.FC = () => {
       <NameField />
       <AddressField />
       <InstructionsField />
-      <EnabledField />
     </div>
   );
 };
