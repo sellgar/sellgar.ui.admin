@@ -23,17 +23,14 @@ export class DeliveryMethodModifyController implements DeliveryMethodModifyContr
   ) {}
 
   async loader(args: Parameters<DeliveryMethodModifyControllerInterface['loader']>[0]) {
-    const methods = await this.fulfillment.methods();
-    const method = methods.find((item) => item.code === args.params.code);
-    if (!method) throw new Error('Способ получения не найден');
-    this.data = method;
-    return method;
+    this.data = args.params.code ? await this.fulfillment.method(args.params.code) : undefined;
+    return this.data;
   }
 
   async action(args: Parameters<DeliveryMethodModifyControllerInterface['action']>[0]): Promise<void> {
-    if (!this.data || this.data.code !== args.params.code) throw new Error('Откройте способ получения заново');
+    if (this.data?.code !== args.params.code) throw new Error('Откройте способ получения заново');
     const input = { name: args.payload.name.trim(), enabled: args.payload.enabled };
-    const intent = JSON.stringify({ code: this.data.code, version: this.data.version, input });
+    const intent = JSON.stringify({ code: this.data?.code, version: this.data?.version, input });
 
     if (this.pending && this.pending.intent !== intent) {
       throw new Error(
@@ -45,7 +42,15 @@ export class DeliveryMethodModifyController implements DeliveryMethodModifyContr
     this.pending = { intent, commandId };
 
     try {
-      await this.fulfillment.updateMethod(this.data.code, { ...input, commandId, expectedVersion: this.data.version });
+      if (this.data) {
+        await this.fulfillment.updateMethod(this.data.code, {
+          ...input,
+          commandId,
+          expectedVersion: this.data.version,
+        });
+      } else {
+        await this.fulfillment.createMethod({ ...input, commandId });
+      }
     } catch (error) {
       if (isHttpException(error) && error.status >= 400 && error.status < 500) this.pending = undefined;
       throw error;

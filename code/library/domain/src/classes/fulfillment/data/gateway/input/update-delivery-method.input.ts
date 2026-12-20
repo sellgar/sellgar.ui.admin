@@ -1,7 +1,5 @@
-import type { CommandInput } from './command.input.ts';
+import type { CreateDeliveryMethodInput } from './create-delivery-method.input.ts';
 
-export interface UpdateDeliveryMethodInput extends CommandInput {
+export interface UpdateDeliveryMethodInput extends CreateDeliveryMethodInput {
   expectedVersion: string;
-  name: string;
-  enabled: boolean;
 }

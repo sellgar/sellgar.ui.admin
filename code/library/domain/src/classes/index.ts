@@ -109,31 +109,25 @@ export {
 export type { OrderQueryInput, ManageOrderInput } from './order';
 
 export {
-  PickupPointPageEntity,
-  CarrierPickupPointEntity,
-  ShopCarrierEntity,
-  CarrierEntity,
-  CarrierPickupPointPageEntity,
-  ShopPickupAddressEntity,
-  PickupPointEntity,
-  CarrierPageEntity,
   DeliveryMethodEntity,
+  DeliveryMethodPageEntity,
+  PickupPointEntity,
+  PickupPointPageEntity,
   ShopDeliveryOptionEntity,
-  ShopPickupAddressPageEntity,
-  ShopCarrierPageEntity,
+  ShopMethodSettingEntity,
+  ShopMethodSettingPageEntity,
+  ShopPickupPointEntity,
+  ShopPickupPointSettingEntity,
+  ShopPickupPointSettingPageEntity,
   FulfillmentServiceInterface,
 } from './fulfillment';
 export type {
-  CreateCarrierInput,
-  UpdateCarrierInput,
+  CreateDeliveryMethodInput,
   UpdateDeliveryMethodInput,
-  CreateCarrierPickupPointInput,
-  UpdateCarrierPickupPointInput,
   CreatePickupPointInput,
   UpdatePickupPointInput,
-  SetShopCarrierInput,
   SetShopDeliveryOptionInput,
+  SetShopPickupPointInput,
   FulfillmentQueryInput,
 } from './fulfillment';
-
-export { ShopCarrierSettingEntity, ShopCarrierSettingPageEntity, PickupPointDetailsEntity } from './fulfillment';
+export { ShopReceivingSummaryEntity } from './fulfillment';

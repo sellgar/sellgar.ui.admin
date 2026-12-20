@@ -6,13 +6,13 @@ import { DeliveryMethodModifyController } from '../delivery-method-modify.contro
 
 const setup = () => {
   const record = { code: 'pickup', name: 'Pickup', enabled: false, version: '9007199254740993' };
-  const read = vi.fn().mockResolvedValue([record]);
+  const read = vi.fn().mockResolvedValue(record);
   const update = vi.fn().mockResolvedValue(record);
   const create = vi.fn().mockResolvedValue(record);
   const to = vi.fn().mockResolvedValue(undefined);
   const allow = vi.fn((action: () => Promise<void>) => action());
   const controller = new DeliveryMethodModifyController(
-    { methods: read, updateMethod: update } as unknown as FulfillmentServiceInterface,
+    { method: read, updateMethod: update, createMethod: create } as unknown as FulfillmentServiceInterface,
     { to } as unknown as NavigateServiceInterface,
     { allow } as unknown as NavigationBlockerServiceInterface,
   );

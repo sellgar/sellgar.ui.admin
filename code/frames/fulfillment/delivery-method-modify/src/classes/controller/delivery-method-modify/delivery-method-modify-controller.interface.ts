@@ -4,10 +4,10 @@ import type { ControllerArgs, RouteParams, WithParams, WithPayload } from '@sell
 
 import type { DeliveryMethodModifyInput } from './input/delivery-method-modify.input.ts';
 
-type Params = RouteParams<typeof DeliveryMethodModifyRoute>;
+type Params = Partial<RouteParams<typeof DeliveryMethodModifyRoute>>;
 
 export abstract class DeliveryMethodModifyControllerInterface {
-  abstract loader(args: ControllerArgs<WithParams<Params>>): Promise<DeliveryMethodEntity>;
+  abstract loader(args: ControllerArgs<WithParams<Params>>): Promise<DeliveryMethodEntity | undefined>;
   abstract action(args: ControllerArgs<WithPayload<DeliveryMethodModifyInput, WithParams<Params>>>): Promise<void>;
   abstract close(): Promise<void>;
 }

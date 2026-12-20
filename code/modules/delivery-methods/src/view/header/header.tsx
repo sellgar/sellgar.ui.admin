@@ -1,11 +1,19 @@
 import React from 'react';
-import { PageTitle } from '@library/design';
-import { ShoppingBag3LineIcon } from '@sellgar/kit/icons';
+
+import { Title } from './title';
+import { Actions } from './actions';
+
+import s from './default.module.css';
 
 export const Header: React.FC = () => {
   return (
-    <PageTitle icon={<ShoppingBag3LineIcon />}>
-      <h2>Способы получения</h2>
-    </PageTitle>
+    <div className={s.wrapper}>
+      <div className={s.title}>
+        <Title />
+      </div>
+      <div className={s.actions}>
+        <Actions />
+      </div>
+    </div>
   );
 };

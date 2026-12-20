@@ -3,9 +3,7 @@ import { IsBoolean, IsString, Matches, MaxLength, MinLength } from 'class-valida
 
 import { CommandDto } from './command.dto.ts';
 
-import type { UpdateDeliveryMethodInput } from '../input/update-delivery-method.input.ts';
-
-export class UpdateDeliveryMethodDto extends CommandDto implements UpdateDeliveryMethodInput {
+export class UpdateDeliveryMethodDto extends CommandDto {
   @Expose()
   @IsString()
   @Matches(/^[1-9]\d*$/)

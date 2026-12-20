@@ -14,7 +14,8 @@ const shopUuid = 'a7bded5f-24ee-4d2a-b13f-2436f4f5337f';
 const commandId = 'fb5713a5-6ff2-45b8-95be-41e6645fb58d';
 const version = '9007199254740993';
 const dates = { createdAt: '2026-12-19T12:00:00.000Z', updatedAt: '2026-12-19T12:00:00.000Z' };
-const carrier = { uuid, code: 'post', name: 'Почта', enabled: false, version, ...dates };
+const point = { uuid, name: 'Общий ПВЗ', address: 'Адрес ПВЗ', instructions: null, enabled: false, version, ...dates };
+const method = { code: uuid, name: 'Получение у стойки', enabled: true, version, ...dates };
 
 describe('Fulfillment frontend domain through HTTP transport', () => {
   const previousAdapter = axios.defaults.adapter;
@@ -24,7 +25,7 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
 
   beforeEach(() => {
     requests = [];
-    response = carrier;
+    response = point;
     axios.defaults.adapter = (async (config) => {
       requests.push(config);
       return { config, data: response, headers: {}, status: 200, statusText: 'OK' };
@@ -48,175 +49,83 @@ describe('Fulfillment frontend domain through HTTP transport', () => {
     vi.restoreAllMocks();
   });
 
-  it('loads cursor pages with disabled records and exact string versions', async () => {
-    response = {
-      items: [{ ...carrier, privateField: 'hidden' }],
-      meta: { limit: 5, nextToken: 'next' },
-      totalRows: 100,
-    };
-    const result = await service.carriers({ limit: 5, nextToken: 'previous' });
-    expect(requests[0].url).toBe('http://localhost:4020/v1/fulfillment/carriers');
+  it('loads cursor pages with disabled records and exact versions', async () => {
+    response = { items: [{ ...point, privateField: true }], meta: { limit: 5, nextToken: 'next' } };
+    const result = await service.pickupPoints({ limit: 5, nextToken: 'previous' });
+    expect(requests[0].url).toBe('http://localhost:4020/v1/fulfillment/pickup-points');
     expect(requests[0].params).toEqual({ limit: 5, nextToken: 'previous' });
     expect(result.items[0].version).toBe(version);
     expect(result.items[0].enabled).toBe(false);
     expect(result.items[0]).not.toHaveProperty('privateField');
-    expect(result).not.toHaveProperty('totalRows');
-    expect(result.meta).toEqual({ limit: 5, nextToken: 'next' });
   });
 
-  it('sends the stable command and version, stripping fields outside the published body', async () => {
-    await service.updateCarrier(uuid, {
+  it('creates a standalone point, stripping shop/carrier/address references', async () => {
+    await service.createPickupPoint({
       commandId,
-      expectedVersion: version,
-      name: ' Почта ',
+      name: ' ПВЗ ',
+      address: ' Адрес ',
       enabled: false,
-      actorUuid: shopUuid,
-    } as Parameters<typeof service.updateCarrier>[1]);
-    expect(requests[0].method).toBe('patch');
-    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/carriers/${uuid}`);
+      shopUuid,
+      carrierUuid: uuid,
+      addressUuid: uuid,
+    } as Parameters<typeof service.createPickupPoint>[0]);
+    expect(requests[0].url).toBe('http://localhost:4020/v1/fulfillment/pickup-points');
     expect(JSON.parse(requests[0].data)).toEqual({
       commandId,
-      expectedVersion: version,
-      name: 'Почта',
+      name: 'ПВЗ',
+      address: 'Адрес',
       enabled: false,
+      instructions: null,
     });
-    expect(requests[0].headers.get('X-Device-Id')).toBe('fulfillment-test-device');
     expect(requests[0].withCredentials).toBe(true);
+    expect(requests[0].headers.get('X-Device-Id')).toBe('fulfillment-test-device');
   });
 
-  it('preserves pickup-address identity and scopes updates to the shop and point', async () => {
-    response = {
-      uuid,
-      shopUuid,
-      addressUuid: commandId,
-      name: 'Пункт',
-      instructions: null,
-      enabled: true,
-      version,
-      ...dates,
-    };
-    await service.updatePickupPoint(shopUuid, uuid, {
+  it('preserves command and version on a standalone point update', async () => {
+    await service.updatePickupPoint(uuid, {
       commandId,
       expectedVersion: version,
-      addressUuid: commandId,
-      name: 'Пункт',
+      name: point.name,
+      address: point.address,
       enabled: true,
     });
-    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/pickup-points/${uuid}`);
-    expect(JSON.parse(requests[0].data)).toMatchObject({ commandId, expectedVersion: version, addressUuid: commandId });
-    expect(JSON.parse(requests[0].data)).not.toHaveProperty('shopUuid');
+    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/pickup-points/${uuid}`);
+    expect(JSON.parse(requests[0].data)).toMatchObject({ commandId, expectedVersion: version });
   });
 
-  it('supports first per-shop configuration with version zero', async () => {
-    response = {
-      uuid,
-      shopUuid,
-      methodCode: 'pickup',
-      name: 'Самовывоз',
-      enabled: true,
-      sortOrder: 0,
-      version: '1',
-      ...dates,
-    };
-    const result = await service.setShopOption(shopUuid, 'pickup', {
+  it('supports arbitrary method identities and method creation', async () => {
+    response = method;
+    await service.createMethod({ commandId, name: method.name, enabled: true });
+    expect(JSON.parse(requests[0].data)).toEqual({ commandId, name: method.name, enabled: true });
+    await service.method(method.code);
+    expect(requests[1].url).toBe(`http://localhost:4020/v1/fulfillment/methods/${method.code}`);
+  });
+
+  it('keeps shop assignments separate from catalog fields', async () => {
+    response = { uuid, shopUuid, pickupPointUuid: uuid, enabled: true, version, ...dates };
+    await service.setShopPickupPoint(shopUuid, uuid, {
       commandId,
       expectedVersion: '0',
-      name: 'Самовывоз',
       enabled: true,
-      sortOrder: 0,
-    });
-    expect(requests[0].method).toBe('put');
-    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/options/pickup`);
-    expect(result.version).toBe('1');
+      address: 'Must not leak',
+    } as Parameters<typeof service.setShopPickupPoint>[2]);
+    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/pickup-points/${uuid}`);
+    expect(JSON.parse(requests[0].data)).toEqual({ commandId, expectedVersion: '0', enabled: true });
   });
 
-  it('validates nested page entities before returning them', async () => {
-    response = { items: [{ ...carrier, version: 1 }], meta: { limit: 5, nextToken: null } };
-    await expect(service.carriers()).rejects.toBeDefined();
+  it('retains absent assignments and rejects malformed nested catalog responses', async () => {
+    response = { items: [{ point, setting: null }], meta: { limit: 5, nextToken: null } };
+    expect((await service.shopPickupPointSettings(shopUuid)).items[0].setting).toBeNull();
+    response = { point, setting: undefined };
+    await expect(service.shopPickupPointSetting(shopUuid, uuid)).rejects.toBeDefined();
+    response = { method, setting: null };
+    expect((await service.shopMethodSetting(shopUuid, method.code)).method.name).toBe(method.name);
   });
 
-  it('validates finite method arrays and does not accept arbitrary new algorithms', async () => {
-    const method = { code: 'pickup', name: 'Самовывоз', enabled: true, version, ...dates };
-    response = [method];
-    expect(await service.methods()).toEqual([method]);
-    response = [{ ...method, code: 'teleport' }];
-    await expect(service.methods()).rejects.toBeDefined();
-    response = { items: [method] };
-    await expect(service.methods()).rejects.toThrow('Некорректный ответ');
-  });
-
-  it.each(['', 'invalid', '../carriers'])('rejects invalid route identifier %s without transport', async (value) => {
-    await expect(service.carrier(value)).rejects.toThrow('Некорректный идентификатор');
-    expect(requests).toHaveLength(0);
-  });
-
-  it('rejects a non-string expected version before transport', async () => {
+  it('rejects an invalid outgoing command before HTTP', async () => {
     await expect(
-      service.updateCarrier(uuid, {
-        commandId,
-        expectedVersion: 1,
-        name: 'Почта',
-        enabled: false,
-      } as unknown as Parameters<typeof service.updateCarrier>[1]),
+      service.createPickupPoint({ commandId, name: 'ПВЗ', address: ' ', enabled: true }),
     ).rejects.toBeDefined();
     expect(requests).toHaveLength(0);
-  });
-
-  it('keeps retired source addresses available to the administrative form without inventing new ones', async () => {
-    const address = {
-      uuid,
-      shopUuid,
-      type: 'pickup',
-      address: 'Прежний адрес',
-      comment: null,
-      present: false,
-      sourceVersion: version,
-    };
-    response = { items: [address], meta: { limit: 50, nextToken: null } };
-    const result = await service.shopAddresses(shopUuid);
-    expect(result.items).toEqual([address]);
-    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/addresses`);
-  });
-  it('keeps a nullable shop carrier setting and validates scoped list/detail responses', async () => {
-    response = { items: [{ carrier, setting: null }], meta: { limit: 2, nextToken: 'next' } };
-    const page = await service.shopCarrierSettings(shopUuid, { limit: 2, nextToken: 'previous' });
-    expect(page.items[0].setting).toBeNull();
-    expect(requests[0].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/carrier-settings`);
-    expect(requests[0].params).toEqual({ limit: 2, nextToken: 'previous' });
-    response = { carrier, setting: null };
-    expect((await service.shopCarrierSetting(shopUuid, uuid)).carrier.version).toBe(version);
-    expect(requests[1].url).toBe(`http://localhost:4020/v1/fulfillment/shops/${shopUuid}/carrier-settings/${uuid}`);
-    response = { carrier };
-    await expect(service.shopCarrierSetting(shopUuid, uuid)).rejects.toBeDefined();
-  });
-
-  it('retains the address projection for point detail and paginated list reads', async () => {
-    const address = {
-      uuid: commandId,
-      shopUuid,
-      type: 'pickup',
-      address: 'Address',
-      comment: null,
-      present: false,
-      sourceVersion: version,
-    };
-    const point = {
-      uuid,
-      shopUuid,
-      addressUuid: commandId,
-      name: 'Point',
-      instructions: null,
-      enabled: false,
-      version,
-      ...dates,
-    };
-    response = { ...point, address: { ...address, privateField: 'hidden' } };
-    const detail = await service.pickupPoint(shopUuid, uuid);
-    expect(detail.address).toMatchObject(address);
-    expect(detail.address).not.toHaveProperty('privateField');
-    response = { items: [{ ...point, address }], meta: { limit: 50, nextToken: null } };
-    expect((await service.pickupPoints(shopUuid)).items[0].address.present).toBe(false);
-    response = point;
-    await expect(service.pickupPoint(shopUuid, uuid)).rejects.toBeDefined();
   });
 });

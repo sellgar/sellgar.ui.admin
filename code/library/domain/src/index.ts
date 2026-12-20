@@ -140,22 +140,25 @@ export {
 export type { OrderQueryInput, ManageOrderInput } from './classes';
 
 export {
-  FulfillmentServiceInterface,
   DeliveryMethodEntity,
-  CarrierEntity,
-  CarrierPageEntity,
-  CarrierPickupPointEntity,
-  CarrierPickupPointPageEntity,
-} from './classes';
-
-export { ShopDeliveryOptionEntity } from './classes';
-
-export {
-  ShopCarrierSettingEntity,
-  ShopCarrierSettingPageEntity,
-  PickupPointDetailsEntity,
-  ShopPickupAddressEntity,
-  ShopPickupAddressPageEntity,
+  DeliveryMethodPageEntity,
   PickupPointEntity,
   PickupPointPageEntity,
+  ShopDeliveryOptionEntity,
+  ShopMethodSettingEntity,
+  ShopMethodSettingPageEntity,
+  ShopPickupPointEntity,
+  ShopPickupPointSettingEntity,
+  ShopPickupPointSettingPageEntity,
+  FulfillmentServiceInterface,
 } from './classes';
+export type {
+  CreateDeliveryMethodInput,
+  UpdateDeliveryMethodInput,
+  CreatePickupPointInput,
+  UpdatePickupPointInput,
+  SetShopDeliveryOptionInput,
+  SetShopPickupPointInput,
+  FulfillmentQueryInput,
+} from './classes';
+export { ShopReceivingSummaryEntity } from './classes';

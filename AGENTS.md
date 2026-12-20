@@ -44,8 +44,10 @@
 
 - Route graph создаётся в `code/clients/admin/src/application/routes` и подключается в `AdminApplication`.
 - Публичный route: `/sign-in`.
-- Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/orders`, `/brands`, `/categories`, `/units`, `/properties`, `/delivery-methods`, `/carriers`, `/carriers/:carrierUuid/pickup-points`.
-- Получение магазина: `/shops/:shopUuid/receiving`, `/shops/:shopUuid/receiving/carriers`, `/shops/:shopUuid/receiving/pickup-points`; вход из ShopReviewRoute. Настройки принадлежат Fulfillment, адреса редактируются только в Shop.
+- Приватные routes под `NavigateLayout`: `/`, `/shops`, `/products`, `/store`, `/carts`, `/orders`, `/brands`, `/categories`, `/units`, `/properties`, `/delivery-methods`, `/pickup-points`.
+- Получение магазина — один frame `/shops#shop/:shopUuid/receiving`, вход из таблицы магазинов и карточки Shop. Два независимых списка с kit Checkbox: способы и ПВЗ. ПВЗ имеет собственный адрес в Fulfillment; зависимости от Shop addresses или перевозчика нет.
+- В таблице магазинов показываются подключённые способы/ПВЗ из пакетного summary Fulfillment. Недоступность summary не скрывает магазины и явно отображается.
+- Не добавлять shared FrameHeading/NavigationList: использовать штатные элементы кита и существующие wrappers.
 - Drawer workflows подключаются как nested `Router` через `Route.routing` и открываются только по route tokens.
 - Для feature frames используется единый application-level `Drawer` shell. Отдельный Modal shell не создавать.
 

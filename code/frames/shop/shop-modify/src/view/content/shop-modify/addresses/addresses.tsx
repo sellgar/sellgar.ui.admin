@@ -16,7 +16,7 @@ export const Addresses: React.FC = () => {
 
   return (
     <div className={s.wrapper}>
-      <Divider type={'label-center'} label={'Юридические сведения'} />
+      <Divider type={'label-center'} label={'Адреса магазина'} />
       <div className={s.content}>
         {addresses.fields.map((field, index) => (
           <Address key={field.id} index={index} onRemove={() => addresses.remove(index)} />

@@ -18,8 +18,8 @@ export const EnabledField: React.FC = () => {
       onChange={field.onChange}
       onBlur={field.onBlur}
       disabled={submit.inProcess}
-      label={'Включён'}
-      caption={'Настройки конкретного магазина задаются отдельно.'}
+      label={'Доступен покупателям'}
+      caption={'После подключения к магазину этот способ можно будет выбрать при оформлении заказа.'}
     />
   );
 };

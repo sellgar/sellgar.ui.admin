@@ -7,6 +7,7 @@ import React from 'react';
 import { ShopControllerInterface } from '../../../classes/controller/shop/shop-controller.interface.ts';
 
 import { Name } from './name';
+import { Receiving } from './receiving';
 import { Inn } from './inn';
 
 import s from './default.module.css';
@@ -44,11 +45,19 @@ export const Table: React.FC = () => {
                 </>
               )}
             </Column>
-            <Column width={144}>
+            <Column width={'var(--numbers-144)'}>
               {({ Head, Cell }) => (
                 <>
                   <Head label={'ИНН'} />
                   <Cell render={({ row }) => <Inn shop={row} />} />
+                </>
+              )}
+            </Column>
+            <Column>
+              {({ Head, Cell }) => (
+                <>
+                  <Head label={'Получение заказов'} />
+                  <Cell render={({ row }) => <Receiving shop={row} />} />
                 </>
               )}
             </Column>

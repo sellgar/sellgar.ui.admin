@@ -15,7 +15,7 @@ import {
 
 import {
   DeliveryMethodsRoute,
-  CarriersRoute,
+  PickupPointsRoute,
   BrandsRoute,
   CategoriesRoute,
   CartsRoute,
@@ -114,9 +114,9 @@ export const Navigation: React.FC = () => {
             caption={'Способы получения'}
           />
           <NavigationItem
-            navigation={(navigate) => navigate.to(CarriersRoute)}
+            navigation={(navigate) => navigate.to(PickupPointsRoute)}
             icon={<StoreLineIcon />}
-            caption={'Перевозчики'}
+            caption={'Пункты выдачи'}
           />
         </Sidebar.Block>
       </nav>

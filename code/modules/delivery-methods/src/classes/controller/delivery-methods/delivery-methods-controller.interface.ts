@@ -1,5 +1,6 @@
-import type { DeliveryMethodEntity } from '@library/domain';
+import type { DeliveryMethodPageEntity } from '@library/domain';
 
 export abstract class DeliveryMethodsControllerInterface {
-  abstract loader(): Promise<DeliveryMethodEntity[]>;
+  abstract readonly hasMore: boolean;
+  abstract loader(): Promise<DeliveryMethodPageEntity>;
 }

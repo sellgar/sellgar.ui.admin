@@ -1,7 +1,8 @@
-import { ShopResultEntity, type ShopServiceInterface } from '@library/domain';
+import { ShopResultEntity, type FulfillmentServiceInterface, type ShopServiceInterface } from '@library/domain';
 import { Collector, type RouteQueryServiceInterface } from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { ShopListData } from '../data/shop-list.data.ts';
 import { ShopController } from '../shop.controller.ts';
 
 type Item = ShopResultEntity['items'][number];
@@ -11,17 +12,24 @@ const page = (keys: string[], nextToken: string | null) =>
     items: keys.map((key) => ({ uuid: key }) as Item),
     meta: { limit: 50, nextToken },
   });
-const ids = (result: ShopResultEntity) => result.items.map((item) => item.uuid);
+const ids = (result: ShopListData) => result.items.map((item) => item.uuid);
 
 const setup = () => {
   const read = vi.fn();
+  const summaries = vi.fn().mockResolvedValue([]);
   const service = { findAll: read } as unknown as ShopServiceInterface;
-  const collector = new Collector<ShopResultEntity, { nextToken: string | null; queryKey: string }>();
+  const collector = new Collector<ShopListData, { nextToken: string | null; queryKey: string }>();
   const get = vi.fn(() => ({}));
   const query = { get } as unknown as RouteQueryServiceInterface;
   return {
-    controller: new ShopController(service, query, collector),
+    controller: new ShopController(
+      { shopSummaries: summaries } as unknown as FulfillmentServiceInterface,
+      service,
+      query,
+      collector,
+    ),
     read,
+    summaries,
     collector,
     get,
   };
@@ -36,7 +44,6 @@ describe('ShopController cursor collection', () => {
     expect(f.read).toHaveBeenNthCalledWith(1, { limit: 50, nextToken: undefined });
     const result = await f.controller.loader();
     expect(ids(result)).toEqual(['first', 'second']);
-    expect(result).toBeInstanceOf(ShopResultEntity);
     expect(result.meta).toEqual({ limit: 50, nextToken: null });
     expect(f.read).toHaveBeenLastCalledWith({ limit: 50, nextToken: 'next' });
     expect(f.controller.hasMore).toBe(false);
@@ -110,5 +117,25 @@ describe('ShopController cursor collection', () => {
     f.get.mockReturnValue({ term: 'old' });
     expect(ids(await f.controller.loader())).toEqual(['restored']);
     expect(f.read.mock.calls.map((args) => args[0].nextToken)).toEqual([undefined, undefined, undefined]);
+  });
+  it('loads receiving names once per page and keeps shops visible if Fulfillment is unavailable', async () => {
+    const f = setup();
+    f.read.mockResolvedValueOnce(page(['first', 'second'], 'next')).mockResolvedValueOnce(page(['third'], null));
+    const summary = {
+      shopUuid: 'first',
+      ready: true,
+      methodCount: 1,
+      methodNames: ['Способ'],
+      pointCount: 0,
+      pointNames: [],
+    };
+    f.summaries.mockResolvedValueOnce([summary]).mockRejectedValueOnce(new Error('Fulfillment unavailable'));
+    const first = await f.controller.loader();
+    expect(f.summaries).toHaveBeenCalledWith(['first', 'second']);
+    expect(first.items[0].receiving).toEqual(summary);
+    const second = await f.controller.loader();
+    expect(second.items.map((item) => item.uuid)).toEqual(['first', 'second', 'third']);
+    expect(second.items[2].receiving).toBeUndefined();
+    expect(f.summaries).toHaveBeenCalledTimes(2);
   });
 });

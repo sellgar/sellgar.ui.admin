@@ -1,9 +1,0 @@
-.wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: var(--numbers-8);
-}
-.choices {
-  height: var(--numbers-192);
-  min-width: 0;
-}

@@ -1,7 +1,0 @@
-.wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--numbers-16);
-  flex-wrap: wrap;
-}
