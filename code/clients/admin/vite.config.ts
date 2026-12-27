@@ -48,7 +48,7 @@ function developmentRuntimeEnvironment(): Plugin {
 }
 
 export default defineConfig({
-  cacheDir: process.env.ADMIN_VITE_CACHE_DIR || '/tmp/.vite',
+  cacheDir: process.env.ADMIN_VITE_CACHE_DIR,
   server: {
     proxy: {
       ...(process.env.ADMIN_SOCKET_GATEWAY_TARGET

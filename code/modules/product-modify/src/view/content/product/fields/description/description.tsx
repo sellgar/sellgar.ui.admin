@@ -1,12 +1,17 @@
-import { Caption, Field, Label, Textarea } from '@sellgar/kit';
-
 import React from 'react';
 import * as RHF from 'react-hook-form';
+import { Caption, Field, Label } from '@sellgar/kit';
+import { MarkdownEditor } from '@sellgar/kit/md';
 
 import type { IFormData } from '../../../../schema.ts';
 
 export const Description: React.FC = () => {
-  const { control } = RHF.useFormContext<IFormData>();
+  const {
+    control,
+    formState: { isSubmitting },
+  } = RHF.useFormContext<IFormData>();
+  const labelId = React.useId();
+  const errorId = React.useId();
 
   return (
     <RHF.Controller
@@ -15,21 +20,29 @@ export const Description: React.FC = () => {
       render={({ field, fieldState: { error } }) => (
         <Field>
           <Field.Label>
-            <Label label={'Основное описание'} />
+            <div id={labelId}>
+              <Label label={'Основное описание'} />
+            </div>
           </Field.Label>
           <Field.Content>
-            <Textarea
-              {...field}
-              value={field.value ?? ''}
-              target={error?.message ? 'destructive' : undefined}
-              onInput={(event: React.FormEvent<HTMLTextAreaElement>) => field.onChange(event.currentTarget.value)}
+            <MarkdownEditor
+              ref={field.ref}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              disabled={field.disabled || isSubmitting}
+              aria-labelledby={labelId}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? errorId : void 0}
             />
           </Field.Content>
-          {error?.message ? (
+          {error && (
             <Field.Caption>
-              <Caption state={'destructive'} caption={error.message} />
+              <div id={errorId} role={'alert'}>
+                <Caption state={'destructive'} caption={error.message} />
+              </div>
             </Field.Caption>
-          ) : null}
+          )}
         </Field>
       )}
     />

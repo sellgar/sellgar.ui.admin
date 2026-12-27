@@ -1,4 +1,5 @@
 import React from 'react';
+import { MarkdownRenderer } from '@sellgar/kit/md';
 import * as App from '@sellgar/app/react';
 import { Page } from '@library/design';
 import { Button, Typography } from '@sellgar/kit';
@@ -38,11 +39,7 @@ const ModuleViewComponent: React.FC = () => {
             <Typography size={'body-s'}>
               <p>Бренд: {product.brand.name}</p>
             </Typography>
-            {product.description && (
-              <Typography size={'body-s'}>
-                <p>{product.description}</p>
-              </Typography>
-            )}
+            {product.description && <MarkdownRenderer value={product.description} />}
           </div>
           <div className={s.header}>
             <Typography size={'body-m'} weight={'medium'}>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MarkdownRenderer } from '@sellgar/kit/md';
 import * as App from '@sellgar/app/react';
 import { ProductFields } from '@library/product-form';
 import { Typography } from '@sellgar/kit';
@@ -16,11 +17,7 @@ const FrameViewComponent: React.FC = () => {
       <Typography size={'caption-m'}>{data.status === 'archived' ? 'В архиве' : 'Активен'}</Typography>
       <Gallery />
       <ProductFields fields={data.properties} />
-      {data.description && (
-        <Typography size={'body-s'}>
-          <p>{data.description}</p>
-        </Typography>
-      )}
+      {data.description && <MarkdownRenderer value={data.description} />}
     </div>
   );
 };
