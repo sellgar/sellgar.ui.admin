@@ -1,3 +1,4 @@
+import type { CategoryImageInput } from '@library/domain';
 import type { ControllerArgs, WithParams, WithPayload } from '@sellgar/app';
 
 import type { CategoryModifyFrameParams } from '../../params/frame.params.ts';
@@ -5,6 +6,8 @@ import type { CategoryModifyResultEntity } from './domain/category-modify-result
 
 export interface CategoryModifyActionPayload {
   name: string;
+  code?: string;
+  images?: CategoryImageInput[];
   description: string | null;
   parentUuid: string | null;
   expectedVersion?: number;

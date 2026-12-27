@@ -17,16 +17,24 @@ export const CategoryModify: React.FC = () => {
   const submit = useSubmit(CategoryModifyControllerInterface);
   const methods = ReactHookForm.useForm<IFormData>({
     mode: 'onChange',
+    context: { editing: category !== null },
     disabled: submit.inProcess,
     defaultValues: {
       parentUuid: category?.parentUuid ?? null,
       name: category?.name ?? '',
+      code: category?.code ?? '',
+      images: category?.images ?? [],
       description: category?.description ?? '',
     },
     resolver: yupResolver(schema),
   });
   const handleSubmit = methods.handleSubmit(async (values) => {
-    await submit({ ...values, description: values.description.trim() || null, expectedVersion: category?.version });
+    await submit({
+      ...values,
+      code: values.code.trim() || undefined,
+      description: values.description.trim() || null,
+      expectedVersion: category?.version,
+    });
   });
 
   return (

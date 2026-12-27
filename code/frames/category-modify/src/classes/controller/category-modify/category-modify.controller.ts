@@ -22,6 +22,8 @@ export class CategoryModifyController implements CategoryModifyControllerInterfa
   async action({ params, payload }: Parameters<CategoryModifyControllerInterface['action']>[0]) {
     const fields = {
       name: payload.name,
+      ...(payload.images !== undefined ? { images: payload.images } : {}),
+      ...(payload.code ? { code: payload.code } : {}),
       description: payload.description,
       parentUuid: payload.parentUuid,
     };

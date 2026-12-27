@@ -7,10 +7,10 @@ import { DeviceServiceInterface } from '../../../../infrastructure/device/servic
 import { HttpRequest } from '../../../../infrastructure/http-client';
 import { CategoryEntity } from '../../domain/category.entity.ts';
 import { CategoryTreeEntity } from '../../domain/category-tree.entity.ts';
-import { CreateCategoryDto } from './dto/create-category.dto.ts';
-import { UpdateCategoryDto } from './dto/update-category.dto.ts';
 import type { CreateCategoryInput } from './input/create-category.input.ts';
 import type { UpdateCategoryInput } from './input/update-category.input.ts';
+import { CategoryDtoMapper } from './mapper/category-dto.mapper.ts';
+import { CategoryFormDataFactoryInterface } from './factory/category-form-data-factory.interface.ts';
 import { CategoryGatewayInterface } from './category-gateway.interface.ts';
 
 @Injectable()
@@ -19,6 +19,7 @@ export class CategoryGateway implements CategoryGatewayInterface {
     @Inject(ConfigInterface) private readonly config: ConfigInterface,
     @Inject(DeviceServiceInterface) private readonly deviceService: DeviceServiceInterface,
     @Inject(RequestExecutorInterface) private readonly requestExecutor: RequestExecutorInterface,
+    @Inject(CategoryFormDataFactoryInterface) private readonly formDataFactory: CategoryFormDataFactoryInterface,
   ) {}
 
   async getTree(shopUuid: string): Promise<CategoryTreeEntity> {
@@ -42,22 +43,25 @@ export class CategoryGateway implements CategoryGatewayInterface {
   }
 
   async create(input: CreateCategoryInput): Promise<CategoryEntity> {
-    const dto = plainToInstance(CreateCategoryDto, input, { excludeExtraneousValues: true });
+    const dto = CategoryDtoMapper.create(input);
     await validateOrReject(dto);
     const result = await this.requestExecutor.run({ scope: 'category:create' }, ({ signal }) => {
       const request = new HttpRequest({ deviceId: this.deviceService.getUniqueId(), signal });
-      return request.post(this.config.get('GATEWAY_API') + '/v2/store/categories', dto);
+      return request.post(this.config.get('GATEWAY_API') + '/v2/store/categories', this.formDataFactory.create(dto));
     });
     return this.toCategory(result);
   }
 
   async update(uuid: string, input: UpdateCategoryInput): Promise<CategoryEntity> {
-    const dto = plainToInstance(UpdateCategoryDto, input, { excludeExtraneousValues: true });
+    const dto = CategoryDtoMapper.update(input);
     await validateOrReject(dto);
     if (uuid !== dto.uuid) throw new Error('Category UUID does not match');
     const result = await this.requestExecutor.run({ scope: `category:update:${uuid}` }, ({ signal }) => {
       const request = new HttpRequest({ deviceId: this.deviceService.getUniqueId(), signal });
-      return request.patch(this.config.get('GATEWAY_API') + '/v2/store/categories/' + uuid, dto);
+      return request.patch(
+        this.config.get('GATEWAY_API') + '/v2/store/categories/' + uuid,
+        this.formDataFactory.create(dto),
+      );
     });
     return this.toCategory(result);
   }

@@ -8,6 +8,8 @@ import * as ReactHookForm from 'react-hook-form';
 import { CategoryModifyControllerInterface } from '../../../../classes/controller/category-modify/category-modify-controller.interface.ts';
 import type { IFormData } from '../form.schema.ts';
 
+import { ImageField } from './image-field';
+import { Code } from './code';
 import s from './default.module.css';
 
 export const Fields: React.FC = () => {
@@ -45,6 +47,8 @@ export const Fields: React.FC = () => {
           />
         </Form.Fields.Field>
       </Form.Fields>
+      <Code />
+      <ImageField />
       <Form.Fields>
         <Form.Fields.Field>
           <ReactHookForm.Controller

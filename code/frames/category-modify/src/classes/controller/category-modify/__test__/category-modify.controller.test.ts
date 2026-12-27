@@ -106,3 +106,26 @@ describe('CategoryModifyController', () => {
     expect(fixture.categories.getTree).not.toHaveBeenCalled();
   });
 });
+
+it('forwards the explicit persisted code on create and edit', async () => {
+  const fixture = setup();
+  await fixture.controller.action({
+    ...createRuntimeContext(),
+    params: { shopUuid: 'shop' },
+    payload: { ...payload, code: 'chay' },
+    signal: signal(),
+  });
+  expect(fixture.categories.create).toHaveBeenCalledWith({ ...payload, shopUuid: 'shop', code: 'chay' });
+  await fixture.controller.action({
+    ...createRuntimeContext(),
+    params: { uuid: 'category' },
+    payload: { ...payload, expectedVersion: 2, code: 'new-code' },
+    signal: signal(),
+  });
+  expect(fixture.categories.update).toHaveBeenCalledWith('category', {
+    ...payload,
+    uuid: 'category',
+    expectedVersion: 2,
+    code: 'new-code',
+  });
+});

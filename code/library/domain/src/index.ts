@@ -84,6 +84,7 @@ export type {
   ArchiveStoreProductInput,
   CreateBrandInput,
   CreateCategoryInput,
+  CategoryImageInput,
   CreateCurrencyInput,
   CreatePriceInput,
   CreateProductInput,

@@ -1,10 +1,39 @@
-import { Expose } from 'class-transformer';
-import { IsDateString, IsInt, IsString, IsUUID, MaxLength, Min, MinLength, ValidateIf } from 'class-validator';
+import { Expose, Transform, Type } from 'class-transformer';
+import {
+  IsArray,
+  ValidateNested,
+  IsDateString,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Matches,
+  MaxLength,
+  Min,
+  MinLength,
+  ValidateIf,
+} from 'class-validator';
+
+import { CategoryImageEntity } from './category-image.entity';
 
 export class CategoryEntity {
   @Expose()
+  @Transform(({ value }) => (value === undefined ? [] : value))
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CategoryImageEntity)
+  images: CategoryImageEntity[];
+
+  @Expose()
   @IsUUID()
   uuid: string;
+
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @MaxLength(256)
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  code?: string;
 
   @Expose()
   @IsInt()

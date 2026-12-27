@@ -58,3 +58,15 @@
 - `Shop.addresses[].uuid` сохраняется в форме и DTO при обновлении существующих адресов. Для новых адресов UUID не генерируется на клиенте.
 
 - Fulfillment: способы pickup/courier фиксированы, публичного CRUD и отдельного списка способов нет. ShopMethodSettings содержит системный код/название и nullable связь магазина; ПВЗ редактируются отдельно и относятся к самовывозу.
+
+## Code категорий Store
+
+Category create/update принимают необязательный code и передают его JSON DTO.
+Read CategoryEntity сохраняет code; поле optional только для исторических
+category events без code. Актуальные HTTP-ответы Store всегда содержат code.
+Формат и уникальность среди соседей задаёт Store; фронт не генерирует code.
+
+- Category images[] использует imageUuid/fileName/sortOrder в read model и
+  imageUuid либо File в input. Multipart factory сохраняет File и UUID как у Brand.
+  Отсутствие images в update сохраняет фото, [] очищает; старые события принимаются
+  без поля. Очистка файлов принадлежит Store outbox/File, не UI.

@@ -12,7 +12,7 @@ export {
 } from './cart';
 export type { CartQueryInput, AddCartItemInput, SetCartItemQuantityInput, RemoveCartItemInput } from './cart';
 export { CategoryEntity, CategoryNodeEntity, CategoryTreeEntity, CategoryServiceInterface } from './category';
-export type { CreateCategoryInput, UpdateCategoryInput } from './category';
+export type { CategoryImageInput, CreateCategoryInput, UpdateCategoryInput } from './category';
 export { CurrencyEntity, CurrencyResultEntity, CurrencyServiceInterface } from './currency';
 export type { CreateCurrencyInput, UpdateCurrencyInput } from './currency';
 export { FileEntity, FileResultEntity, FileServiceInterface, UploadFileEntity } from './file';

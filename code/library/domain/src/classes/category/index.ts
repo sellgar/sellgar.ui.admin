@@ -1,3 +1,4 @@
+export type { CategoryImageInput } from './data/gateway/input/category-image.input.ts';
 export { CategoryNodeEntity } from './domain/category-node.entity.ts';
 export { CategoryTreeEntity } from './domain/category-tree.entity.ts';
 export { CategoryEntity } from './domain/category.entity.ts';
