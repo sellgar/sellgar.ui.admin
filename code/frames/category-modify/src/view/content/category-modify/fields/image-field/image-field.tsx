@@ -15,7 +15,7 @@ export const ImageField: React.FC = () => {
   } = RHF.useController({ control, name: 'images' });
   const items: ImageGalleryItem[] = field.value.map((image, index) => ({
     id: image.imageUuid ?? `new-${index}`,
-    src: image.imageUuid ? files.getPublicImageUrl(image.imageUuid) : undefined,
+    src: image.imageUuid ? files.getPublicImageUrl(image.path!, image.source!) : undefined,
     file: image.file,
     fileName: image.file?.name ?? ('fileName' in image ? String(image.fileName) : undefined),
   }));

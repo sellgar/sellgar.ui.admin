@@ -8,7 +8,7 @@ describe('Property form validation', () => {
     ['TEXT', 'textValue', ' '],
     ['ICON', 'textValue', ''],
     ['COLOR', 'colorValue', '#nope'],
-    ['IMAGE', 'imageUuid', 'not-a-uuid'],
+    ['IMAGE', 'imagePath', 'not-a-uuid'],
   ] as const)('reports %s validation on the value field', async (valueType, valueField, invalidValue) => {
     const values = PropertyFormFactory.create();
     values.code = 'color';

@@ -9,5 +9,5 @@ export abstract class FileServiceInterface {
   abstract upload(files: UploadFileEntity[], folderUuid?: string): Promise<FileEntity[]>;
   abstract delete(uuid: string): Promise<FileEntity>;
   abstract download(uuid: string): Promise<Blob>;
-  abstract getPublicImageUrl(uuid: string): string;
+  abstract getPublicImageUrl(path: string, source: 's3' | 'external'): string;
 }

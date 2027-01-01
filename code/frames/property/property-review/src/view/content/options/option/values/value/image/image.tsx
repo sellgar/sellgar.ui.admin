@@ -8,12 +8,12 @@ interface IProps {
 }
 export const ImageValue: React.FC<IProps> = (props) => {
   const fileService = useDependency(FileServiceInterface);
-  if (!props.value.imageUuid) return null;
+  if (!props.value.imagePath || !props.value.imageSource) return null;
   return (
     <Image
       width={64}
       height={64}
-      src={fileService.getPublicImageUrl(props.value.imageUuid)}
+      src={fileService.getPublicImageUrl(props.value.imagePath, props.value.imageSource)}
       aria-label={'Изображение опции'}
     />
   );

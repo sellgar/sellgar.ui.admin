@@ -18,7 +18,7 @@ export class PropertyFormFactory {
             valueType: extra.type === 'TEXT' && extra.textDisplay === 'ICON' ? 'ICON' : extra.type,
             textValue: extra.valueText,
             colorValue: extra.valueColor,
-            imageUuid: extra.imageUuid,
+            imagePath: extra.imagePath,
           })),
         })) ?? [],
     };

@@ -11,7 +11,14 @@ export class VariantFormMapper {
       name: data.variant?.name ?? '',
       description: data.variant?.description ?? '',
       properties: ProductPropertiesMapper.createProperties(data.fields),
-      images: data.variant?.images.map((image) => ({ imageUuid: image.imageUuid, sortOrder: image.sortOrder })) ?? [],
+      images:
+        data.variant?.images.map((image) => ({
+          imageUuid: image.imageUuid,
+          source: image.source,
+          path: image.path,
+          fileName: image.fileName,
+          sortOrder: image.sortOrder,
+        })) ?? [],
     };
   }
 

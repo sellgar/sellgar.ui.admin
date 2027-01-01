@@ -4,6 +4,8 @@ import { IsIn, IsInt, IsOptional, IsString, IsUUID, Matches, Max, Min } from 'cl
 import type { PropertyOptionExtraInput } from '../input/property-option-extra.input.ts';
 
 export class PropertyOptionExtraDto implements PropertyOptionExtraInput {
+  @Expose() @IsOptional() @IsIn(['s3', 'external']) imageSource?: 's3' | 'external';
+
   @Expose()
   @IsIn(['TEXT', 'COLOR', 'IMAGE'])
   type: 'TEXT' | 'COLOR' | 'IMAGE';
@@ -34,5 +36,5 @@ export class PropertyOptionExtraDto implements PropertyOptionExtraInput {
   @Expose()
   @IsUUID()
   @IsOptional()
-  imageUuid?: string;
+  imagePath?: string;
 }

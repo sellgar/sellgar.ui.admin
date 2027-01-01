@@ -46,7 +46,7 @@ export class ProductFormDataFactory implements ProductFormDataFactoryInterface {
       return { localId, sortOrder };
     }
 
-    return { imageUuid: image.imageUuid, sortOrder };
+    return { imageUuid: image.imageUuid, source: image.source, path: image.path, fileName: image.fileName, sortOrder };
   }
 
   private finish(formData: FormData, payload: object): FormData {

@@ -1,9 +1,12 @@
 import { Expose, Type } from 'class-transformer';
-import { IsNumber, IsOptional, IsString, IsUUID, ValidateNested } from 'class-validator';
+import { IsNumber, IsOptional, IsString, IsUUID, ValidateNested, IsIn } from 'class-validator';
 
 import { ImageEntity } from '../../image';
 
 export class VariantImageEntity {
+  @Expose() @IsIn(['s3', 'external']) source: 's3' | 'external';
+  @Expose() @IsString() path: string;
+
   @Expose()
   @IsUUID()
   uuid: string;

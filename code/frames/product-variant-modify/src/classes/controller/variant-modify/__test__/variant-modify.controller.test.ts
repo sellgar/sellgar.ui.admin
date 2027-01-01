@@ -7,7 +7,6 @@ import type {
 import type {
   NavigateServiceInterface,
   NavigationBlockerServiceInterface,
-  RevalidateServiceInterface,
 } from '@sellgar/app';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -32,9 +31,7 @@ const createFixture = () => {
     allow: vi.fn((callback: () => unknown) => callback()),
   } as unknown as NavigationBlockerServiceInterface;
   return {
-    controller: new VariantModifyController(products, types, files, navigate, blocker, {
-      revalidate: vi.fn(),
-    } as unknown as RevalidateServiceInterface),
+    controller: new VariantModifyController(products, types, files, navigate, blocker),
     products,
     navigate,
     types,

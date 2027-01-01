@@ -27,7 +27,7 @@ export class FileService implements FileServiceInterface {
     return this.fileGateway.download(uuid);
   }
 
-  getPublicImageUrl(uuid: string): string {
-    return this.fileGateway.getPublicImageUrl(uuid);
+  getPublicImageUrl(path: string, source: 's3' | 'external'): string {
+    return this.fileGateway.getPublicImageUrl(path, source);
   }
 }

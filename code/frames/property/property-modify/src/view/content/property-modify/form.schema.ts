@@ -16,7 +16,7 @@ export interface IFormData {
       valueType: 'TEXT' | 'ICON' | 'COLOR' | 'IMAGE';
       textValue?: string | null;
       colorValue?: string | null;
-      imageUuid?: string | null;
+      imagePath?: string | null;
     }>;
   }>;
 }
@@ -63,12 +63,30 @@ export const schema: yup.ObjectSchema<IFormData> = yup.object({
                       .required('Необходимо заполнить значение')
                       .matches(/^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$/, 'Неверный формат цвета'),
                 }),
-              imageUuid: yup
+              imagePath: yup
                 .string()
                 .nullable()
                 .when('valueType', {
                   is: 'IMAGE',
-                  then: (field) => field.required('Необходимо выбрать изображение').uuid('Неверный формат'),
+                  then: (field) =>
+                    field
+                      .required('Необходимо выбрать изображение')
+                      .max(2048, 'Не более 2048 символов')
+                      .test('image-location', 'Укажите URL или путь images/... либо files/...', (value) => {
+                        if (!value) return true;
+                        if (
+                          /^(?!.*(?:^|\/)\.{1,2}(?:\/|$))(?:images|files)\/[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(
+                            value,
+                          )
+                        )
+                          return true;
+                        try {
+                          const url = new URL(value);
+                          return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password;
+                        } catch {
+                          return false;
+                        }
+                      }),
                 }),
             }),
           )

@@ -6,7 +6,7 @@ export class MetadataFactory {
       valueType: 'COLOR',
       textValue: '',
       colorValue: '#000000',
-      imageUuid: null,
+      imagePath: null,
     };
   }
 }

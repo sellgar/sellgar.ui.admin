@@ -15,7 +15,7 @@ export const Value: React.FC<IProps> = (props) => {
   if (valueType === 'COLOR') return <Color path={props.path} inProcess={props.inProcess} />;
   if (valueType === 'IMAGE')
     return (
-      <MetadataInput name={`${props.path}.imageUuid`} inProcess={props.inProcess} placeholder={'UUID изображения'} />
+      <MetadataInput name={`${props.path}.imagePath`} inProcess={props.inProcess} placeholder={'URL или путь в S3'} />
     );
   return (
     <MetadataInput

@@ -1,6 +1,7 @@
 import { plainToInstance } from 'class-transformer';
 import { validateOrReject } from 'class-validator';
 import {
+  ProductEntity,
   ProductFieldEntity,
   ProductServiceInterface,
   ProductTypeServiceInterface,
@@ -11,7 +12,7 @@ import {
   Inject,
   NavigateServiceInterface,
   NavigationBlockerServiceInterface,
-  RevalidateServiceInterface,
+  updateEntity,
 } from '@sellgar/app';
 
 import { VariantFormMapper } from './mapper/variant-form.mapper.ts';
@@ -26,7 +27,6 @@ export class VariantModifyController implements VariantModifyControllerInterface
     @Inject(FileServiceInterface) private readonly files: FileServiceInterface,
     @Inject(NavigateServiceInterface) private readonly navigate: NavigateServiceInterface,
     @Inject(NavigationBlockerServiceInterface) private readonly blocker: NavigationBlockerServiceInterface,
-    @Inject(RevalidateServiceInterface) private readonly revalidateService: RevalidateServiceInterface,
   ) {}
 
   async loader(args: Parameters<VariantModifyControllerInterface['loader']>[0]) {
@@ -43,7 +43,10 @@ export class VariantModifyController implements VariantModifyControllerInterface
       typeVersion = type.version;
     }
     const imageUrls = Object.fromEntries(
-      (variant?.images ?? []).map((image) => [image.imageUuid, this.files.getPublicImageUrl(image.imageUuid)]),
+      (variant?.images ?? []).map((image) => [
+        image.imageUuid,
+        this.files.getPublicImageUrl(image.path!, image.source!),
+      ]),
     );
     const result = plainToInstance(VariantModifyResultEntity, {
       productUuid,
@@ -60,7 +63,7 @@ export class VariantModifyController implements VariantModifyControllerInterface
   async action(args: Parameters<VariantModifyControllerInterface['action']>[0]): Promise<void> {
     const input = args.payload;
     const variant = VariantFormMapper.toVariantInput(input);
-    await (args.params.variantUuid
+    const product = args.params.variantUuid
       ? await this.products.updateVariant(args.params.productUuid, args.params.variantUuid, {
           ...variant,
           version: input.version,
@@ -70,8 +73,8 @@ export class VariantModifyController implements VariantModifyControllerInterface
           version: input.version,
           typeVersion: input.typeVersion,
           variant,
-        }));
+        });
+    updateEntity(ProductEntity, product);
     await this.blocker.allow(() => this.navigate.close());
-    await this.revalidateService.revalidate();
   }
 }

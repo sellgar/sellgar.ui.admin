@@ -8,7 +8,7 @@ import type { IFormData } from '../../../../../../../form.schema.ts';
 type MetadataPath = `options.${number}.metadata.${number}`;
 
 interface IProps {
-  name: `${MetadataPath}.${'textValue' | 'imageUuid'}`;
+  name: `${MetadataPath}.${'textValue' | 'imagePath'}`;
   type?: 'text';
   inProcess: boolean;
   placeholder: string;

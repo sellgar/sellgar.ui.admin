@@ -13,7 +13,13 @@ export class CategoryFormDataFactory implements CategoryFormDataFactoryInterface
       const sortOrder = image.sortOrder ?? index;
 
       if (!image.file) {
-        return { imageUuid: image.imageUuid, sortOrder };
+        return {
+          imageUuid: image.imageUuid,
+          source: image.source,
+          path: image.path,
+          fileName: image.fileName,
+          sortOrder,
+        };
       }
 
       const localId = uuid();

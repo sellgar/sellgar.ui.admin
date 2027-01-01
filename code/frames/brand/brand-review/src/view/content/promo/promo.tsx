@@ -22,7 +22,7 @@ export const Promo: React.FC = () => {
           <Image
             width={128}
             height={128}
-            src={fileService.getPublicImageUrl(image.imageUuid)}
+            src={fileService.getPublicImageUrl(image.path!, image.source!)}
             aria-label={image.fileName || data.name}
           />
         </div>

@@ -23,7 +23,7 @@ describe('Property form mapping', () => {
             { type: 'TEXT', textDisplay: 'TEXT', valueText: 'Красный', sortOrder: 0 },
             { type: 'TEXT', textDisplay: 'ICON', valueText: 'icon-code', sortOrder: 1 },
             { type: 'COLOR', valueColor: '#FF0000', sortOrder: 2 },
-            { type: 'IMAGE', imageUuid: '11111111-1111-4111-8111-111111111111', sortOrder: 3 },
+            { type: 'IMAGE', imagePath: 'images/option.webp', imageSource: 's3', sortOrder: 3 },
           ],
         },
       ],
@@ -37,7 +37,7 @@ describe('Property form mapping', () => {
       { type: 'TEXT', textDisplay: 'TEXT', valueText: 'Красный', sortOrder: 0 },
       { type: 'TEXT', textDisplay: 'ICON', valueText: 'icon-code', sortOrder: 1 },
       { type: 'COLOR', valueColor: '#FF0000', sortOrder: 2 },
-      { type: 'IMAGE', imageUuid: '11111111-1111-4111-8111-111111111111', sortOrder: 3 },
+      { type: 'IMAGE', imagePath: 'images/option.webp', imageSource: 's3', sortOrder: 3 },
     ]);
     expect(result.options[0]).not.toHaveProperty('persisted');
   });

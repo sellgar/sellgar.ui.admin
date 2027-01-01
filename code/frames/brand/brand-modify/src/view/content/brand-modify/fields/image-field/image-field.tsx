@@ -15,11 +15,11 @@ interface IProps {
 
 const toImageGalleryItems = (
   images: FS.IFormData['images'],
-  getFileImageUrl: (imageUuid: string) => string,
+  getFileImageUrl: (path: string, source: 's3' | 'external') => string,
 ): ImageGalleryItem[] => {
   return images.map((image, index) => ({
     id: image.imageUuid ?? `new-${index}`,
-    src: image.imageUuid ? getFileImageUrl(image.imageUuid) : undefined,
+    src: image.imageUuid ? getFileImageUrl(image.path!, image.source!) : undefined,
     file: image.file,
     fileName: image.file?.name ?? ('fileName' in image ? String(image.fileName) : undefined),
   }));
@@ -36,7 +36,7 @@ export const ImageField: React.FC<IProps> = (props) => {
     disabled: props.inProcess,
   });
 
-  const getFileImageUrl = (imageUuid: string) => fileService.getPublicImageUrl(imageUuid);
+  const getFileImageUrl = (path: string, source: 's3' | 'external') => fileService.getPublicImageUrl(path, source);
   const items = toImageGalleryItems(field.value ?? [], getFileImageUrl);
 
   const handleSelect = (files: File[]) => {

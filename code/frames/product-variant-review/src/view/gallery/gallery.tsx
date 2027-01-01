@@ -12,7 +12,7 @@ const GalleryComponent: React.FC = () => {
     <div className={s.wrapper}>
       {variant.images.map((image) => (
         <div key={image.imageUuid} className={s.image}>
-          <Image src={files.getPublicImageUrl(image.imageUuid)} aria-label={image.fileName || variant.name} />
+          <Image src={files.getPublicImageUrl(image.path!, image.source!)} aria-label={image.fileName || variant.name} />
         </div>
       ))}
     </div>

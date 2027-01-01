@@ -12,6 +12,9 @@ export const schema: Yup.ObjectSchema<VariantFormInput> = Yup.object({
     .of(
       Yup.object({
         imageUuid: Yup.string().uuid().optional(),
+        source: Yup.mixed<'s3' | 'external'>().oneOf(['s3', 'external']).optional(),
+        path: Yup.string().optional(),
+        fileName: Yup.string().optional(),
         file: Yup.mixed<File>().optional(),
         sortOrder: Yup.number().integer().min(0).optional(),
       }),

@@ -68,7 +68,15 @@ export class FileGateway implements FileGatewayInterface {
     });
   }
 
-  getPublicImageUrl(uuid: string): string {
-    return this.config.get('CDN_IMAGES_URL').replace(/\/$/, '') + '/' + uuid;
+  getPublicImageUrl(path: string, source: 's3' | 'external'): string {
+    if (source === 'external') return path;
+    return (
+      this.config
+        .get('CDN_IMAGES_URL')
+        .replace(/\/images\/?$/, '/files/')
+        .replace(/\/$/, '') +
+      '/' +
+      path.split('/').map(encodeURIComponent).join('/')
+    );
   }
 }

@@ -29,7 +29,12 @@ export class PropertyFormSerializer {
       return { type: 'COLOR', sortOrder, valueColor: metadata.colorValue ?? '' };
     }
     if (metadata.valueType === 'IMAGE') {
-      return { type: 'IMAGE', sortOrder, imageUuid: metadata.imageUuid ?? '' };
+      return {
+        type: 'IMAGE',
+        sortOrder,
+        imagePath: metadata.imagePath ?? '',
+        imageSource: /^https?:\/\//i.test(metadata.imagePath ?? '') ? 'external' : 's3',
+      };
     }
     return {
       type: 'TEXT',
