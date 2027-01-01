@@ -5,8 +5,8 @@ const ONE_DAY = 60 * 60 * 24;
 export function createRuntimeCaching(): NonNullable<VitePWAOptions['workbox']['runtimeCaching']> {
   return [
     {
-      urlPattern: ({ request, url }) =>
-        request.destination === 'image' && /\.(ico|png|svg|webp|webv)$/i.test(url.pathname),
+      urlPattern: ({ request, url, sameOrigin }) =>
+        sameOrigin && request.destination === 'image' && /\.(ico|png|svg|webp|webv)$/i.test(url.pathname),
       handler: 'CacheFirst',
       options: {
         cacheName: 'static-images-cache',
@@ -14,7 +14,7 @@ export function createRuntimeCaching(): NonNullable<VitePWAOptions['workbox']['r
           maxEntries: 10,
           maxAgeSeconds: ONE_DAY,
         },
-        cacheableResponse: { statuses: [0, 200] },
+        cacheableResponse: { statuses: [200] },
       },
     },
     {

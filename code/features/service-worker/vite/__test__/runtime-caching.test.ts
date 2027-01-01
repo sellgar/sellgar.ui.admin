@@ -9,7 +9,7 @@ const matches = (rule: number, path: string, destination: RequestDestination): b
     pattern({
       url,
       request: { destination } as Request,
-      sameOrigin: true,
+      sameOrigin: url.origin === 'http://localhost:3000',
       event: {} as Parameters<typeof pattern>[0]['event'],
     }),
   );
@@ -31,6 +31,17 @@ describe('Service Worker runtime caching', () => {
 
   it.each(['/favicon.ico', '/promo.png?v=2', '/icon.svg', '/picture.WEBP'])('кеширует изображение %s', (path) => {
     expect(matches(0, path, 'image')).toBe(true);
+  });
+
+  it.each(['https://cdn.dev.sellgar.ru/files/images/existing.webp', 'https://external.example/picture.png'])(
+    'не перехватывает внешнее изображение %s, чтобы opaque-ошибка CDN не застревала в CacheFirst',
+    (url) => {
+      expect(matches(0, url, 'image')).toBe(false);
+    },
+  );
+
+  it('сохраняет только успешные ответы для изображений своего origin', () => {
+    expect(createRuntimeCaching()[0].options?.cacheableResponse?.statuses).toEqual([200]);
   });
 
   it('кеширует шрифты, сохраняя проверку назначения и расширения', () => {
